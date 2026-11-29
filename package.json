@@ -1,0 +1,43 @@
+{
+  "name": "unprompted-design",
+  "version": "1.0.0",
+  "description": "Universal anti-slop web design skill, rules, reference tokens, and automated UI linter for AI coding agents.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mocasus/unprompted.git"
+  },
+  "homepage": "https://github.com/mocasus/unprompted#readme",
+  "bugs": {
+    "url": "https://github.com/mocasus/unprompted/issues"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "agentskills",
+    "anti-slop",
+    "web-design",
+    "ui-design",
+    "design-tokens",
+    "antigravity",
+    "hermes-agent",
+    "openclaw",
+    "claude-code",
+    "cursor-rules",
+    "codex"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "unprompted": "./scripts/install.mjs",
+    "slop-audit": "./skills/unprompted/scripts/slop-audit.mjs"
+  },
+  "scripts": {
+    "audit": "node ./skills/unprompted/scripts/slop-audit.mjs",
+    "audit:self": "node ./skills/unprompted/scripts/slop-audit.mjs ./skills/unprompted/assets/reference-patterns.html ./test/fixtures/clean-crafted-ui.tsx",
+    "install-kit": "node ./scripts/install.mjs",
+    "test": "node ./test/run-tests.mjs"
+  }
+}

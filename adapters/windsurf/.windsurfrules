@@ -1,0 +1,8 @@
+# .windsurfrules — Unprompted Anti-Slop Web Design
+
+When creating or modifying web interfaces:
+- Consult `.agents/skills/unprompted/SKILL.md` if present.
+- Ban default AI aesthetics: no indigo/purple/pink gradients (`#6366f1`, `#8b5cf6`, `from-indigo-*`), no `bg-clip-text text-transparent` rainbow text, no `blur-3xl` floating orbs, no 3-card `rounded-2xl shadow-lg` prisons, no `transition-all`, and no `hover:scale-105` card bounce.
+- Ban AI copy clichés: no *"Supercharge"*, *"Unlock the power"*, *"Seamlessly"*, *"Revolutionize"*, *"Next-generation"*, emoji crutches (`✨`, `🚀`, `⚡`, `🔥`), or `Lorem ipsum` / `Acme Corp`.
+- Use tinted OKLCH neutrals + 1 purposeful accent, contrasting font pairings, negative display tracking (`tracking-tight`), `65ch` prose width, `1px` hairlines, and `tabular-nums`.
+- Run `node .agents/skills/unprompted/scripts/slop-audit.mjs <target>` before concluding UI edits.

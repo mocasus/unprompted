@@ -1,0 +1,7 @@
+# .clinerules — Unprompted Anti-Slop Web Design
+
+When building or editing frontend files:
+1. Follow `.agents/skills/unprompted/SKILL.md` (5-Phase Craft Protocol).
+2. Zero tolerance for AI slop: ban `from-indigo-*`/`via-purple-*`/`#6366f1`/`#8b5cf6`, rainbow `bg-clip-text text-transparent` headings, `blur-3xl` glow orbs, `[✨ Pill] + [Centered H1] + [3 Shadow Cards]` layouts, `transition-all`, `hover:scale-105`, emoji spam (`✨`, `🚀`, `⚡`, `🔥`), and buzzwords (*"Supercharge"*, *"Unlock the power"*, *"Seamlessly"*, *"Revolutionize"*).
+3. Build with semantic OKLCH tinted neutrals, contrasting display/body/mono typography, optical tracking, `1px` hairlines, asymmetric splits, and `tabular-nums`.
+4. Audit UI changes with `node .agents/skills/unprompted/scripts/slop-audit.mjs` and fix all errors.
