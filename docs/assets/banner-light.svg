@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="unprompted — Make AI-generated websites look human-directed">
+  <rect width="1200" height="340" fill="#F7F5F0" />
+
+  <!-- Architectural Hairline Grid -->
+  <line x1="0" y1="56" x2="1200" y2="56" stroke="#181614" stroke-opacity="0.12" stroke-width="1" />
+  <line x1="0" y1="284" x2="1200" y2="284" stroke="#181614" stroke-opacity="0.12" stroke-width="1" />
+  <line x1="64" y1="0" x2="64" y2="340" stroke="#181614" stroke-opacity="0.12" stroke-width="1" />
+  <line x1="820" y1="56" x2="820" y2="284" stroke="#181614" stroke-opacity="0.12" stroke-width="1" />
+  <line x1="1136" y1="0" x2="1136" y2="340" stroke="#181614" stroke-opacity="0.12" stroke-width="1" />
+
+  <!-- Top Masthead Metadata -->
+  <text x="88" y="35" fill="#78736B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.6">SPECIFICATION // UNIVERSAL AGENT DESIGN KIT</text>
+  <text x="1112" y="35" text-anchor="end" fill="#78736B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.4">AGENTSKILLS.IO · v1.0.0</text>
+
+  <!-- Left Editorial Display Title -->
+  <circle cx="95" cy="96" r="4.5" fill="#D43D22" />
+  <text x="110" y="100" fill="#D43D22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.5">ANTI-SLOP PROTOCOL</text>
+
+  <text x="86" y="176" fill="#181614" font-family="Georgia, 'Times New Roman', serif" font-size="74" letter-spacing="-2.2">unprompted</text>
+
+  <text x="88" y="222" fill="#524E48" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="400">Make AI-generated websites look human-directed—never prompted.</text>
+  <text x="88" y="252" fill="#78736B" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">Manifesto · OKLCH Tokens · Editorial Layouts · Automated Slop Linter · 11+ Agents</text>
+
+  <!-- Right Telemetry Spec Ledger -->
+  <text x="846" y="96" fill="#78736B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">VERIFICATION LEDGER</text>
+
+  <line x1="846" y1="112" x2="1112" y2="112" stroke="#181614" stroke-opacity="0.12" />
+  <text x="846" y="138" fill="#524E48" font-family="system-ui, -apple-system, sans-serif" font-size="13">01 / Purple Neon Slop</text>
+  <text x="1112" y="138" text-anchor="end" fill="#D43D22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">BLOCKED</text>
+
+  <line x1="846" y1="154" x2="1112" y2="154" stroke="#181614" stroke-opacity="0.12" />
+  <text x="846" y="180" fill="#524E48" font-family="system-ui, -apple-system, sans-serif" font-size="13">02 / 3-Card Shadow Prison</text>
+  <text x="1112" y="180" text-anchor="end" fill="#D43D22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">BLOCKED</text>
+
+  <line x1="846" y1="196" x2="1112" y2="196" stroke="#181614" stroke-opacity="0.12" />
+  <text x="846" y="222" fill="#524E48" font-family="system-ui, -apple-system, sans-serif" font-size="13">03 / Linter Runtime Deps</text>
+  <text x="1112" y="222" text-anchor="end" fill="#181614" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">0 PACKAGES</text>
+
+  <line x1="846" y1="238" x2="1112" y2="238" stroke="#181614" stroke-opacity="0.12" />
+  <text x="846" y="264" fill="#524E48" font-family="system-ui, -apple-system, sans-serif" font-size="13">04 / Target Craft Score</text>
+  <text x="1112" y="264" text-anchor="end" fill="#181614" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">100 / GRADE A</text>
+
+  <!-- Bottom Rail -->
+  <text x="88" y="316" fill="#78736B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2">ANTIGRAVITY · HERMES AGENT · OPENCLAW · CLAUDE CODE · CODEX · CURSOR · COPILOT · KIRO · TRAE</text>
+  <text x="1112" y="316" text-anchor="end" fill="#181614" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1">MIT © MOCASUS</text>
+</svg>

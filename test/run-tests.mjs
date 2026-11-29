@@ -139,4 +139,18 @@ test("Universal installer copies skills & adapters into project and global temp 
   }
 });
 
+test("Bilingual READMEs reference existing valid SVG visual assets", () => {
+  for (const readmeName of ["README.md", "README.id.md"]) {
+    const readme = fs.readFileSync(path.join(REPO_ROOT, readmeName), "utf8");
+    const assetMatches = [...readme.matchAll(/\.\/docs\/assets\/([a-z0-9-]+\.svg)/gi)];
+    assert.ok(assetMatches.length >= 5, `Expected SVG asset links in ${readmeName}`);
+    for (const match of assetMatches) {
+      const svgPath = path.join(REPO_ROOT, "docs", "assets", match[1]);
+      assert.ok(fs.existsSync(svgPath), `Missing SVG asset: ${svgPath}`);
+      const svgContent = fs.readFileSync(svgPath, "utf8");
+      assert.match(svgContent, /^<svg\b[\s\S]+<\/svg>\s*$/);
+    }
+  }
+});
+
 console.log(`\nAll ${passed} tests passed.`);
