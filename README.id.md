@@ -38,15 +38,15 @@ Dengan `/unprompted-ui` + `/unprompted-direction`. Filter `unprompted` membersih
 
 | **Sebelum: tanpa unprompted** | **Sesudah: unprompted + `DESIGN.md`** |
 |:--|:--|
-| <a href="assets/compare/ui/without.png"><img src="assets/compare/ui/without.png" alt="Sebelum: halaman gelap dengan gradasi neon ungu-pink, badge kilau, bola blur bercahaya, klaim palsu 0.0001ms, dan tiga kartu emoji" width="100%"></a> | <a href="assets/compare/ui/with-all.png"><img src="assets/compare/ui/with-all.png" alt="Sesudah: komposisi kertas editorial hangat dengan judul serif tajam, tabel benchmark tabular terverifikasi, dan grid arsitektural hairline 1px" width="100%"></a> |
-| Keluaran AI tanpa panduan: gradasi ungu-pink neon, bola cahaya blur, angka karangan, dan tiga kartu identik. | *Slop* dibersihkan oleh `unprompted`; tipografi editorial, permukaan hangat, dan struktur `7fr/5fr` dipandu oleh `DESIGN.md`. |
+| <a href="assets/compare/ui/without.png"><img src="assets/compare/ui/without.png" alt="Sebelum: halaman gelap dengan gradasi neon ungu-pink, badge kilau, bola blur bercahaya, klaim palsu 0.0001ms, dan tiga kartu emoji" width="100%"></a> | <a href="assets/compare/ui/with-all.png"><img src="assets/compare/ui/with-all.png" alt="Sesudah: hero lukisan lanskap senja full-bleed dengan tipografi geometris bersih, navigasi spesifik proyek, dan satu kolom perintah instalasi" width="100%"></a> |
+| Keluaran AI tanpa panduan: gradasi ungu-pink neon, bola cahaya blur, angka karangan, dan tiga kartu identik. | *Slop* dibersihkan oleh `unprompted`; ilustrasi lanskap senja, tipografi bersih, dan fokus tunggal dipandu oleh `DESIGN.md`. |
 
 Dua kondisi parsial berikut memperlihatkan mengapa kedua bagian sama-sama dibutuhkan:
 
 | **Parsial: filter unprompted saja** | **Parsial: `DESIGN.md` saja** |
 |:--|:--|
-| <a href="assets/compare/ui/filter-only.png"><img src="assets/compare/ui/filter-only.png" alt="Parsial: filter unprompted tanpa DESIGN.md menghasilkan draf monokrom jujur tanpa angka palsu maupun gradasi" width="100%"></a> | <a href="assets/compare/ui/direction-only.png"><img src="assets/compare/ui/direction-only.png" alt="Parsial: palet dan font DESIGN.md diterapkan tanpa filter unprompted, masih bocor badge kilau, slogan bombastis, dan kartu 10,000% ROI" width="100%"></a> |
-| Semua klise dan angka palsu hilang, menyisakan kerangka monokrom jujur berlabel `DRAFT · NO DESIGN.MD` yang menunggu arah desain. | Warna kertas hangat dan font serif sudah masuk, tetapi AI masih menyelipkan *sparkle badge*, klaim `10,000% ROI`, dan tiga kartu emoji. |
+| <a href="assets/compare/ui/filter-only.png"><img src="assets/compare/ui/filter-only.png" alt="Parsial: filter unprompted tanpa DESIGN.md menghasilkan layout gelap netral tanpa angka palsu maupun gradasi" width="100%"></a> | <a href="assets/compare/ui/direction-only.png"><img src="assets/compare/ui/direction-only.png" alt="Parsial: lukisan dan font DESIGN.md diterapkan tanpa filter unprompted, masih bocor badge kilau, slogan bombastis, dan kartu 10,000% ROI" width="100%"></a> |
+| Semua klise dan angka palsu hilang, menyisakan tata letak jujur berlabel `DRAFT · NO DESIGN.MD`. | Ilustrasi latar sudah ada, namun tanpa filter AI tetap menempelkan *sparkle badge*, kartu `10,000% ROI`, dan slogan bombastis di atasnya. |
 
 ### Copywriting
 

@@ -13,7 +13,7 @@ You are operating under **`unprompted`**, a strict quality filter that eliminate
 - **`U-01` No Default AI Neon Gradients**: Never use indigo/violet/purple/pink default gradients (`from-indigo-*`, `via-purple-*`, `to-pink-*`, `#6366f1`, `#8b5cf6`, `#a855f7`, `#ec4899`) unless explicitly defined in `DESIGN.md`.
 - **`U-02` No Rainbow Clipped Headings**: Never use `bg-clip-text text-transparent` gradient headings.
 - **`U-03` No Decorative Glow Orbs**: Never place floating `blur-2xl`/`blur-3xl` colored circles behind heroes or sections.
-- **`U-04` No Cookie-Cutter SaaS Hero Stack**: Never output `[Sparkle Pill Badge] -> [Centered H1] -> [Centered Subtitle] -> [2 Centered Buttons] -> [3 Equal Icon Cards]`.
+- **`U-04` No Cookie-Cutter Hero or "2nd-Gen Editorial Slop" Templates**: Never output `[Sparkle Pill] -> [Centered Gradient H1] -> [2 Buttons] -> [3 Icon Cards]`, AND never replace it with 2nd-gen LLM clichés (`UPPERCASE // SLASH` eyebrows, one random colored *italic* word in every H1, fake `● SYSTEM LIVE` hero boxes, and `01 / ALL CAPS` 3-column blurbs).
 - **`U-05` No Invented Metrics or Social Proof**: Never fabricate `"10,000+ users"`, `"99.999% uptime"`, `"10x ROI"`, star ratings, fake testimonials, or fake logo bars.
 - **`U-06` No Banned AI Hype Vocabulary**: Never write *"Supercharge"*, *"Turbocharge"*, *"Unlock the power"*, *"Unleash"*, *"Seamlessly"*, *"Effortlessly"*, *"Revolutionize"*, *"Game-changing"*, *"Next-generation"*, *"Cutting-edge"*, *"Elevate your"*, or *"All-in-one platform for modern teams"*.
 - **`U-07` No Decorative Emoji Crutches**: Zero `✨`, `🚀`, `⚡`, `🔥`, `💡`, `🎯` in UI badges, headings, feature bullets, changelogs, or console logs.

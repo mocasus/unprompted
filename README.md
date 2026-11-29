@@ -38,15 +38,15 @@ With `/unprompted-ui` + `/unprompted-direction`. Removing slop clears the noise;
 
 | **Before: without unprompted** | **After: unprompted + `DESIGN.md`** |
 |:--|:--|
-| <a href="assets/compare/ui/without.png"><img src="assets/compare/ui/without.png" alt="Before: dark slate landing page with purple-pink neon gradients, sparkle badge, glowing blur orbs, invented 0.0001ms stats, and three emoji cards" width="100%"></a> | <a href="assets/compare/ui/with-all.png"><img src="assets/compare/ui/with-all.png" alt="After: warm editorial paper composition with serif display headline, verified tabular benchmark ledger, and shared 1px hairline architecture grid" width="100%"></a> |
-| Typical unguided LLM output: neon purple gradients, glow blobs, invented claims, and three identical shadow cards. | Slop eliminated by `unprompted`; editorial typography, warm paper surfaces, and `7fr/5fr` structure supplied by `DESIGN.md`. |
+| <a href="assets/compare/ui/without.png"><img src="assets/compare/ui/without.png" alt="Before: dark slate landing page with purple-pink neon gradients, sparkle badge, glowing blur orbs, invented 0.0001ms stats, and three emoji cards" width="100%"></a> | <a href="assets/compare/ui/with-all.png"><img src="assets/compare/ui/with-all.png" alt="After: full-bleed twilight oil-painting hero with clean geometric typography, project-specific navigation, and one calm install command bar" width="100%"></a> |
+| Typical unguided LLM output: neon purple gradients, glow blobs, invented claims, and three identical shadow cards. | Slop cleared by `unprompted`; bespoke twilight artwork, geometric display type, and calm hierarchy supplied by `DESIGN.md`. |
 
 The two intermediate states show why both halves are necessary:
 
 | **Partial: unprompted filter alone** | **Partial: `DESIGN.md` alone** |
 |:--|:--|
-| <a href="assets/compare/ui/filter-only.png"><img src="assets/compare/ui/filter-only.png" alt="Partial: unprompted filter without DESIGN.md, clean monochrome draft with fake numbers and gradients removed" width="100%"></a> | <a href="assets/compare/ui/direction-only.png"><img src="assets/compare/ui/direction-only.png" alt="Partial: DESIGN.md palette and fonts applied without unprompted filter, still leaking sparkle badges, hype slogans, and 10,000% ROI cards" width="100%"></a> |
-| Every cliché and fake number is gone, leaving an honest monochrome `DRAFT · NO DESIGN.MD` waiting for visual direction. | Warm paper and serif type are present, yet the agent still sneaks in sparkle badges, `10,000% ROI` hype, and three bouncy emoji cards. |
+| <a href="assets/compare/ui/filter-only.png"><img src="assets/compare/ui/filter-only.png" alt="Partial: unprompted filter without DESIGN.md, clean dark developer layout with fake numbers and gradients removed" width="100%"></a> | <a href="assets/compare/ui/direction-only.png"><img src="assets/compare/ui/direction-only.png" alt="Partial: DESIGN.md artwork and fonts applied without unprompted filter, still leaking sparkle badges, hype slogans, and 10,000% ROI cards" width="100%"></a> |
+| Every cliché and fake number is gone, leaving an honest neutral layout marked `DRAFT · NO DESIGN.MD`. | The artwork is there, yet without the filter the agent still pastes sparkle pills, `10,000% ROI` cards, and hype copy over it. |
 
 ### Copywriting
 

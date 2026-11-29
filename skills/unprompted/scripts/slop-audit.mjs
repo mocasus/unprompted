@@ -318,11 +318,12 @@ export function auditFileContent(filePath, content, { domain = "all" } = {}) {
         }
       }
 
-      // 13. SLOP-CPY-004 (U-05)
+      // 13. SLOP-CPY-004 (U-05 / U-04)
       if (
         /\b(?:trusted|loved)\s+by\s+\d[\d,+]*\s*(?:world-class\s+|modern\s+|happy\s+)?(?:teams|developers|companies|users|enterprises)\b/i.test(line) ||
         /\b10,000%\s*ROI\b/i.test(line) ||
-        /\b0\.000\d+\s*ms\b/i.test(line)
+        /\b0\.000\d+\s*ms\b/i.test(line) ||
+        />[A-Z0-9][A-Z0-9\s-]{2,}\s*\/\/\s*[A-Z0-9][A-Z0-9.\s-]{2,}</.test(line)
       ) {
         findings.push({
           ruleId: "SLOP-CPY-004",
@@ -331,8 +332,8 @@ export function auditFileContent(filePath, content, { domain = "all" } = {}) {
           severity: "WARN",
           file: filePath,
           line: lineNum,
-          message: "Suspected AI-invented social proof or implausible benchmark claim.",
-          suggestion: "Cite only verified numbers supplied by the user, or use an explicit bracketed placeholder."
+          message: "Invented social proof, implausible benchmark claim, or `ALL CAPS // SLASH` pseudo-technical eyebrow.",
+          suggestion: "Cite only verified numbers and write plain human labels instead of `CATEGORY // TAG`."
         });
       }
     }
