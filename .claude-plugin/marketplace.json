@@ -1,0 +1,15 @@
+{
+  "name": "unprompted",
+  "description": "The unprompted plugin & modular skill suite for AI coding agents.",
+  "owner": {
+    "name": "mocasus"
+  },
+  "plugins": [
+    {
+      "name": "unprompted",
+      "source": "./",
+      "version": "2.0.0",
+      "description": "Stops generic AI slop across UI, copywriting, accessibility, mobile layout, and code. Loads as seven modular skills."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+---
+description: Session pointer for unprompted anti-slop rules (U-01 through U-36) and Delivery Gate across UI, copywriting, accessibility, mobile reflow, and code.
+alwaysApply: true
+---
+
+# unprompted — Session Pointer Rule
+
+Apply the `unprompted` skill suite (`U-01`–`U-36`) on every UI, copywriting, and code task:
+- Obey `DESIGN.md` for visual direction (`U-12`), or declare `DRAFT (NO DESIGN.MD)` if absent.
+- Reject default AI indigo/purple/pink gradients (`U-01`), rainbow clipped headings (`U-02`), decorative blur orbs (`U-03`), 3-card hero templates (`U-04`), invented metrics (`U-05`), banned hype vocabulary (`U-06`), decorative emojis (`U-07`), and raw placeholders (`U-08`).
+- Enforce WCAG 2.2 contrast floors (`U-09`), visible `:focus-visible` rings (`U-10`), `320px+` zero horizontal overflow (`U-11`), `44px` touch targets (`U-24`), and why-only code comments (`U-28`, `U-35`).
+- Close substantive deliveries with the `UNPROMPTED DELIVERY GATE` report.

@@ -1,0 +1,19 @@
+name: Bug Report
+description: Report a bug in the CLI installer, plugin manifests, slop-audit, or contrast-check
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: OS, Node.js Version & Agent
+      placeholder: "Windows 11, Node v22.14.0, Antigravity / OpenClaw / Claude Code"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact command run and observed error output.
+    validations:
+      required: true

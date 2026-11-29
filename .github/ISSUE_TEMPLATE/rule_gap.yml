@@ -1,0 +1,33 @@
+name: Rule Gap / New Slop Pattern
+description: Report an AI slop pattern that slipped past unprompted or slop-audit.mjs
+title: "[Rule Gap]: "
+labels: ["rule-gap"]
+body:
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Skill Domain
+      options:
+        - unprompted (Core Rule)
+        - unprompted-ui (Layout / Color / Motion)
+        - unprompted-direction (DESIGN.md)
+        - unprompted-copywriting (Text / Headlines / Microcopy)
+        - unprompted-a11y (Contrast / Keyboard / Forms)
+        - unprompted-mobile (Responsive Reflow / Touch Targets)
+        - unprompted-code (Comments / Code Shape)
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Slop Output Example
+      description: Paste the minimal HTML, CSS, JSX, prose, or code snippet that demonstrates the slop tell.
+    validations:
+      required: true
+  - type: textarea
+    id: replacement
+    attributes:
+      label: Expected Human-Directed Behavior
+      description: What should the agent have produced instead, and why?
+    validations:
+      required: true

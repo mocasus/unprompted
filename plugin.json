@@ -1,0 +1,12 @@
+{
+  "name": "unprompted",
+  "author": {
+    "name": "mocasus",
+    "url": "https://github.com/mocasus"
+  },
+  "homepage": "https://github.com/mocasus/unprompted",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mocasus/unprompted.git"
+  }
+}

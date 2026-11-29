@@ -1,355 +1,251 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png">
+    <img src="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png" alt="unprompted" width="100%" />
+  </picture>
+</p>
+
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/banner-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/banner-light.svg" />
-  <img alt="unprompted — Buat website hasil AI terlihat digarap manusia secara terarah" src="./docs/assets/banner-light.svg" width="100%" />
-</picture>
+# Aturan & Arah Desain untuk AI Coding Agent
 
-<br />
+<code>npx github:mocasus/unprompted</code>
+
+[Panduan Lengkap](GUIDE.md) · [Roadmap](ROADMAP.md) · [Instalasi](#instalasi) · [Daftar Skill](#daftar-skill) · [CLI Verifier](#cli-verifier-otomatis) · [FAQ](#faq) · [English](README.md)
 
 [![CI](https://github.com/mocasus/unprompted/actions/workflows/ci.yml/badge.svg)](https://github.com/mocasus/unprompted/actions/workflows/ci.yml)
-[![Spec: agentskills.io](https://img.shields.io/badge/spec-agentskills.io-181614?style=flat-square)](https://agentskills.io)
-[![Dependencies: 0](https://img.shields.io/badge/dependencies-0-175C47?style=flat-square)](./package.json)
-[![Craft Target: 100/100 Grade A](https://img.shields.io/badge/craft_audit-100%2F100_Grade_A-D43D22?style=flat-square)](./skills/unprompted/scripts/slop-audit.mjs)
-[![License: MIT](https://img.shields.io/badge/license-MIT-524E48?style=flat-square)](./LICENSE)
-
-**[English](./README.md)** · **[Bahasa Indonesia](./README.id.md)**
-
-[Perbandingan Visual](#sebelum-vs-sesudah) · [Kuis Deteksi Slop](#tantangan-interaktif-temukan-pola-ai-slop) · [Instalasi Agent](#panduan-instalasi-interaktif-per-agent) · [Palet OKLCH](#palet-warna-oklch--tipografi-terkurasi) · [Slop Linter CLI](#slop-linter-otomatis-slop-auditmjs)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
+[![skills.sh](https://skills.sh/b/mocasus/unprompted?style=flat-square)](https://skills.sh/mocasus/unprompted)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-175C47?style=flat-square)](package.json)
+[![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
 
 </div>
 
 ---
 
-## Sebelum vs. Sesudah
+**unprompted** adalah buku aturan sesi dan perangkat verifikasi untuk AI coding agent. Ia menghentikan klise khas model bahasa ("AI slop") pada UI, *copywriting*, aksesibilitas, *layout* mobile, hingga kode sumber. Di dalamnya terdapat **36 aturan bernomor dalam tiga tingkat keparahan**, laporan wajib **`UNPROMPTED DELIVERY GATE`**, **tujuh skill modular** yang hanya dimuat saat dibutuhkan tugas, serta **CLI verifier tanpa dependensi** (`slop-audit` dan `contrast-check`).
 
-Tanpa batasan kreatif yang tegas, hampir semua AI coding agent jatuh ke pola rata-rata yang sama dalam hitungan detik: gradasi neon ungu-biru-pink, bola cahaya `blur-3xl`, *pill badge* berkilau di tengah, 3 kartu bundar berbayang tebal (`rounded-2xl shadow-xl`), font `Inter` seragam tanpa *optical tracking*, serta slogan kosong (*"Supercharge your workflow"*).
+Menghapus *slop* saja tidak otomatis menciptakan karakter visual: arah estetika berasal dari file `DESIGN.md` di proyekmu (ditulis sendiri atau dibuat bersama skill `unprompted-direction`). Tanpa `DESIGN.md`, `unprompted` membersihkan seluruh klise dan menandai hasil UI sebagai `DRAFT (NO DESIGN.MD)`.
 
-**`unprompted`** merombak cara AI merancang, menulis, dan memverifikasi antarmuka web—mengganti template generik dengan **tipografi editorial, warna permukaan OKLCH bernuansa hangat/arsitektural, komposisi asimetris, dan pemindai kualitas UI otomatis tanpa dependensi**.
+## Sebelum dan sesudah
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/comparison-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/comparison-light.svg" />
-  <img alt="Perbandingan Visual: Tipikal AI Slop vs Standar Unprompted" src="./docs/assets/comparison-light.svg" width="100%" />
-</picture>
+Setiap pasang gambar di bawah ini berasal dari satu *brief* yang sama persis, dijalankan dua kali agar perbedaannya langsung terlihat berdampingan. Klik gambar mana pun untuk melihat ukuran penuh.
 
-> **Catatan Pemakaian**: Instruksi internal untuk AI (`SKILL.md`, `AGENTS.md`, `references/`) ditulis dalam Bahasa Inggris presisi tinggi agar dipatuhi maksimal oleh semua model, namun **kamu tetap bebas memberi perintah (*prompt*) dalam Bahasa Indonesia seperti biasa**.
+### UI
 
----
+Dengan `/unprompted-ui` + `/unprompted-direction`. Filter `unprompted` membersihkan *slop*; `DESIGN.md` memberi arah tipografi, permukaan warna, dan ritme ruang.
 
-## Tantangan Interaktif: Temukan Pola AI Slop!
+| **Sebelum: tanpa unprompted** | **Sesudah: unprompted + `DESIGN.md`** |
+|:--|:--|
+| <a href="assets/compare/ui/without.png"><img src="assets/compare/ui/without.png" alt="Sebelum: halaman gelap dengan gradasi neon ungu-pink, badge kilau, bola blur bercahaya, klaim palsu 0.0001ms, dan tiga kartu emoji" width="100%"></a> | <a href="assets/compare/ui/with-all.png"><img src="assets/compare/ui/with-all.png" alt="Sesudah: komposisi kertas editorial hangat dengan judul serif tajam, tabel benchmark tabular terverifikasi, dan grid arsitektural hairline 1px" width="100%"></a> |
+| Keluaran AI tanpa panduan: gradasi ungu-pink neon, bola cahaya blur, angka karangan, dan tiga kartu identik. | *Slop* dibersihkan oleh `unprompted`; tipografi editorial, permukaan hangat, dan struktur `7fr/5fr` dipandu oleh `DESIGN.md`. |
 
-Perhatikan potongan 12 baris komponen React di bawah ini—hasil khas ketika kita mengetik *"tolong buatkan landing page modern"* ke AI biasa. **Berapa ciri khas "AI Slop" yang bisa kamu temukan sebelum membuka kunci jawabannya?**
+Dua kondisi parsial berikut memperlihatkan mengapa kedua bagian sama-sama dibutuhkan:
 
-```tsx
-export function Hero() {
-  return (
-    <section className="relative bg-slate-950 py-20 text-center">
-      <div className="absolute top-0 left-1/3 w-96 h-96 bg-purple-600 rounded-full blur-3xl opacity-30" />
-      <span className="px-4 py-1 rounded-full backdrop-blur-md">✨ Next-Generation Cloud</span>
-      <h1 className="text-6xl font-bold bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-        Supercharge your workflow with Acme Corp
-      </h1>
-      <div className="mt-10 grid grid-cols-3 gap-6">
-        <div className="rounded-2xl shadow-xl p-6 transition-all hover:scale-105">🚀 Blazing Fast</div>
-      </div>
-    </section>
-  );
-}
-```
+| **Parsial: filter unprompted saja** | **Parsial: `DESIGN.md` saja** |
+|:--|:--|
+| <a href="assets/compare/ui/filter-only.png"><img src="assets/compare/ui/filter-only.png" alt="Parsial: filter unprompted tanpa DESIGN.md menghasilkan draf monokrom jujur tanpa angka palsu maupun gradasi" width="100%"></a> | <a href="assets/compare/ui/direction-only.png"><img src="assets/compare/ui/direction-only.png" alt="Parsial: palet dan font DESIGN.md diterapkan tanpa filter unprompted, masih bocor badge kilau, slogan bombastis, dan kartu 10,000% ROI" width="100%"></a> |
+| Semua klise dan angka palsu hilang, menyisakan kerangka monokrom jujur berlabel `DRAFT · NO DESIGN.MD` yang menunggu arah desain. | Warna kertas hangat dan font serif sudah masuk, tetapi AI masih menyelipkan *sparkle badge*, klaim `10,000% ROI`, dan tiga kartu emoji. |
 
-<details>
-<summary><strong>▶ Klik untuk membuka 9 pelanggaran yang ditangkap <code>slop-audit.mjs</code> (Skor: 0 / 100 · Grade F)</strong></summary>
+### Copywriting
 
-<br />
+Dengan `/unprompted-copywriting`. Satu pengumuman rilis, dijalankan dua kali.
 
-| Baris | Kode Aturan | Level | Kenapa Ini Terlihat Seperti "AI Slop" |
-| :--- | :--- | :--- | :--- |
-| `:4` | `SLOP-VIS-001` | `ERROR` | Bola cahaya dekoratif `blur-3xl rounded-full opacity-30` di belakang *hero* |
-| `:5` | `SLOP-CPY-002` | `ERROR` | Emoji kilau `✨` klise di dalam *pill badge* |
-| `:5` | `SLOP-CPY-001` | `ERROR` | Kata promosi kosong `"Next-Generation"` |
-| `:6` | `SLOP-COL-001` | `ERROR` | Gradasi khas AI `from-indigo-500 via-purple-500 to-pink-500` |
-| `:6` | `SLOP-COL-003` | `ERROR` | Teks judul gradasi pelangi (`bg-clip-text text-transparent`) |
-| `:6` | `SLOP-TYP-001` | `WARN` | Ukuran besar `text-6xl` tanpa *negative letter-spacing* (`tracking-tight`) |
-| `:7` | `SLOP-CPY-001` | `ERROR` | Slogan klise `"Supercharge your"` + `:7` `SLOP-CPY-003` teks dummy `"Acme Corp"` |
-| `:10` | `SLOP-MOT-001` | `WARN` | `transition-all` menganimasikan properti *layout* dan memicu patah-patah (*jank*) |
-| `:10` | `SLOP-MOT-002` | `WARN` | Efek membal `hover:scale-105` pada kartu + `:10` `SLOP-CPY-002` emoji `🚀` |
+<a href="assets/compare/copywriting/before-after.png"><img src="assets/compare/copywriting/before-after.png" alt="Sebelum: rilis penuh emoji roket dan kalimat bombastis; Sesudah: catatan rilis lugas yang menjelaskan kompresi kamus zstd dan batas retry S3" width="100%"></a>
 
-</details>
+### Aksesibilitas
 
-<details>
-<summary><strong>▶ Klik untuk melihat hasil <em>rewrite</em> berstandar Unprompted (Skor: <code>100 / 100 · Grade A</code>)</strong></summary>
+Dengan `/unprompted-a11y`. Satu formulir masuk konsol, dijalankan dua kali.
 
-<br />
+<a href="assets/compare/a11y/before-after.png"><img src="assets/compare/a11y/before-after.png" alt="Sebelum: teks abu pucat 2.1:1, input hanya mengandalkan placeholder, tombol radio tunggal, dan tautan biru tanpa garis bawah; Sesudah: label kontras 14.8:1, focus ring tegas, pesan validasi jelas, checkbox, dan tautan bergaris bawah" width="100%"></a>
 
-```tsx
-export function Hero() {
-  return (
-    <header className="max-w-6xl mx-auto py-20 px-6 bg-[#f7f5f0] text-[#181614] border-b border-[#181614]/12">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
-        <div className="md:col-span-7">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#78736b]">
-            INFRASTRUKTUR EDGE // JAKARTA &amp; SINGAPURA
-          </p>
-          <h1 className="mt-3 font-serif text-5xl tracking-tight leading-none">
-            Deploy kontainer produksi dalam <em className="text-[#d43d22]">1,8 detik</em>.
-          </h1>
-        </div>
-        <dl className="md:col-span-5 border border-[#181614]/12 bg-[#fdfcfa] p-5 tabular-nums text-sm divide-y divide-[#181614]/12">
-          <div className="flex justify-between py-2"><dt className="text-[#524e48]">Cold-boot VM</dt><dd className="font-mono">118 ms</dd></div>
-          <div className="flex justify-between py-2"><dt className="text-[#524e48]">RTT IIX Jakarta</dt><dd className="font-mono">1.4 ms</dd></div>
-        </dl>
-      </div>
-    </header>
-  );
-}
-```
+### Layout mobile
 
-</details>
+Dengan `/unprompted-mobile`. Satu tampilan *deployment* di layar ponsel, dijalankan dua kali.
+
+<a href="assets/compare/mobile/before-after.png"><img src="assets/compare/mobile/before-after.png" alt="Sebelum: judul terpotong, tombol 22px kekecilan, dan tabel 5 kolom meluber ke samping; Sesudah: judul proporsional, baris ledger bertumpuk rapi dengan angka tabular, dan tombol utama 44px+" width="100%"></a>
+
+### Kode sumber
+
+Dengan `/unprompted-code`. Satu modul *retry* TypeScript, dijalankan dua kali.
+
+<a href="assets/compare/code/before-after.png"><img src="assets/compare/code/before-after.png" alt="Sebelum: komentar pembatas ASCII, log penuh emoji, dan komentar yang sekadar mengulang baris kode; Sesudah: kode bersih dengan satu komentar yang menjelaskan alasan teknis backoff S3 503 SlowDown" width="100%"></a>
 
 ---
 
-## Cara Kerja Siklus Verifikasi Mandiri Agent
+## Instalasi
 
-```mermaid
-flowchart LR
-    Prompt["Prompt Kamu (Bahasa Indonesia / Inggris)"] --> P1["1. Kunci Arah Estetika"]
-    P1 --> P2["2. Terapkan Daftar Larangan Slop"]
-    P2 --> P3["3. Setel Token OKLCH & Tipografi"]
-    P3 --> P4["4. Susun Layout Asimetris & Hairline"]
-    P4 --> Audit["5. Jalankan node slop-audit.mjs"]
-    Audit -- "Ada Error / Warning" --> Fix["Perbaiki Baris Otomatis"]
-    Fix --> Audit
-    Audit -- "100/100 Grade A" --> Ship["Sajikan UI ke Pengguna"]
+`unprompted` dikemas mengikuti standar terbuka `agentskills.io`—satu folder per skill di dalam `skills/`—dilengkapi *native plugin manifest* untuk agent yang memiliki *plugin manager* bawaan. Panduan lengkap instalasi, pembaruan, dan penghapusan tersedia di [GUIDE.md](GUIDE.md#3-install-update-and-remove-by-agent).
+
+### Installer interaktif (direkomendasikan)
+
+Satu perintah untuk membuka *setup wizard*. Otomatis mendeteksi agent apa saja yang terpasang di komputermu, menanyakan cakupan proyek atau global, pilihan skill, serta mode pemakaian bawaan.
+
+```bash
+npx github:mocasus/unprompted
 ```
 
----
+### Direktori terbuka `skills.sh`
 
-## Panduan Instalasi Interaktif per Agent
-
-Klik platform AI/editor yang kamu gunakan di bawah ini untuk melihat perintah instalasinya:
-
-<details open>
-<summary><strong>⚡ Instalasi Cepat 1 Baris (<code>npx skills</code> atau Universal CLI)</strong></summary>
-
-<br />
-
-Pasang langsung menggunakan CLI ekosistem terbuka [`agentskills.io`](https://agentskills.io):
 ```bash
 npx skills add mocasus/unprompted
 ```
 
-Atau *clone* satu kali dan pasang ke **proyek mana pun** maupun **secara global di seluruh agent komputermu**:
-```bash
-git clone https://github.com/mocasus/unprompted.git
-cd unprompted
-
-# Pasang GLOBAL ke Antigravity, Hermes Agent, OpenClaw, Claude Code & Codex sekaligus:
-node scripts/install.mjs --global
-
-# Pasang ke folder proyek web tertentu (sekalian menyalin styles/unprompted-tokens.css):
-node scripts/install.mjs --target /path/ke/proyek-web --with-tokens
-```
-
-</details>
-
-<details>
-<summary><strong>🪐 Google Antigravity (<code>.agents/skills/</code> + <code>GEMINI.md</code>)</strong></summary>
-
-<br />
+### Antigravity — Plugin
 
 ```bash
-# Per proyek (bisa di-commit ke Git bersama tim):
-node scripts/install.mjs --target /path/ke/proyek --agents antigravity --with-tokens
-
-# Global di komputer (~/.gemini/config/skills/unprompted):
-node scripts/install.mjs --global --agents antigravity
+agy plugin install https://github.com/mocasus/unprompted
 ```
-Mendukung *progressive disclosure* penuh: konteks utama tetap hemat token, dan referensi desain + linter baru dipanggil saat kamu meminta pembuatan/perbaikan UI web.
 
-</details>
+### Claude Code — Plugin
 
-<details>
-<summary><strong>🏛️ Hermes Agent (<code>~/.hermes/skills/design/unprompted</code>)</strong></summary>
+```text
+/plugin marketplace add https://github.com/mocasus/unprompted
+/plugin install unprompted@unprompted
+```
 
-<br />
+### Codex — Plugin
 
 ```bash
-node scripts/install.mjs --global --agents hermes
+codex plugin marketplace add mocasus/unprompted
+codex plugin add unprompted@unprompted
 ```
-Memasang paket standar `agentskills.io` (`SKILL.md`, `references/`, `assets/`, `scripts/`) langsung ke direktori `~/.hermes/skills/design/unprompted/`.
 
-</details>
-
-<details>
-<summary><strong>🦞 OpenClaw (Skill + Fragmen Selera Desain <code>SOUL.md</code> &amp; <code>AGENTS.md</code>)</strong></summary>
-
-<br />
+### Cursor — Plugin
 
 ```bash
-# 1. Pasang skill ke ~/.openclaw/skills/unprompted:
-node scripts/install.mjs --global --agents openclaw
-
-# 2. (Opsional) Suntikkan selera desain anti-slop langsung ke kepribadian OpenClaw:
-cat adapters/openclaw/SOUL.fragment.md >> ~/.openclaw/workspace/SOUL.md
-cat adapters/openclaw/AGENTS.fragment.md >> ~/.openclaw/workspace/AGENTS.md
+agent plugin marketplace add https://github.com/mocasus/unprompted
 ```
-Sudah dilengkapi `.clawhubignore` dan metadata `openclaw` untuk publikasi ke ClawHub.
 
-</details>
+Lalu buka **Customize**, cari **unprompted**, dan pilih **Install**.
 
-<details>
-<summary><strong>🧡 Claude Code &amp; OpenAI Codex</strong></summary>
-
-<br />
+### Hermes Agent — Skills
 
 ```bash
-# Pasang global (~/.claude/skills/unprompted & ~/.codex/skills/unprompted):
-node scripts/install.mjs --global --agents claude,codex
-
-# Atau per proyek (.claude/skills/unprompted + CLAUDE.md + AGENTS.md):
-node scripts/install.mjs --target /path/ke/proyek --agents claude,codex
+npx github:mocasus/unprompted --global --agents hermes
 ```
 
-</details>
+Menyalin ketujuh folder skill standar `agentskills.io` langsung ke `~/.hermes/skills/design/`.
 
-<details>
-<summary><strong>🖱️ Cursor, GitHub Copilot, Windsurf, Cline, Kiro &amp; Trae</strong></summary>
-
-<br />
+### OpenClaw — Skills & Persona Workspace
 
 ```bash
-# Pilih satu atau gabungkan beberapa editor sekaligus:
-node scripts/install.mjs --target /path/ke/proyek --agents cursor,copilot,windsurf,cline,kiro,trae
+npx github:mocasus/unprompted --global --agents openclaw
 ```
-| Editor / Agent | File yang Dipasang | Perilaku |
+
+Memasang ketujuh skill ke `~/.openclaw/skills/`. Untuk menyuntikkan selera desain anti-slop ke kepribadian utama OpenClaw, tambahkan isi `adapters/openclaw/SOUL.fragment.md` ke `~/.openclaw/workspace/SOUL.md`.
+
+### Cline — Plugin
+
+```bash
+cline plugin install https://github.com/mocasus/unprompted.git
+```
+
+Untuk ekstensi VS Code / JetBrains, jalankan `npx github:mocasus/unprompted --target . --agents cline`.
+
+### Kimi Code — Plugin
+
+```text
+/plugins install https://github.com/mocasus/unprompted
+```
+
+### Qoder — Plugin
+
+Clone repository ini lalu impor `.qoder-plugin/plugin.json` melalui **Settings > Plugins > + Create Plugin**, atau jalankan `npx skills add mocasus/unprompted -a qoder`.
+
+### Qwen Code, Copilot, Windsurf, Kiro & Trae
+
+```bash
+npx github:mocasus/unprompted --target . --agents qwen,copilot,windsurf,kiro,trae
+```
+
+### File tunggal mandiri (`unprompted.md`)
+
+`unprompted.md` merangkum 36 aturan inti dan Delivery Gate ke dalam satu file Markdown yang bisa langsung ditempel ke jendela chat web apa pun tanpa instalasi folder:
+
+```bash
+curl -fsSL -o unprompted.md https://raw.githubusercontent.com/mocasus/unprompted/main/unprompted.md
+```
+
+---
+
+## Daftar Skill
+
+| Skill | Cakupan | Kapan Dipakai |
 | :--- | :--- | :--- |
-| **Cursor** | `.cursor/rules/unprompted.mdc` | Aktif otomatis saat membuka file frontend (`*.tsx`, `*.css`, `*.astro`, dll.) |
-| **Copilot** | `.github/copilot-instructions.md` | Ditambahkan dengan aman tanpa menimpa aturan repo yang sudah ada |
-| **Windsurf / Cline** | `.windsurfrules` / `.clinerules` | Menegakkan 5-Phase Craft Protocol + audit `slop-audit` |
-| **Kiro / Trae** | `.kiro/steering/unprompted-design.md` / `.trae/rules/project_rules.md` | Steering rules spesifik file UI |
-
-</details>
-
----
-
-## Palet Warna OKLCH & Tipografi Terkurasi
-
-Hindari silau `#ffffff` murni di atas `#000000` atau mode gelap `#0f172a` + ungu `#6366f1`. `unprompted` menyertakan 4 arah palet netral bernuansa (`90%` permukaan netral, `<= 10%` satu warna aksen tajam) serta skala tipografi proporsional `clamp()`:
-
-![4 Curated Tinted OKLCH Palettes](./docs/assets/palettes.svg)
-
-<details>
-<summary><strong>▶ Lihat cuplikan CSS Custom Properties siap pakai (<code>assets/tokens.css</code>)</strong></summary>
-
-<br />
-
-```css
-:root {
-  --bg-canvas: oklch(0.973 0.007 85);       /* #f7f5f0 — kertas editorial hangat */
-  --bg-surface: oklch(0.991 0.004 85);      /* #fdfcfa — permukaan panel */
-  --fg-primary: oklch(0.205 0.012 65);      /* #181614 — tinta karbon pekat */
-  --fg-secondary: oklch(0.415 0.014 68);    /* #524e48 — teks sekunder */
-  --border-hairline: rgba(24, 22, 20, 0.12);
-  --accent: oklch(0.545 0.195 32);          /* #d43d22 — vermilion editorial */
-
-  --font-display: "Instrument Serif", "Newsreader", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", "Inter Tight", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
-}
-```
-File lengkap mode terang & gelap tersedia di [`skills/unprompted/assets/tokens.css`](./skills/unprompted/assets/tokens.css), beserta halaman demo utuh berpredikat `100/100 Grade A` di [`skills/unprompted/assets/reference-patterns.html`](./skills/unprompted/assets/reference-patterns.html).
-
-</details>
+| `unprompted` | 36 aturan inti, tiga tingkat keparahan, kontrak `DESIGN.md`, Delivery Gate | Semua tugas. Filter fondasi utama |
+| `unprompted-ui` | Komposisi ruang, permukaan warna, mekanika tipografi, gerak, Core Web Vitals | Landing page, aplikasi web, komponen UI |
+| `unprompted-direction` | Menyusun atau mengekstrak `DESIGN.md` + CSS token OKLCH semantik | Proyek baru & penentuan arah visual brand |
+| `unprompted-copywriting` | Judul, CTA, metrik jujur, ritme kalimat non-AI, microcopy | Teks antarmuka, catatan rilis, dokumentasi |
+| `unprompted-a11y` | Kalkulasi kontras WCAG 2.2 (`contrast-check.mjs`), keyboard, fokus, label form | Aksesibilitas & kontrol interaktif |
+| `unprompted-mobile` | Reflow `320px+`, area sentuh `44px`, adaptasi tabel ke ledger, bebas meluber | Desain responsif & tampilan ponsel |
+| `unprompted-code` | Menghapus banner ASCII, komentar pengulang kode, log emoji, wrapper mati | Kebersihan kode sumber |
 
 ---
 
-## Slop Linter Otomatis (`slop-audit.mjs`)
+## Mode pemakaian (`During` & `After`)
 
-Tanpa instalasi paket `npm` apa pun—murni Node.js (`>= 18`). Memindai ribuan baris `.html`, `.css`, `.scss`, `.jsx`, `.tsx`, `.vue`, `.svelte`, dan `.astro` dalam hitungan milidetik.
+- **During** memandu pekerjaan selagi dibangun dan menutup respons dengan laporan `UNPROMPTED DELIVERY GATE`.
+- **After** mengaudit pekerjaan yang sudah ada terlebih dahulu: menyajikan daftar temuan bernomor (`[U-xx] file:line`), menunggu persetujuanmu bagian mana yang ingin diperbaiki, lalu mengeksekusi perbaikan.
+
+Simpan preferensi bawaan satu kali agar agent tidak perlu bertanya di awal sesi:
 
 ```bash
-# Laporan manusia + Craft Score (0–100, Grade A–F)
-node skills/unprompted/scripts/slop-audit.mjs ./src
+npx github:mocasus/unprompted --mode during
+```
 
-# Mode ketat untuk GitHub Actions / CI (gagal jika ada warning atau error)
+---
+
+## CLI Verifier Otomatis
+
+Dua skrip Node.js tanpa dependensi tersedia di dalam `skills/` untuk audit mandiri oleh agent maupun pipeline CI:
+
+```bash
+# Pindai file HTML, CSS, Tailwind, JSX, TSX, Vue, Svelte, atau Astro (Skor 0–100, Grade A–F):
 node skills/unprompted/scripts/slop-audit.mjs ./src --strict
 
-# Output JSON terstruktur untuk dibaca ulang otomatis oleh AI Agent
-node skills/unprompted/scripts/slop-audit.mjs ./src --json
+# Verifikasi rasio kontras WCAG 2.2 AA/AAA pada pasangan warna hex atau file token CSS:
+node skills/unprompted-a11y/scripts/contrast-check.mjs --css ./skills/unprompted/assets/tokens.css
 ```
-
-<details>
-<summary><strong>▶ Buka daftar lengkap 12 kode aturan <code>slop-audit</code></strong></summary>
-
-<br />
-
-| Kode Aturan | Level | Pola yang Dideteksi |
-| :--- | :--- | :--- |
-| `SLOP-COL-001` | `ERROR` | Rantai gradasi ungu / indigo / violet / pink khas AI |
-| `SLOP-COL-002` | `WARN` | Warna hex default AI (`#6366f1`, `#8b5cf6`, `#a855f7`, `#ec4899`) |
-| `SLOP-COL-003` | `ERROR` | Teks judul transparan bergaya gradasi pelangi (`bg-clip-text text-transparent`) |
-| `SLOP-VIS-001` | `ERROR` | Bola cahaya dekoratif melayang (`blur-3xl rounded-full`) |
-| `SLOP-VIS-002` | `WARN` | Tumpukan *glassmorphism* berlebihan (`backdrop-blur` `>= 3` kali per file) |
-| `SLOP-LAY-001` | `WARN` | Pengulangan *card-prison* (`rounded-2xl/3xl + shadow` `>= 3` kali per file) |
-| `SLOP-TYP-001` | `WARN` | Judul besar (`text-5xl+`) tanpa *optical letter-spacing* rapat |
-| `SLOP-MOT-001` | `WARN` | Anti-pattern `transition-all` yang membebani *layout* |
-| `SLOP-MOT-002` | `WARN` | Efek membal `hover:scale-105+` pada seluruh kartu |
-| `SLOP-CPY-001` | `ERROR` | Kalimat promosi klise khas AI (*"Supercharge"*, *"Unlock the power"*, *"Seamlessly"*, dll.) |
-| `SLOP-CPY-002` | `ERROR` | Penggunaan emoji dekoratif (`✨`, `🚀`, `⚡`, `🔥`) pada elemen UI |
-| `SLOP-CPY-003` | `ERROR` | Sisa teks *placeholder* mentah (`Lorem ipsum`, `Acme Corp`, `John Doe`, `example.com`) |
-
-Tambahkan komentar `/* slop-audit-ignore */` atau `<!-- slop-audit-ignore -->` jika satu baris memang sengaja dikecualikan.
-
-</details>
-
-<details>
-<summary><strong>▶ Lihat contoh tampilan laporan terminal</strong></summary>
-
-<br />
-
-```text
-==================================================================
- UNPROMPTED // SLOP AUDIT REPORT
-==================================================================
- Files scanned : 1
- Craft Score   : 100 / 100 (Grade A)
- Diagnostics   : 0 error(s), 0 warning(s)
-------------------------------------------------------------------
- PASS — Zero AI slop patterns detected. Ship with confidence.
-==================================================================
-```
-
-</details>
 
 ---
 
-## Peta Direktori Repository
+## Pembaruan
 
-```text
-unprompted/
-├── AGENTS.md                                     # Aturan kerja universal di level root
-├── docs/assets/                                  # Banner & diagram SVG adaptif Light/Dark
-├── skills/unprompted/                            # Paket standar terbuka agentskills.io
-│   ├── SKILL.md                                  # 5-Phase Craft Protocol (Antigravity / Hermes / OpenClaw)
-│   ├── references/
-│   │   ├── manifesto-and-banned-patterns.md      # Daftar larangan klise AI & penggantinya
-│   │   ├── typography-and-color-tokens.md        # Palet OKLCH, pasangan font & skala clamp()
-│   │   └── layouts-and-microinteractions.md      # Split asimetris, grid hairline 1px & mikro-interaksi
-│   ├── assets/
-│   │   ├── tokens.css                            # CSS custom properties siap produksi (terang/gelap)
-│   │   └── reference-patterns.html               # Halaman referensi live berskor 100/100 Grade A
-│   └── scripts/slop-audit.mjs                    # CLI linter UI otomatis tanpa dependensi
-├── adapters/                                     # File aturan siap pasang untuk 11+ AI coding agent
-├── scripts/install.mjs                           # Installer lintas-agent (proyek & global)
-└── test/run-tests.mjs                            # Pengujian otomatis menyeluruh
-```
-
-## Pengujian & Kontribusi
+Perbarui seluruh instalasi skill global dengan satu perintah:
 
 ```bash
-npm test
+npx github:mocasus/unprompted --update
 ```
 
-MIT © [mocasus](https://github.com/mocasus)
+---
+
+## FAQ
+
+**Apakah `unprompted` memaksakan satu gaya desain tertentu?**
+Tidak. Filter inti (`unprompted`) membuang pola klise statistik AI tanpa mendikte satu gaya tunggal. Karakter visual positif ditentukan oleh `DESIGN.md` milik proyekmu sendiri—dan bila belum ada, `unprompted-direction` membantu merumuskannya sesuai domain produkmu.
+
+**Agent mana saja yang didukung?**
+Antigravity, Claude Code, Codex, Cursor, Hermes Agent, OpenClaw, Cline, GitHub Copilot, Windsurf, Kiro, Trae, Qoder, Kimi Code, Qwen Code, OpenCode, Gemini CLI, Continue, dan Amp—total 18 lingkungan agent melalui installer maupun *native plugin manifest*.
+
+---
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=mocasus/unprompted&type=Date)](https://star-history.com/#mocasus/unprompted&Date)
+
+## Kontribusi
+
+Menemukan pola *AI slop* baru yang belum tertangkap atau celah aturan? Buka [issue](https://github.com/mocasus/unprompted/issues) atau pelajari [CONTRIBUTING.md](CONTRIBUTING.md) dan [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+<hr>
+
+<p align="center"><em>“unprompted membersihkan klise statistik AI dari UI, tulisan, dan kodemu.<br>
+Karakter desain yang berkelas lahir dari <code>DESIGN.md</code>—dan sudut pandangmu sendiri.”</em></p>
+
+<hr>
+
+## Lisensi
+
+MIT: [LICENSE](LICENSE)

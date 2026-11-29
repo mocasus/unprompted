@@ -1,0 +1,15 @@
+{
+  "name": "unprompted",
+  "description": "Unprompted: Anti-Slop Rules, DESIGN.md Direction & Automated Verification for AI Coding Agents.",
+  "owner": {
+    "name": "mocasus"
+  },
+  "plugins": [
+    {
+      "name": "unprompted",
+      "source": "./",
+      "version": "2.0.0",
+      "description": "Stops generic AI slop across UI, copywriting, accessibility, mobile layout, and code. Ships as seven modular skills plus automated CLI verifiers."
+    }
+  ]
+}

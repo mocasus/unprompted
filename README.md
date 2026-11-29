@@ -1,353 +1,276 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png">
+    <img src="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png" alt="unprompted" width="100%" />
+  </picture>
+</p>
+
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/banner-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/banner-light.svg" />
-  <img alt="unprompted — Make AI-generated websites look human-directed" src="./docs/assets/banner-light.svg" width="100%" />
-</picture>
+# Rules & Direction for AI Coding Agents
 
-<br />
+<code>npx github:mocasus/unprompted</code>
+
+[Guide](GUIDE.md) · [Roadmap](ROADMAP.md) · [Install](#install) · [Skills](#skills) · [CLI Gates](#automated-cli-gates) · [FAQ](#faq) · [Bahasa Indonesia](README.id.md)
 
 [![CI](https://github.com/mocasus/unprompted/actions/workflows/ci.yml/badge.svg)](https://github.com/mocasus/unprompted/actions/workflows/ci.yml)
-[![Spec: agentskills.io](https://img.shields.io/badge/spec-agentskills.io-181614?style=flat-square)](https://agentskills.io)
-[![Dependencies: 0](https://img.shields.io/badge/dependencies-0-175C47?style=flat-square)](./package.json)
-[![Craft Target: 100/100 Grade A](https://img.shields.io/badge/craft_audit-100%2F100_Grade_A-D43D22?style=flat-square)](./skills/unprompted/scripts/slop-audit.mjs)
-[![License: MIT](https://img.shields.io/badge/license-MIT-524E48?style=flat-square)](./LICENSE)
-
-**[English](./README.md)** · **[Bahasa Indonesia](./README.id.md)**
-
-[Visual Diff](#before-vs-after) · [Spot-the-Slop Challenge](#interactive-challenge-spot-the-ai-slop) · [Quick Install](#interactive-agent-setup) · [Tinted Palettes](#curated-oklch-palettes--typography) · [Slop Linter CLI](#automated-slop-linter-slop-auditmjs)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
+[![skills.sh](https://skills.sh/b/mocasus/unprompted?style=flat-square)](https://skills.sh/mocasus/unprompted)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-175C47?style=flat-square)](package.json)
+[![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
 
 </div>
 
 ---
 
-## Before vs. After
+**unprompted** is a session rulebook and verification kit for AI coding agents. It blocks statistical LLM clichés across UI, copywriting, accessibility, mobile reflow, and source code. Inside are **36 numbered rules in three tiers**, a mandatory **`UNPROMPTED DELIVERY GATE`**, **seven modular skills** loaded progressively when a task needs them, and **zero-dependency CLI verifiers** (`slop-audit` and `contrast-check`).
 
-Every unguided LLM converges toward the same statistical median: indigo-to-purple-to-pink gradients, floating `blur-3xl` orbs, centered sparkle pills, three identical `rounded-2xl shadow-xl` cards, uncalibrated `Inter`, and hollow SaaS hype (*"Supercharge your workflow"*).
+Like any honest filter, removing slop alone does not invent brand taste: visual identity belongs in your project's `DESIGN.md` (written by hand or scaffolded with `unprompted-direction`). Without `DESIGN.md`, `unprompted` strips every cliché and labels UI output `DRAFT (NO DESIGN.MD)`.
 
-**`unprompted`** rewires how your coding agent designs, writes, and verifies frontend interfaces—replacing generic templates with **editorial typography, tinted OKLCH surfaces, asymmetric spatial rhythm, and an automated zero-dependency UI linter**.
+## Before and after
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/comparison-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/comparison-light.svg" />
-  <img alt="Before vs After: Typical Prompted AI Slop vs Unprompted Craft" src="./docs/assets/comparison-light.svg" width="100%" />
-</picture>
+Every comparison below runs the exact same product brief twice so the difference is visible at a glance. Click any image to inspect full resolution.
 
----
+### UI
 
-## Interactive Challenge: Spot the AI Slop
+With `/unprompted-ui` + `/unprompted-direction`. Removing slop clears the noise; `DESIGN.md` supplies typography, surface polarity, and spatial rhythm.
 
-Read this 12-line React hero—typical output from a single *"make me a modern landing page"* prompt. **How many distinct AI slop tells can you spot before clicking reveal?**
+| **Before: without unprompted** | **After: unprompted + `DESIGN.md`** |
+|:--|:--|
+| <a href="assets/compare/ui/without.png"><img src="assets/compare/ui/without.png" alt="Before: dark slate landing page with purple-pink neon gradients, sparkle badge, glowing blur orbs, invented 0.0001ms stats, and three emoji cards" width="100%"></a> | <a href="assets/compare/ui/with-all.png"><img src="assets/compare/ui/with-all.png" alt="After: warm editorial paper composition with serif display headline, verified tabular benchmark ledger, and shared 1px hairline architecture grid" width="100%"></a> |
+| Typical unguided LLM output: neon purple gradients, glow blobs, invented claims, and three identical shadow cards. | Slop eliminated by `unprompted`; editorial typography, warm paper surfaces, and `7fr/5fr` structure supplied by `DESIGN.md`. |
 
-```tsx
-export function Hero() {
-  return (
-    <section className="relative bg-slate-950 py-20 text-center">
-      <div className="absolute top-0 left-1/3 w-96 h-96 bg-purple-600 rounded-full blur-3xl opacity-30" />
-      <span className="px-4 py-1 rounded-full backdrop-blur-md">✨ Next-Generation Cloud</span>
-      <h1 className="text-6xl font-bold bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-        Supercharge your workflow with Acme Corp
-      </h1>
-      <div className="mt-10 grid grid-cols-3 gap-6">
-        <div className="rounded-2xl shadow-xl p-6 transition-all hover:scale-105">🚀 Blazing Fast</div>
-      </div>
-    </section>
-  );
-}
-```
+The two intermediate states show why both halves are necessary:
 
-<details>
-<summary><strong>▶ Click to reveal all 9 diagnostics caught by <code>slop-audit.mjs</code> (Score: 0 / 100 · Grade F)</strong></summary>
+| **Partial: unprompted filter alone** | **Partial: `DESIGN.md` alone** |
+|:--|:--|
+| <a href="assets/compare/ui/filter-only.png"><img src="assets/compare/ui/filter-only.png" alt="Partial: unprompted filter without DESIGN.md, clean monochrome draft with fake numbers and gradients removed" width="100%"></a> | <a href="assets/compare/ui/direction-only.png"><img src="assets/compare/ui/direction-only.png" alt="Partial: DESIGN.md palette and fonts applied without unprompted filter, still leaking sparkle badges, hype slogans, and 10,000% ROI cards" width="100%"></a> |
+| Every cliché and fake number is gone, leaving an honest monochrome `DRAFT · NO DESIGN.MD` waiting for visual direction. | Warm paper and serif type are present, yet the agent still sneaks in sparkle badges, `10,000% ROI` hype, and three bouncy emoji cards. |
 
-<br />
+### Copywriting
 
-| Line | Rule ID | Severity | Why It Screams "AI Slop" |
-| :--- | :--- | :--- | :--- |
-| `:4` | `SLOP-VIS-001` | `ERROR` | Floating decorative `blur-3xl rounded-full opacity-30` glow orb behind hero |
-| `:5` | `SLOP-CPY-002` | `ERROR` | `✨` sparkle emoji crutch inside pill badge |
-| `:5` | `SLOP-CPY-001` | `ERROR` | Hollow buzzword `"Next-Generation"` |
-| `:6` | `SLOP-COL-001` | `ERROR` | Default `from-indigo-500 via-purple-500 to-pink-500` gradient |
-| `:6` | `SLOP-COL-003` | `ERROR` | Rainbow `bg-clip-text text-transparent` heading |
-| `:6` | `SLOP-TYP-001` | `WARN` | `text-6xl` display heading without negative optical tracking (`tracking-tight`) |
-| `:7` | `SLOP-CPY-001` | `ERROR` | Hollow buzzword `"Supercharge your"` + `:7` `SLOP-CPY-003` `"Acme Corp"` placeholder |
-| `:10` | `SLOP-MOT-001` | `WARN` | `transition-all` animates layout properties and causes jank |
-| `:10` | `SLOP-MOT-002` | `WARN` | `hover:scale-105` rubbery card bounce + `:10` `SLOP-CPY-002` `🚀` emoji crutch |
+With `/unprompted-copywriting`. One release note, run twice.
 
-</details>
+<a href="assets/compare/copywriting/before-after.png"><img src="assets/compare/copywriting/before-after.png" alt="Before: release note filled with rocket emojis, paradigm shift hype, and bold buzzword bullets; After: plain factual release summary naming zstd dictionary reuse and S3 retry budgets" width="100%"></a>
 
-<details>
-<summary><strong>▶ Click to see the <code>100 / 100 · Grade A</code> Unprompted rewrite</strong></summary>
+### Accessibility
 
-<br />
+With `/unprompted-a11y`. One cluster sign-in form, run twice.
 
-```tsx
-export function Hero() {
-  return (
-    <header className="max-w-6xl mx-auto py-20 px-6 bg-[#f7f5f0] text-[#181614] border-b border-[#181614]/12">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
-        <div className="md:col-span-7">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#78736b]">
-            EDGE RUNTIME // JAKARTA &amp; SINGAPORE
-          </p>
-          <h1 className="mt-3 font-serif text-5xl tracking-tight leading-none">
-            Deploy production containers in <em className="text-[#d43d22]">1.8 seconds</em>.
-          </h1>
-        </div>
-        <dl className="md:col-span-5 border border-[#181614]/12 bg-[#fdfcfa] p-5 tabular-nums text-sm divide-y divide-[#181614]/12">
-          <div className="flex justify-between py-2"><dt className="text-[#524e48]">P99 Cold Boot</dt><dd className="font-mono">118 ms</dd></div>
-          <div className="flex justify-between py-2"><dt className="text-[#524e48]">Domestic RTT</dt><dd className="font-mono">1.4 ms</dd></div>
-        </dl>
-      </div>
-    </header>
-  );
-}
-```
+<a href="assets/compare/a11y/before-after.png"><img src="assets/compare/a11y/before-after.png" alt="Before: pale 2.1:1 grey text, placeholder-only inputs, a lone radio button, and un-underlined blue link; After: 14.8:1 carbon labels, visible focus ring, explicit validation text, checkbox, and underlined recovery link" width="100%"></a>
 
-</details>
+### Mobile layout
+
+With `/unprompted-mobile`. One deployment view on a phone viewport, run twice.
+
+<a href="assets/compare/mobile/before-after.png"><img src="assets/compare/mobile/before-after.png" alt="Before: clipped desktop heading, tiny 22px filter pills, and a 5-column table overflowing horizontally; After: fluid heading, stacked node ledger rows with tabular numbers, and a 44px+ primary action button" width="100%"></a>
+
+### Code
+
+With `/unprompted-code`. One TypeScript retry helper, run twice.
+
+<a href="assets/compare/code/before-after.png"><img src="assets/compare/code/before-after.png" alt="Before: ASCII banner comments, emoji console logs, and comments restating every line; After: clean self-documenting loop with one comment explaining S3 503 SlowDown backoff" width="100%"></a>
 
 ---
 
-## How the Self-Verifying Agent Loop Works
+## Install
 
-```mermaid
-flowchart LR
-    Prompt["User Prompt (Any Language)"] --> P1["1. Commit Aesthetic POV"]
-    P1 --> P2["2. Enforce Anti-Slop Ban List"]
-    P2 --> P3["3. Lock OKLCH & Optical Type Tokens"]
-    P3 --> P4["4. Compose Asymmetric & Hairline UI"]
-    P4 --> Audit["5. Run node slop-audit.mjs"]
-    Audit -- "Errors / Warnings Found" --> Fix["Auto-Fix Flagged Lines"]
-    Fix --> Audit
-    Audit -- "100/100 Grade A" --> Ship["Deliver Crafted UI"]
+`unprompted` ships as standard `agentskills.io` folders—one directory per skill under `skills/`—plus native plugin manifests for agents with built-in marketplaces. Full install, update, and removal paths are documented in [GUIDE.md](GUIDE.md#3-install-update-and-remove-by-agent).
+
+### Interactive installer (recommended)
+
+One command launches the setup wizard. It auto-detects which coding agents exist on your machine, asks whether to install per-project or globally, lets you pick all seven skills or a subset, and saves your session mode.
+
+```bash
+npx github:mocasus/unprompted
 ```
 
----
+### Open skills directory (`skills.sh`)
 
-## Interactive Agent Setup
+Install directly through the open agent skills CLI:
 
-Pick your coding agent ecosystem below to expand exact setup instructions:
-
-<details open>
-<summary><strong>⚡ Universal 1-Command Install (<code>npx skills</code> or Built-in CLI)</strong></summary>
-
-<br />
-
-Install directly via the open [`agentskills.io`](https://agentskills.io) CLI:
 ```bash
 npx skills add mocasus/unprompted
 ```
 
-Or clone once and use the zero-dependency universal installer for **any project** or **all global agents on your machine**:
-```bash
-git clone https://github.com/mocasus/unprompted.git
-cd unprompted
-
-# Install globally across Antigravity, Hermes Agent, OpenClaw, Claude Code & Codex:
-node scripts/install.mjs --global
-
-# Install into a specific web project (including styles/unprompted-tokens.css):
-node scripts/install.mjs --target /path/to/your-web-app --with-tokens
-```
-
-</details>
-
-<details>
-<summary><strong>🪐 Google Antigravity (<code>.agents/skills/</code> + <code>GEMINI.md</code>)</strong></summary>
-
-<br />
+### Antigravity — Plugin
 
 ```bash
-# Workspace-scoped (checks into Git for your team):
-node scripts/install.mjs --target /path/to/project --agents antigravity --with-tokens
-
-# Machine-global (~/.gemini/config/skills/unprompted):
-node scripts/install.mjs --global --agents antigravity
+agy plugin install https://github.com/mocasus/unprompted
 ```
-Antigravity uses progressive disclosure: `SKILL.md` metadata stays lightweight at startup, loading `references/` and running `scripts/slop-audit.mjs` automatically whenever you ask for web UI work.
 
-</details>
+### Claude Code — Plugin
 
-<details>
-<summary><strong>🏛️ Hermes Agent (<code>~/.hermes/skills/design/unprompted</code>)</strong></summary>
+```text
+/plugin marketplace add https://github.com/mocasus/unprompted
+/plugin install unprompted@unprompted
+```
 
-<br />
+### Codex — Plugin
 
 ```bash
-node scripts/install.mjs --global --agents hermes
+codex plugin marketplace add mocasus/unprompted
+codex plugin add unprompted@unprompted
 ```
-Installs the self-contained `agentskills.io`-compliant bundle (`SKILL.md`, `references/`, `assets/`, `scripts/`) directly under `~/.hermes/skills/design/unprompted/`.
 
-</details>
-
-<details>
-<summary><strong>🦞 OpenClaw (Skill + <code>SOUL.md</code> &amp; <code>AGENTS.md</code> Taste Fragments)</strong></summary>
-
-<br />
+### Cursor — Plugin
 
 ```bash
-# 1. Install skill into ~/.openclaw/skills/unprompted:
-node scripts/install.mjs --global --agents openclaw
-
-# 2. (Optional) Inject anti-slop taste & workflow discipline into your OpenClaw persona:
-cat adapters/openclaw/SOUL.fragment.md >> ~/.openclaw/workspace/SOUL.md
-cat adapters/openclaw/AGENTS.fragment.md >> ~/.openclaw/workspace/AGENTS.md
+agent plugin marketplace add https://github.com/mocasus/unprompted
 ```
-Includes `.clawhubignore` and `metadata.openclaw` frontmatter ready for ClawHub publishing.
 
-</details>
+Then open **Customize**, select **unprompted**, and click **Install**.
 
-<details>
-<summary><strong>🧡 Claude Code &amp; OpenAI Codex</strong></summary>
-
-<br />
+### Hermes Agent — Skills
 
 ```bash
-# Global install (~/.claude/skills/unprompted & ~/.codex/skills/unprompted):
-node scripts/install.mjs --global --agents claude,codex
-
-# Or per-project (.claude/skills/unprompted + CLAUDE.md + AGENTS.md):
-node scripts/install.mjs --target /path/to/project --agents claude,codex
+npx github:mocasus/unprompted --global --agents hermes
 ```
 
-</details>
+Copies all seven `agentskills.io`-compliant skill bundles under `~/.hermes/skills/design/`.
 
-<details>
-<summary><strong>🖱️ Cursor, GitHub Copilot, Windsurf, Cline, Kiro &amp; Trae</strong></summary>
-
-<br />
+### OpenClaw — Skills & Workspace Persona
 
 ```bash
-# Pick one or combine multiple editors/agents:
-node scripts/install.mjs --target /path/to/project --agents cursor,copilot,windsurf,cline,kiro,trae
+npx github:mocasus/unprompted --global --agents openclaw
 ```
-| Target | Generated File | Behavior |
+
+Installs the skills into `~/.openclaw/skills/`. To also embed anti-slop taste into your OpenClaw persona, append `adapters/openclaw/SOUL.fragment.md` into `~/.openclaw/workspace/SOUL.md`.
+
+### Cline — Plugin
+
+```bash
+cline plugin install https://github.com/mocasus/unprompted.git
+```
+
+Covers the Cline CLI; for the VS Code / JetBrains extension, run `npx github:mocasus/unprompted --target . --agents cline`.
+
+### Kimi Code — Plugin
+
+```text
+/plugins install https://github.com/mocasus/unprompted
+```
+
+### Qoder — Plugin
+
+Clone the repository and import `.qoder-plugin/plugin.json` via **Settings > Plugins > + Create Plugin (Import from local folder)**, or run `npx skills add mocasus/unprompted -a qoder`.
+
+### Qwen Code, Copilot, Windsurf, Kiro & Trae
+
+```bash
+npx github:mocasus/unprompted --target . --agents qwen,copilot,windsurf,kiro,trae
+```
+
+Writes `.qwen/skills/` + `QWEN.md`, `.github/copilot-instructions.md`, `.windsurfrules`, `.kiro/steering/unprompted-design.md`, and `.trae/rules/project_rules.md` without overwriting existing project rules.
+
+### Single standalone file
+
+`unprompted.md` packs all 36 core rules and the Delivery Gate into one pasteable Markdown file for web chat windows with zero folder setup:
+
+```bash
+curl -fsSL -o unprompted.md https://raw.githubusercontent.com/mocasus/unprompted/main/unprompted.md
+```
+
+---
+
+## Skills
+
+| Skill | Covers | Pick it for |
 | :--- | :--- | :--- |
-| **Cursor** | `.cursor/rules/unprompted.mdc` | Auto-activates via frontend file `globs` (`*.tsx`, `*.css`, `*.astro`, etc.) |
-| **Copilot** | `.github/copilot-instructions.md` | Appends safely without overwriting existing repo instructions |
-| **Windsurf / Cline** | `.windsurfrules` / `.clinerules` | Enforces 5-Phase Craft Protocol + `slop-audit` verification |
-| **Kiro / Trae** | `.kiro/steering/unprompted-design.md` / `.trae/rules/project_rules.md` | File-matched steering rules |
+| `unprompted` | Core 36 rules, three severity tiers, `DESIGN.md` contract, Delivery Gate | Everything. Foundation filter |
+| `unprompted-ui` | Spatial composition, surfaces, typography mechanics, motion, Core Web Vitals | Landing pages, web apps, UI components |
+| `unprompted-direction` | Authoring or extracting `DESIGN.md` + semantic OKLCH CSS tokens | Greenfield projects & brand direction |
+| `unprompted-copywriting` | Headlines, CTAs, honest metrics, anti-AI prose cadence, microcopy | UI text, changelogs, docs |
+| `unprompted-a11y` | WCAG 2.2 contrast math (`contrast-check.mjs`), keyboard, focus, form wiring | Accessibility & interactive controls |
+| `unprompted-mobile` | `320px+` reflow, `44px` tap targets, table-to-ledger adaptation, zero overflow | Responsive & mobile layouts |
+| `unprompted-code` | Stripping ASCII banners, Captain-Obvious comments, emoji logs, dead wrappers | Source code cleanup |
 
-</details>
-
----
-
-## Curated OKLCH Palettes & Typography
-
-Never pair `#ffffff` glare with `#000000` or drown dark mode in `#0f172a` slate + `#6366f1` indigo. `unprompted` ships four calibrated tinted neutral palettes (`90%` surface/ink budget, `<= 10%` single purposeful accent) plus fluid `clamp()` optical type scales:
-
-![4 Curated Tinted OKLCH Palettes](./docs/assets/palettes.svg)
-
-<details>
-<summary><strong>▶ View ready-to-paste CSS Custom Properties (<code>assets/tokens.css</code> preview)</strong></summary>
-
-<br />
-
-```css
-:root {
-  --bg-canvas: oklch(0.973 0.007 85);       /* #f7f5f0 — warm editorial paper */
-  --bg-surface: oklch(0.991 0.004 85);      /* #fdfcfa — elevated sheet */
-  --fg-primary: oklch(0.205 0.012 65);      /* #181614 — calibrated carbon ink */
-  --fg-secondary: oklch(0.415 0.014 68);    /* #524e48 — secondary prose */
-  --border-hairline: rgba(24, 22, 20, 0.12);
-  --accent: oklch(0.545 0.195 32);          /* #d43d22 — editorial vermilion */
-
-  --font-display: "Instrument Serif", "Newsreader", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", "Inter Tight", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
-}
-```
-Full light + dark tokens live in [`skills/unprompted/assets/tokens.css`](./skills/unprompted/assets/tokens.css), paired with a live `100/100 Grade A` showcase in [`skills/unprompted/assets/reference-patterns.html`](./skills/unprompted/assets/reference-patterns.html).
-
-</details>
+Install all seven, or select only the ones your workflow needs.
 
 ---
 
-## Automated Slop Linter (`slop-audit.mjs`)
+## Usage modes
 
-Zero npm packages. Pure Node.js (`>= 18`). Scans `.html`, `.css`, `.scss`, `.jsx`, `.tsx`, `.vue`, `.svelte`, and `.astro` in milliseconds.
+`unprompted` operates in one of two modes:
+
+- **During** guides work while it is written and closes substantive deliveries with the `UNPROMPTED DELIVERY GATE` report.
+- **After** audits existing files first: prints numbered findings (`[U-xx] file:line`), waits for your approval on what to fix, then applies fixes and emits the follow-up report.
+
+Save your default preference once so the agent skips asking at session start:
 
 ```bash
-# Human-readable Craft Score report (0–100, Grade A–F)
-node skills/unprompted/scripts/slop-audit.mjs ./src
+npx github:mocasus/unprompted --mode during
+```
 
-# Strict mode for CI pipelines (exit code 1 on warnings or errors)
+Switch to `after` or `ask` anytime. Details live in [GUIDE.md](GUIDE.md#2-usage-modes-during-vs-after).
+
+---
+
+## Automated CLI gates
+
+Two zero-dependency Node.js verifiers ship inside `skills/` for both autonomous agent self-checks and CI pipelines:
+
+```bash
+# Scan HTML, CSS, Tailwind, JSX, TSX, Vue, Svelte, or Astro for UI/copy slop (0–100, Grade A–F):
 node skills/unprompted/scripts/slop-audit.mjs ./src --strict
 
-# Structured JSON output for autonomous agent self-fix loops
-node skills/unprompted/scripts/slop-audit.mjs ./src --json
+# Verify WCAG 2.2 AA/AAA contrast ratios on hex pairs or CSS token files:
+node skills/unprompted-a11y/scripts/contrast-check.mjs --css ./skills/unprompted/assets/tokens.css
 ```
-
-<details>
-<summary><strong>▶ Inspect all 12 Slop Audit Rule IDs &amp; Severities</strong></summary>
-
-<br />
-
-| Rule ID | Severity | What It Catches |
-| :--- | :--- | :--- |
-| `SLOP-COL-001` | `ERROR` | Indigo / violet / purple / pink Tailwind or CSS gradient chains |
-| `SLOP-COL-002` | `WARN` | Overused default AI hex codes (`#6366f1`, `#8b5cf6`, `#a855f7`, `#ec4899`) |
-| `SLOP-COL-003` | `ERROR` | Rainbow gradient-clipped transparent text (`bg-clip-text text-transparent`) |
-| `SLOP-VIS-001` | `ERROR` | Decorative floating `blur-3xl` glow blobs |
-| `SLOP-VIS-002` | `WARN` | Excessive glassmorphism (`backdrop-blur` stacked `>= 3` times per file) |
-| `SLOP-LAY-001` | `WARN` | Card-prison repetition (`rounded-2xl/3xl + shadow` `>= 3` times per file) |
-| `SLOP-TYP-001` | `WARN` | Large display headings (`text-5xl+`) missing tight optical tracking |
-| `SLOP-MOT-001` | `WARN` | `transition-all` layout-thrashing anti-pattern |
-| `SLOP-MOT-002` | `WARN` | Rubbery whole-card `hover:scale-105+` bounce |
-| `SLOP-CPY-001` | `ERROR` | Banned AI marketing clichés (*"Supercharge"*, *"Unlock the power"*, *"Seamlessly"*, etc.) |
-| `SLOP-CPY-002` | `ERROR` | Decorative emoji crutches (`✨`, `🚀`, `⚡`, `🔥`) in UI markup |
-| `SLOP-CPY-003` | `ERROR` | Unfinished placeholder copy (`Lorem ipsum`, `Acme Corp`, `John Doe`, `example.com`) |
-
-Add `/* slop-audit-ignore */` or `<!-- slop-audit-ignore -->` on a line to suppress an intentional exception.
-
-</details>
-
-<details>
-<summary><strong>▶ Preview sample terminal output (Fail vs. Pass)</strong></summary>
-
-<br />
-
-```text
-==================================================================
- UNPROMPTED // SLOP AUDIT REPORT
-==================================================================
- Files scanned : 1
- Craft Score   : 100 / 100 (Grade A)
- Diagnostics   : 0 error(s), 0 warning(s)
-------------------------------------------------------------------
- PASS — Zero AI slop patterns detected. Ship with confidence.
-==================================================================
-```
-
-</details>
 
 ---
 
-## Repository Map
+## Update
 
-```text
-unprompted/
-├── AGENTS.md                                     # Universal root operating rules
-├── docs/assets/                                  # Adaptive light/dark SVG banners & diagrams
-├── skills/unprompted/                            # Open agentskills.io bundle
-│   ├── SKILL.md                                  # 5-Phase Craft Protocol (Antigravity / Hermes / OpenClaw)
-│   ├── references/
-│   │   ├── manifesto-and-banned-patterns.md      # Complete AI cliché ban list & replacements
-│   │   ├── typography-and-color-tokens.md        # Tinted OKLCH palettes, font pairings & clamp() scales
-│   │   └── layouts-and-microinteractions.md      # Asymmetric splits, 1px hairline grids & tactile motion
-│   ├── assets/
-│   │   ├── tokens.css                            # Production light/dark CSS custom properties
-│   │   └── reference-patterns.html               # Standalone 100/100 Grade A live showcase
-│   └── scripts/slop-audit.mjs                    # Zero-dependency automated UI linter
-├── adapters/                                     # Drop-in rule configs for 11+ AI coding agents
-├── scripts/install.mjs                           # Safe project & global cross-agent installer
-└── test/run-tests.mjs                            # Automated test suite
-```
-
-## Contributing & Testing
+Refresh global skill installations with one command:
 
 ```bash
-npm test
+npx github:mocasus/unprompted --update
 ```
 
-MIT © [mocasus](https://github.com/mocasus)
+Native plugins update through their host agent's plugin manager. Start a new agent session after updating so fresh skill descriptions load.
+
+---
+
+## FAQ
+
+**Is `unprompted` a rigid style guide?**
+No. The core filter (`unprompted`) bans statistical AI clichés without forcing a single aesthetic. Positive visual direction lives in each project's own `DESIGN.md`—and when you don't have one yet, `unprompted-direction` helps you write a domain-specific `DESIGN.md` rather than falling back to purple SaaS defaults.
+
+**Which AI agents are supported?**
+Antigravity, Claude Code, Codex, Cursor, Hermes Agent, OpenClaw, Cline, GitHub Copilot, Windsurf, Kiro, Trae, Qoder, Kimi Code, Qwen Code, OpenCode, Gemini CLI, Continue, and Amp—18 environments via the installer plus native plugin manifests in this repository.
+
+**Does it add runtime dependencies or network calls?**
+Zero. Every CLI tool runs on built-in Node.js `>= 20` modules offline with no telemetry.
+
+---
+
+## Roadmap
+
+**v2.1.0** adds automated computed-DOM extraction and headless viewport verification:
+- **Reference -> `DESIGN.md` Extractor**: Measure live typography scales, OKLCH palettes, radii, and spacing rhythms from a URL or local prototype into `DESIGN.md` + `tokens.css`.
+- **Headless Mobile & Tap-Target Gate**: Verify zero horizontal overflow at `320px` and `>= 44x44px` touch targets automatically.
+
+Full release history and upcoming milestones are in [ROADMAP.md](ROADMAP.md).
+
+---
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=mocasus/unprompted&type=Date)](https://star-history.com/#mocasus/unprompted&Date)
+
+## Contributing
+
+Spotted a new AI slop tell, a false positive in `slop-audit.mjs`, or an agent path to add? Open an [issue](https://github.com/mocasus/unprompted/issues) or read [CONTRIBUTING.md](CONTRIBUTING.md). Community interactions follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+<hr>
+
+<p align="center"><em>“unprompted clears statistical AI slop out of your UI, prose, and code.<br>
+Distinctive taste comes from <code>DESIGN.md</code>—and your own point of view.”</em></p>
+
+<hr>
+
+## License
+
+MIT: [LICENSE](LICENSE)

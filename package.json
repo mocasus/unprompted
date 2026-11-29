@@ -1,7 +1,7 @@
 {
   "name": "unprompted-design",
-  "version": "1.0.0",
-  "description": "Universal anti-slop web design skill, rules, reference tokens, and automated UI linter for AI coding agents.",
+  "version": "2.0.0",
+  "description": "Rules, DESIGN.md Direction, and Automated Verification for AI Coding Agents. Stops generic AI slop in UI, copywriting, accessibility, mobile layout, and code.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -13,31 +13,33 @@
     "url": "https://github.com/mocasus/unprompted/issues"
   },
   "keywords": [
-    "ai-agents",
+    "ai-slop",
+    "anti-slop",
     "agent-skills",
     "agentskills",
-    "anti-slop",
+    "design-rules",
     "web-design",
-    "ui-design",
-    "design-tokens",
+    "copywriting",
+    "accessibility",
     "antigravity",
     "hermes-agent",
     "openclaw",
     "claude-code",
-    "cursor-rules",
-    "codex"
+    "codex",
+    "cursor"
   ],
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "bin": {
-    "unprompted": "./scripts/install.mjs",
-    "slop-audit": "./skills/unprompted/scripts/slop-audit.mjs"
+    "unprompted": "./cli/index.mjs",
+    "slop-audit": "./skills/unprompted/scripts/slop-audit.mjs",
+    "unprompted-contrast": "./skills/unprompted-a11y/scripts/contrast-check.mjs"
   },
   "scripts": {
+    "start": "node ./cli/index.mjs",
     "audit": "node ./skills/unprompted/scripts/slop-audit.mjs",
-    "audit:self": "node ./skills/unprompted/scripts/slop-audit.mjs ./skills/unprompted/assets/reference-patterns.html ./test/fixtures/clean-crafted-ui.tsx",
-    "install-kit": "node ./scripts/install.mjs",
+    "contrast": "node ./skills/unprompted-a11y/scripts/contrast-check.mjs",
     "test": "node ./test/run-tests.mjs"
   }
 }
