@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
- * unprompted — Interactive & Flag-Driven CLI
- * Run: npx github:mocasus/unprompted
+ * unprompted v2.1.0 — Unified Interactive & Subcommand CLI
+ * Run: npx github:mocasus/unprompted [subcommand]
  */
 
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import readline from "node:readline/promises";
@@ -19,40 +21,76 @@ import {
   removeInstallation,
   saveModeSetting
 } from "../scripts/install.mjs";
+import { runAuditCli } from "../skills/unprompted/scripts/slop-audit.mjs";
+import { auditCssTokens, evaluatePair } from "../skills/unprompted-a11y/scripts/contrast-check.mjs";
+import { runDesignSpecCli, validateDesignMd } from "../skills/unprompted-direction/scripts/design-spec.mjs";
+import { startMcpStdioServer } from "../mcp/server.mjs";
 
 function printBanner() {
   console.log(`
-  unprompted v2.0.0 — Rules & DESIGN.md Direction for AI Coding Agents
-  ────────────────────────────────────────────────────────────────────
+  unprompted v2.1.0 — Rules, DESIGN.md & Verification Gates for AI Agents
+  ───────────────────────────────────────────────────────────────────────
 `.trimEnd());
 }
 
 function printHelp() {
   printBanner();
   console.log(`
-  Usage:
-    npx github:mocasus/unprompted                     Interactive setup wizard
-    npx github:mocasus/unprompted --global            Install all 7 skills globally
-    npx github:mocasus/unprompted --target ./app      Install into a specific project
-    npx github:mocasus/unprompted --mode during       Save default usage mode (during | after | ask)
-    npx github:mocasus/unprompted --update            Refresh global & local installations
-    npx github:mocasus/unprompted --remove            Remove installed skill folders
+  Subcommands:
+    (no args)                      Interactive setup wizard
+    audit [paths...] [--strict]    Run 20-rule slop linter (UI, copy, a11y, mobile, code)
+    init-design [--preset <name>]  Scaffold contrast-verified DESIGN.md (+ --with-tokens)
+    validate-design [path]         Validate DESIGN.md sections & WCAG 2.2 contrast
+    extract-design <file-or-url>   Extract measured DESIGN.md from HTML/CSS or live URL
+    contrast --fg <hex> --bg <hex> Check WCAG 2.2 contrast & solve nearest accessible hex
+    doctor                         Inspect installed agents, session mode & workspace health
+    mcp                            Start zero-dependency Stdio MCP server
 
-  Options:
-    --target <dir>     Project path (defaults to current directory when non-global)
-    --global           Install under your home directory (~/.agents, ~/.hermes, ~/.openclaw, etc.)
-    --skills <list>    Comma-separated skills or 'all' (default: 'all')
-                       Available: ${ALL_SKILLS.join(", ")}
-    --agents <list>    Comma-separated agents or 'all' (default: auto-detected)
-                       Available: ${SUPPORTED_AGENTS.join(", ")}
-    --mode <value>     Save session preference: during | after | ask
-    --with-tokens      Copy tokens.css into <target>/styles/unprompted-tokens.css
-    --force            Overwrite existing rule files instead of appending
-    --update           Re-sync all skills cleanly (equivalent to --force refresh)
-    --remove           Remove installed unprompted skill folders
-    --dry-run          Preview file operations without writing to disk
-    -h, --help         Show this help message
+  Install / Manage Flags:
+    --global                       Install under home directory (~/.agents, ~/.hermes, ~/.openclaw, etc.)
+    --target <dir>                 Install into a specific project directory
+    --skills <list|all>            Available: ${ALL_SKILLS.join(", ")}
+    --agents <list|all>            Available: ${SUPPORTED_AGENTS.join(", ")}
+    --mode <during|after|ask>      Save persistent session preference
+    --with-tokens                  Copy tokens.css into <target>/styles/unprompted-tokens.css
+    --update                       Refresh installed skills cleanly
+    --remove                       Remove installed unprompted skill folders
+    --dry-run                      Preview planned file operations
+    -h, --help                     Show this help message
 `);
+}
+
+export function runDoctor({ cwd = process.cwd(), homeDir = os.homedir() } = {}) {
+  const detected = detectInstalledAgents(homeDir);
+  const globalInstalled = fs.existsSync(path.join(homeDir, ".agents", "skills", "unprompted", "SKILL.md"));
+  const localInstalled = fs.existsSync(path.join(cwd, ".agents", "skills", "unprompted", "SKILL.md"));
+  const designMdPath = path.join(cwd, "DESIGN.md");
+  const hasDesignMd = fs.existsSync(designMdPath);
+
+  let designValidation = null;
+  if (hasDesignMd) {
+    designValidation = validateDesignMd(fs.readFileSync(designMdPath, "utf8"));
+  }
+
+  let savedMode = "ask (default)";
+  const localRc = path.join(cwd, ".unpromptedrc.json");
+  const globalRc = path.join(homeDir, ".unprompted", "settings.json");
+  if (fs.existsSync(localRc)) {
+    savedMode = `${JSON.parse(fs.readFileSync(localRc, "utf8")).mode} (project .unpromptedrc.json)`;
+  } else if (fs.existsSync(globalRc)) {
+    savedMode = `${JSON.parse(fs.readFileSync(globalRc, "utf8")).mode} (global ~/.unprompted/settings.json)`;
+  }
+
+  return {
+    nodeVersion: process.version,
+    detectedAgents: detected,
+    globalInstalled,
+    localInstalled,
+    savedMode,
+    hasDesignMd,
+    designValid: designValidation ? designValidation.valid : null,
+    designFailedContrast: designValidation ? designValidation.failedContrast.length : 0
+  };
 }
 
 async function runInteractiveWizard() {
@@ -96,6 +134,94 @@ async function runInteractiveWizard() {
 }
 
 export async function runCli(args) {
+  const sub = args[0];
+
+  // Subcommand routing
+  if (sub === "audit") {
+    process.exitCode = runAuditCli(args.slice(1));
+    return;
+  }
+
+  if (sub === "init-design") {
+    process.exitCode = await runDesignSpecCli(["--init", ...args.slice(1)]);
+    return;
+  }
+
+  if (sub === "validate-design") {
+    const target = args[1] && !args[1].startsWith("-") ? args[1] : "DESIGN.md";
+    process.exitCode = await runDesignSpecCli(["--validate", target, ...args.slice(2)]);
+    return;
+  }
+
+  if (sub === "extract-design") {
+    if (!args[1]) {
+      console.error("[unprompted] Provide a file path or URL: unprompted extract-design <file-or-url>");
+      process.exitCode = 1;
+      return;
+    }
+    process.exitCode = await runDesignSpecCli(["--extract", args[1], ...args.slice(2)]);
+    return;
+  }
+
+  if (sub === "contrast") {
+    const rest = args.slice(1);
+    const fgIdx = rest.indexOf("--fg");
+    const bgIdx = rest.indexOf("--bg");
+    const cssIdx = rest.indexOf("--css");
+    const jsonMode = rest.includes("--json");
+
+    if (fgIdx !== -1 && bgIdx !== -1) {
+      const res = evaluatePair(rest[fgIdx + 1], rest[bgIdx + 1]);
+      if (jsonMode) console.log(JSON.stringify(res, null, 2));
+      else {
+        console.log(`Contrast ${res.fg} on ${res.bg}: ${res.ratio}:1 | AA: ${res.aaNormal ? "PASS" : "FAIL"} | AAA: ${res.aaaNormal ? "PASS" : "FAIL"}`);
+        if (!res.aaNormal) console.log(`  Suggested AA hex  : ${res.suggestedAA} (${res.suggestedAARatio}:1)`);
+        if (!res.aaaNormal) console.log(`  Suggested AAA hex : ${res.suggestedAAA} (${res.suggestedAAARatio}:1)`);
+      }
+      process.exitCode = res.aaNormal ? 0 : 1;
+      return;
+    }
+    if (cssIdx !== -1) {
+      const checks = auditCssTokens(fs.readFileSync(path.resolve(rest[cssIdx + 1]), "utf8"));
+      const failed = checks.filter((c) => !c.aaNormal).length;
+      if (jsonMode) console.log(JSON.stringify({ passed: failed === 0, checks }, null, 2));
+      else {
+        for (const c of checks) {
+          console.log(`[${c.aaNormal ? "PASS" : "FAIL"}] ${c.scope} ${c.pair}: ${c.ratio}:1`);
+        }
+      }
+      process.exitCode = failed > 0 ? 1 : 0;
+      return;
+    }
+    console.log("Usage: unprompted contrast --fg \"#78736b\" --bg \"#f7f5f0\" | --css ./tokens.css");
+    return;
+  }
+
+  if (sub === "doctor") {
+    printBanner();
+    const doc = runDoctor();
+    console.log(`
+  Node.js runtime   : ${doc.nodeVersion}
+  Detected agents   : ${doc.detectedAgents.join(", ")}
+  Global skills     : ${doc.globalInstalled ? "installed (~/.agents/skills/)" : "not installed"}
+  Project skills    : ${doc.localInstalled ? "installed (./.agents/skills/)" : "not installed"}
+  Session mode      : ${doc.savedMode}
+  Project DESIGN.md : ${
+    !doc.hasDesignMd
+      ? "missing (UI tasks will default to DRAFT · run `unprompted init-design`)"
+      : doc.designValid
+        ? "present & WCAG AA verified"
+        : `present (${doc.designFailedContrast} contrast warning(s) — run \`unprompted validate-design\`)`
+  }
+`);
+    return;
+  }
+
+  if (sub === "mcp") {
+    startMcpStdioServer();
+    return;
+  }
+
   if (args.includes("-h") || args.includes("--help")) {
     printHelp();
     return;
@@ -127,7 +253,6 @@ export async function runCli(args) {
   const rawSkills = getArg("--skills");
   const modeVal = getArg("--mode");
 
-  // Standalone `--mode <during|after|ask>`
   if (modeVal && !globalMode && !targetDir && !updateMode && !removeMode && !rawAgents && !rawSkills) {
     const saved = saveModeSetting({ mode: modeVal, globalMode: true, dryRun });
     console.log(`unprompted // saved default mode "${modeVal}" -> ${saved}`);
@@ -150,13 +275,14 @@ export async function runCli(args) {
 
   if (updateMode && !targetDir && !globalMode) {
     const gActions = installGlobal({ agents, skills, dryRun });
-    console.log(`unprompted // UPDATED v2.0.0 across ${gActions.length} global skill paths.`);
+    console.log(`unprompted // UPDATED v2.1.0 across ${gActions.length} global skill paths.`);
     return;
   }
 
   if (!globalMode && !targetDir) {
-    console.error("[unprompted] Pass `--global`, `--target <dir>`, `--mode <during|after|ask>`, or run in an interactive terminal.");
-    process.exit(1);
+    console.error("[unprompted] Pass a subcommand (`audit`, `init-design`, `doctor`, `mcp`), `--global`, `--target <dir>`, or run interactively.");
+    process.exitCode = 1;
+    return;
   }
 
   const actions = globalMode
@@ -167,7 +293,7 @@ export async function runCli(args) {
     saveModeSetting({ mode: modeVal, globalMode, targetDir: targetDir || process.cwd(), dryRun });
   }
 
-  console.log(`unprompted // ${dryRun ? "DRY RUN" : "INSTALLED"} v2.0.0 (${globalMode ? "global" : path.resolve(targetDir)})`);
+  console.log(`unprompted // ${dryRun ? "DRY RUN" : "INSTALLED"} v2.1.0 (${globalMode ? "global" : path.resolve(targetDir)})`);
   for (const act of actions) {
     console.log(`  [${act.type}] ${act.dest}`);
   }

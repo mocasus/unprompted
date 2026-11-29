@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * unprompted — Automated AI Slop UI Linter (slop-audit.mjs)
- * Zero-dependency CLI scanner for HTML, CSS, Tailwind, JSX, TSX, Vue, Svelte, and Astro.
+ * unprompted — Multi-Domain AI Slop Linter (slop-audit.mjs v2.1.0)
+ * 20 zero-dependency rules across UI, Copywriting, Accessibility, Mobile, and Code.
  * Repository: https://github.com/mocasus/unprompted
  */
 
@@ -22,6 +22,18 @@ const UI_EXTENSIONS = new Set([
   ".astro"
 ]);
 
+const CODE_EXTENSIONS = new Set([
+  ".js",
+  ".mjs",
+  ".cjs",
+  ".ts",
+  ".jsx",
+  ".tsx",
+  ".py",
+  ".go",
+  ".rs"
+]);
+
 const IGNORED_DIRS = new Set([
   "node_modules",
   ".git",
@@ -35,7 +47,8 @@ const IGNORED_DIRS = new Set([
   "coverage",
   ".agents",
   ".claude",
-  ".cursor"
+  ".cursor",
+  ".qwen"
 ]);
 
 const BANNED_BUZZWORDS = [
@@ -49,6 +62,7 @@ const BANNED_BUZZWORDS = [
   "cutting-edge",
   "game-changing",
   "elevate your",
+  "paradigm shift",
   "all-in-one platform for modern"
 ];
 
@@ -62,60 +76,60 @@ const PLACEHOLDER_SLOP = [
 
 function printHelp() {
   console.log(`
-unprompted // slop-audit v1.0.0
-Scan web UI files for unmistakable "AI slop" visual, layout, motion, and copy clichés.
+unprompted // slop-audit v2.1.0
+20-rule zero-dependency scanner across UI, Copywriting, Accessibility, Mobile, and Code.
 
 Usage:
   node slop-audit.mjs [paths...] [options]
 
 Options:
-  --json      Output machine-readable JSON diagnostics
-  --strict    Exit with code 1 on warnings as well as errors
-  -h, --help  Show this help message
-
-Examples:
-  node slop-audit.mjs ./src
-  node slop-audit.mjs ./index.html --strict
-  node slop-audit.mjs ./app --json
+  --domain <name>  Filter domain: all | ui | copy | a11y | mobile | code (default: all)
+  --gate           Output compact UNPROMPTED DELIVERY GATE verification block
+  --json           Output machine-readable JSON diagnostics
+  --strict         Exit with code 1 on warnings as well as errors
+  -h, --help       Show this help message
 `.trim());
 }
 
-function collectFiles(targetPath, explicit = false) {
+function collectFiles(targetPath, explicit = false, includeCode = true) {
   const results = [];
-  if (!fs.existsSync(targetPath)) {
-    return results;
-  }
+  if (!fs.existsSync(targetPath)) return results;
   const stat = fs.statSync(targetPath);
+
+  const allowed = (ext) => UI_EXTENSIONS.has(ext) || (includeCode && CODE_EXTENSIONS.has(ext));
+
   if (stat.isFile()) {
     const ext = path.extname(targetPath).toLowerCase();
-    if (explicit || UI_EXTENSIONS.has(ext)) {
-      results.push(targetPath);
-    }
+    if (explicit || allowed(ext)) results.push(targetPath);
     return results;
   }
   if (stat.isDirectory()) {
-    const entries = fs.readdirSync(targetPath, { withFileTypes: true });
-    for (const entry of entries) {
+    for (const entry of fs.readdirSync(targetPath, { withFileTypes: true })) {
       if (entry.isDirectory()) {
         if (!IGNORED_DIRS.has(entry.name)) {
-          results.push(...collectFiles(path.join(targetPath, entry.name), false));
+          results.push(...collectFiles(path.join(targetPath, entry.name), false, includeCode));
         }
       } else if (entry.isFile()) {
         const ext = path.extname(entry.name).toLowerCase();
-        if (UI_EXTENSIONS.has(ext)) {
-          results.push(path.join(targetPath, entry.name));
-        }
+        if (allowed(ext)) results.push(path.join(targetPath, entry.name));
       }
     }
   }
   return results;
 }
 
-export function auditFileContent(filePath, content) {
+export function auditFileContent(filePath, content, { domain = "all" } = {}) {
   const findings = [];
   const lines = content.split(/\r?\n/);
   const ext = path.extname(filePath).toLowerCase();
+  const isUiFile = UI_EXTENSIONS.has(ext);
   const isMarkupFile = [".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte", ".astro"].includes(ext);
+  const isCodeFile = CODE_EXTENSIONS.has(ext);
+
+  const want = (d) => domain === "all" || domain === d;
+
+  const hasFocusReplacement = /focus-visible:|focus:ring|focus:outline|:focus-visible/.test(content);
+  const hasAnyLabel = /<label\b|aria-label=|aria-labelledby=/i.test(content);
 
   let backdropBlurLines = [];
   let cardPrisonLines = [];
@@ -124,184 +138,361 @@ export function auditFileContent(filePath, content) {
     const line = lines[i];
     const lineNum = i + 1;
 
-    if (line.includes("slop-audit-ignore")) {
-      continue;
+    if (line.includes("slop-audit-ignore")) continue;
+
+    // =========================================================================
+    // DOMAIN 1: UI, COLOR, LAYOUT, TYPOGRAPHY & MOTION
+    // =========================================================================
+    if (isUiFile && want("ui")) {
+      // 1. SLOP-COL-001 (U-01)
+      if (
+        /\b(?:from|via|to)-(?:indigo|violet|purple|fuchsia|pink)-(?:400|500|600)\b/.test(line) ||
+        (/linear-gradient/i.test(line) && /#(?:6366f1|8b5cf6|a855f7|ec4899)/i.test(line))
+      ) {
+        findings.push({
+          ruleId: "SLOP-COL-001",
+          coreRule: "U-01",
+          domain: "ui",
+          severity: "ERROR",
+          file: filePath,
+          line: lineNum,
+          message: "Default AI indigo/purple/pink gradient detected.",
+          suggestion: "Use a calibrated surface token or a single domain-specific accent from DESIGN.md."
+        });
+      }
+
+      // 2. SLOP-COL-002 (U-01)
+      if (/#(?:6366f1|8b5cf6|a855f7|ec4899)\b/i.test(line) && !/linear-gradient/i.test(line)) {
+        findings.push({
+          ruleId: "SLOP-COL-002",
+          coreRule: "U-01",
+          domain: "ui",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "Overused default AI accent hex (#6366f1 / #8b5cf6 / #a855f7 / #ec4899).",
+          suggestion: "Define semantic OKLCH/hex tokens in CSS custom properties."
+        });
+      }
+
+      // 3. SLOP-COL-003 (U-02)
+      if (
+        (/\bbg-clip-text\b/.test(line) && /\btext-transparent\b/.test(line)) ||
+        (/-webkit-background-clip:\s*text/i.test(line) && /transparent/i.test(line))
+      ) {
+        findings.push({
+          ruleId: "SLOP-COL-003",
+          coreRule: "U-02",
+          domain: "ui",
+          severity: "ERROR",
+          file: filePath,
+          line: lineNum,
+          message: "Rainbow gradient-clipped transparent heading text detected.",
+          suggestion: "Use solid high-contrast ink; create emphasis via font pairing, italic serif contrast, or scale."
+        });
+      }
+
+      // 4. SLOP-VIS-001 (U-03)
+      if (
+        /\bblur-(?:2xl|3xl|\[[4-9]\dpx\]|\[1\d\dpx\])\b/.test(line) &&
+        /\brounded-full\b/.test(line) &&
+        (/\babsolute\b/.test(line) || /\bopacity-\d+\b/.test(line) || /\bpointer-events-none\b/.test(line))
+      ) {
+        findings.push({
+          ruleId: "SLOP-VIS-001",
+          coreRule: "U-03",
+          domain: "ui",
+          severity: "ERROR",
+          file: filePath,
+          line: lineNum,
+          message: "Decorative floating blur orb / glow blob detected.",
+          suggestion: "Delete glow orbs; establish structure with 1px hairlines, asymmetry, or clean negative space."
+        });
+      }
+
+      if (/\bbackdrop-blur(?:-[a-z0-9]+)?\b/.test(line) || /backdrop-filter:\s*blur/i.test(line)) {
+        backdropBlurLines.push(lineNum);
+      }
+
+      if (/\brounded-(?:2xl|3xl)\b/.test(line) && /\bshadow-(?:md|lg|xl|2xl)\b/.test(line)) {
+        cardPrisonLines.push(lineNum);
+      }
+
+      // 7. SLOP-TYP-001 (U-16)
+      if (
+        /\btext-(?:5xl|6xl|7xl|8xl|9xl)\b/.test(line) &&
+        !/\btracking-(?:tight|tighter|\[-[0-9.]+(?:em|px)\])\b/.test(line)
+      ) {
+        findings.push({
+          ruleId: "SLOP-TYP-001",
+          coreRule: "U-16",
+          domain: "ui",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "Large display text class missing negative optical letter-spacing.",
+          suggestion: "Add `tracking-tight` (-0.025em) or `tracking-tighter` and tight leading (`leading-none`)."
+        });
+      }
+
+      // 8. SLOP-MOT-001 (U-19)
+      if (/\btransition-all\b/.test(line) || /transition:\s*all\b/i.test(line)) {
+        findings.push({
+          ruleId: "SLOP-MOT-001",
+          coreRule: "U-19",
+          domain: "ui",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "`transition-all` animates layout properties and causes jank.",
+          suggestion: "Explicitly transition `transform`, `opacity`, `background-color`, `color`, or `border-color`."
+        });
+      }
+
+      // 9. SLOP-MOT-002 (U-20)
+      if (/\bhover:scale-(?:105|110|115|125)\b/.test(line)) {
+        findings.push({
+          ruleId: "SLOP-MOT-002",
+          coreRule: "U-20",
+          domain: "ui",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "Rubbery card hover scale (`hover:scale-105+`) blurs text rendering.",
+          suggestion: "Use crisp border contrast shifts, background tint steps, or subtle arrow nudges."
+        });
+      }
     }
 
-    // SLOP-COL-001: Purple/Indigo/Violet/Pink gradient chains
-    if (
-      /\b(?:from|via|to)-(?:indigo|violet|purple|fuchsia|pink)-(?:400|500|600)\b/.test(line) ||
-      (/linear-gradient/i.test(line) && /#(?:6366f1|8b5cf6|a855f7|ec4899)/i.test(line))
-    ) {
-      findings.push({
-        ruleId: "SLOP-COL-001",
-        severity: "ERROR",
-        file: filePath,
-        line: lineNum,
-        message: "Default AI indigo/purple/pink gradient detected.",
-        suggestion: "Replace with a domain-grounded solid surface or a single restrained accent (vermilion, cobalt, mineral emerald, amber, or stark ink)."
-      });
-    }
-
-    // SLOP-COL-002: Hardcoded default AI indigo/violet/purple hex
-    if (/#(?:6366f1|8b5cf6|a855f7|ec4899)\b/i.test(line) && !/linear-gradient/i.test(line)) {
-      findings.push({
-        ruleId: "SLOP-COL-002",
-        severity: "WARN",
-        file: filePath,
-        line: lineNum,
-        message: "Overused default AI accent hex (#6366f1 / #8b5cf6 / #a855f7 / #ec4899).",
-        suggestion: "Define semantic OKLCH tokens in CSS variables with a custom, calibrated brand hue."
-      });
-    }
-
-    // SLOP-COL-003: Rainbow gradient text heading
-    if (
-      (/\bbg-clip-text\b/.test(line) && /\btext-transparent\b/.test(line)) ||
-      (/-webkit-background-clip:\s*text/i.test(line) && /transparent/i.test(line))
-    ) {
-      findings.push({
-        ruleId: "SLOP-COL-003",
-        severity: "ERROR",
-        file: filePath,
-        line: lineNum,
-        message: "Gradient-clipped transparent text detected.",
-        suggestion: "Use solid high-contrast ink; create emphasis via font pairing, italic serif contrast, or scale."
-      });
-    }
-
-    // SLOP-VIS-001: Decorative glowing blur orbs
-    if (
-      /\bblur-(?:2xl|3xl|\[[4-9]\dpx\]|\[1\d\dpx\])\b/.test(line) &&
-      /\brounded-full\b/.test(line) &&
-      (/\babsolute\b/.test(line) || /\bopacity-\d+\b/.test(line) || /\bpointer-events-none\b/.test(line))
-    ) {
-      findings.push({
-        ruleId: "SLOP-VIS-001",
-        severity: "ERROR",
-        file: filePath,
-        line: lineNum,
-        message: "Decorative floating blur orb / glow blob detected.",
-        suggestion: "Remove decorative glow blobs; establish visual structure with 1px hairlines, asymmetry, or negative space."
-      });
-    }
-
-    // Track backdrop-blur occurrences for SLOP-VIS-002
-    if (/\bbackdrop-blur(?:-[a-z0-9]+)?\b/.test(line) || /backdrop-filter:\s*blur/i.test(line)) {
-      backdropBlurLines.push(lineNum);
-    }
-
-    // Track rounded-2xl/3xl + shadow-lg/xl occurrences for SLOP-LAY-001
-    if (/\brounded-(?:2xl|3xl)\b/.test(line) && /\bshadow-(?:md|lg|xl|2xl)\b/.test(line)) {
-      cardPrisonLines.push(lineNum);
-    }
-
-    // SLOP-TYP-001: Large Tailwind display size without optical tracking
-    if (
-      /\btext-(?:5xl|6xl|7xl|8xl|9xl)\b/.test(line) &&
-      !/\btracking-(?:tight|tighter|\[-[0-9.]+(?:em|px)\])\b/.test(line)
-    ) {
-      findings.push({
-        ruleId: "SLOP-TYP-001",
-        severity: "WARN",
-        file: filePath,
-        line: lineNum,
-        message: "Large display text class used without negative optical letter-spacing.",
-        suggestion: "Add `tracking-tight` (-0.025em) or `tracking-tighter` (-0.05em) and tight leading on display headings."
-      });
-    }
-
-    // SLOP-MOT-001: transition-all anti-pattern
-    if (/\btransition-all\b/.test(line) || /transition:\s*all\b/i.test(line)) {
-      findings.push({
-        ruleId: "SLOP-MOT-001",
-        severity: "WARN",
-        file: filePath,
-        line: lineNum,
-        message: "`transition-all` animates layout properties and causes jank.",
-        suggestion: "Explicitly transition `transform`, `opacity`, `background-color`, `color`, or `border-color`."
-      });
-    }
-
-    // SLOP-MOT-002: Rubbery whole-card hover scale
-    if (/\bhover:scale-(?:105|110|115|125)\b/.test(line)) {
-      findings.push({
-        ruleId: "SLOP-MOT-002",
-        severity: "WARN",
-        file: filePath,
-        line: lineNum,
-        message: "Rubbery hover scale (`hover:scale-105+`) blurs text and feels generic.",
-        suggestion: "Use crisp border contrast shifts, background tint steps, or subtle directional arrow nudges."
-      });
-    }
-
-    if (isMarkupFile) {
-      // SLOP-CPY-001: Banned AI marketing buzzwords
+    // =========================================================================
+    // DOMAIN 2: COPYWRITING & HONEST METRICS
+    // =========================================================================
+    if (isMarkupFile && want("copy")) {
       const lower = line.toLowerCase();
+
+      // 10. SLOP-CPY-001 (U-06)
       for (const phrase of BANNED_BUZZWORDS) {
         if (lower.includes(phrase)) {
           findings.push({
             ruleId: "SLOP-CPY-001",
+            coreRule: "U-06",
+            domain: "copy",
             severity: "ERROR",
             file: filePath,
             line: lineNum,
             message: `Banned AI marketing cliché detected: "${phrase}".`,
-            suggestion: "Write a concrete, verifiable capability or measurable outcome instead of hollow SaaS superlatives."
+            suggestion: "State the concrete mechanism and measurable outcome in plain prose."
           });
           break;
         }
       }
 
-      // SLOP-CPY-002: Sparkle / rocket / lightning / fire emoji spam
+      // 11. SLOP-CPY-002 (U-07)
       if (/[✨🚀⚡🔥]/.test(line)) {
         findings.push({
           ruleId: "SLOP-CPY-002",
+          coreRule: "U-07",
+          domain: "copy",
           severity: "ERROR",
           file: filePath,
           line: lineNum,
-          message: "AI emoji crutch (✨ / 🚀 / ⚡ / 🔥) detected in UI markup.",
-          suggestion: "Delete decorative emojis; use typographic indices (`01`, `02`), clean uppercase eyebrows, or purposeful 1.5px stroke SVGs."
+          message: "Decorative AI emoji crutch (✨ / 🚀 / ⚡ / 🔥) detected in UI markup.",
+          suggestion: "Remove decorative emojis; use typographic indices (`01`, `02`) or clean 1.5px SVGs."
         });
       }
 
-      // SLOP-CPY-003: Placeholder copy leftovers
+      // 12. SLOP-CPY-003 (U-08)
       for (const pattern of PLACEHOLDER_SLOP) {
         if (pattern.test(line)) {
           findings.push({
             ruleId: "SLOP-CPY-003",
+            coreRule: "U-08",
+            domain: "copy",
             severity: "ERROR",
             file: filePath,
             line: lineNum,
-            message: "Unfinished placeholder copy (`Lorem ipsum` / `Acme Corp` / `John Doe` / `example.com`) detected.",
-            suggestion: "Replace with realistic, domain-specific records, metrics, and identifiers."
+            message: "Raw placeholder copy (`Lorem ipsum` / `Acme Corp` / `John Doe` / `example.com`) detected.",
+            suggestion: "Replace with domain-accurate sample identifiers and realistic copy."
           });
           break;
         }
       }
+
+      // 13. SLOP-CPY-004 (U-05)
+      if (
+        /\b(?:trusted|loved)\s+by\s+\d[\d,+]*\s*(?:world-class\s+|modern\s+|happy\s+)?(?:teams|developers|companies|users|enterprises)\b/i.test(line) ||
+        /\b10,000%\s*ROI\b/i.test(line) ||
+        /\b0\.000\d+\s*ms\b/i.test(line)
+      ) {
+        findings.push({
+          ruleId: "SLOP-CPY-004",
+          coreRule: "U-05",
+          domain: "copy",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "Suspected AI-invented social proof or implausible benchmark claim.",
+          suggestion: "Cite only verified numbers supplied by the user, or use an explicit bracketed placeholder."
+        });
+      }
+    }
+
+    // =========================================================================
+    // DOMAIN 3: ACCESSIBILITY & WEB VITALS
+    // =========================================================================
+    if (isUiFile && want("a11y")) {
+      // 14. SLOP-A11Y-001 (U-10)
+      if ((/\boutline-none\b/.test(line) || /outline:\s*(?:none|0)\b/i.test(line)) && !hasFocusReplacement) {
+        findings.push({
+          ruleId: "SLOP-A11Y-001",
+          coreRule: "U-10",
+          domain: "a11y",
+          severity: "ERROR",
+          file: filePath,
+          line: lineNum,
+          message: "Focus outline removed without a visible `:focus-visible` replacement.",
+          suggestion: "Provide an explicit `:focus-visible` ring (`2px solid var(--accent)` with `2px` offset)."
+        });
+      }
+
+      // 15. SLOP-A11Y-002 (U-22)
+      if (isMarkupFile && /<input\b[^>]*\bplaceholder=/i.test(line) && !/type=["']hidden["']/i.test(line) && !hasAnyLabel) {
+        findings.push({
+          ruleId: "SLOP-A11Y-002",
+          coreRule: "U-22",
+          domain: "a11y",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "Input relies on `placeholder` with no `<label>` or `aria-label` in component.",
+          suggestion: "Pair every `<input>` with a persistent visible `<label for=\"...\">`."
+        });
+      }
+
+      // 16. SLOP-A11Y-003 (U-10)
+      if (isMarkupFile && /\btab(?:index|Index)\s*=\s*(?:["'][1-9]\d*["']|\{\s*[1-9]\d*\s*\})/.test(line)) {
+        findings.push({
+          ruleId: "SLOP-A11Y-003",
+          coreRule: "U-10",
+          domain: "a11y",
+          severity: "ERROR",
+          file: filePath,
+          line: lineNum,
+          message: "Positive `tabindex` (> 0) disrupts natural keyboard navigation order.",
+          suggestion: "Match DOM order to visual order and use `tabindex=\"0\"` or `\"-1\"` only when needed."
+        });
+      }
+
+      // 17. SLOP-VIT-001 (U-34)
+      if (
+        isMarkupFile &&
+        /<img\b/i.test(line) &&
+        />/.test(line) &&
+        !/\b(?:width|height)\s*=/.test(line) &&
+        !/\baspect-/.test(line)
+      ) {
+        findings.push({
+          ruleId: "SLOP-VIT-001",
+          coreRule: "U-34",
+          domain: "a11y",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "`<img>` tag lacks explicit `width`/`height` or `aspect-*` reservation (risks CLS).",
+          suggestion: "Add intrinsic `width` and `height` attributes or an explicit `aspect-ratio` rule."
+        });
+      }
+    }
+
+    // =========================================================================
+    // DOMAIN 4: MOBILE REFLOW & OVERFLOW
+    // =========================================================================
+    if (isUiFile && want("mobile")) {
+      // 18. SLOP-MOB-001 (U-11)
+      if (
+        (/(?<![a-z]:)\bw-\[(?:[5-9]\d\d|\d{4,})px\]/.test(line) && !/\bmax-w-/.test(line)) ||
+        (/\bmin-width:\s*(?:[5-9]\d\d|\d{4,})px\b/i.test(line))
+      ) {
+        findings.push({
+          ruleId: "SLOP-MOB-001",
+          coreRule: "U-11",
+          domain: "mobile",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "Unprefixed fixed width >= 500px risks horizontal overflow on 320px–430px phones.",
+          suggestion: "Use `w-full max-w-[...]` or scope wide fixed widths behind `md:` / `lg:` breakpoints."
+        });
+      }
+    }
+
+    // =========================================================================
+    // DOMAIN 5: SOURCE CODE HYGIENE
+    // =========================================================================
+    if (isCodeFile && want("code")) {
+      // 19. SLOP-COD-001 (U-28): ASCII divider banner comments (`// =======` or `# =======`)
+      if (/^\s*(?:\/\/|#)\s*[=*~-]{12,}\s*$/.test(line)) {
+        const nextLine = lines[i + 1] || "";
+        if (/^\s*(?:\/\/|#)\s*[^a-z\r\n]*[A-Z]{3,}/.test(nextLine)) {
+          findings.push({
+            ruleId: "SLOP-COD-001",
+            coreRule: "U-28",
+            domain: "code",
+            severity: "WARN",
+            file: filePath,
+            line: lineNum,
+            message: "AI-style ASCII section banner comment detected.",
+            suggestion: "Remove decorative ASCII banners; rely on clear function/module boundaries."
+          });
+        }
+      }
+
+      // 20. SLOP-COD-002 (U-07 / U-28): Emoji console logs & prompt-echo comments
+      if (
+        /\b(?:console\.(?:log|info|warn|error)|print|println!)\s*\([^)]*[✨🚀⚡🔥🎉💡]/.test(line) ||
+        /\/\/\s*(?:rest of (?:the )?(?:code|implementation) remains|added per user request|updated per user)/i.test(line)
+      ) {
+        findings.push({
+          ruleId: "SLOP-COD-002",
+          coreRule: "U-28",
+          domain: "code",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "Emoji log output or LLM prompt-echo comment detected in source code.",
+          suggestion: "Use structured plain-text log prefixes (`[module] message`) and delete narration stubs."
+        });
+      }
     }
   }
 
-  // File-level structural checks
-  if (backdropBlurLines.length >= 3) {
-    findings.push({
-      ruleId: "SLOP-VIS-002",
-      severity: "WARN",
-      file: filePath,
-      line: backdropBlurLines[0],
-      message: `Excessive glassmorphism (${backdropBlurLines.length} backdrop-blur usages in one file).`,
-      suggestion: "Reserve translucency for at most one sticky navigation bar or command overlay; keep content surfaces opaque."
-    });
-  }
+  // File-level UI checks (5 & 6)
+  if (isUiFile && want("ui")) {
+    if (backdropBlurLines.length >= 3) {
+      findings.push({
+        ruleId: "SLOP-VIS-002",
+        coreRule: "U-15",
+        domain: "ui",
+        severity: "WARN",
+        file: filePath,
+        line: backdropBlurLines[0],
+        message: `Excessive glassmorphism (${backdropBlurLines.length} backdrop-blur usages in one file).`,
+        suggestion: "Reserve translucency for at most one sticky navigation bar or modal overlay."
+      });
+    }
 
-  if (cardPrisonLines.length >= 3) {
-    findings.push({
-      ruleId: "SLOP-LAY-001",
-      severity: "WARN",
-      file: filePath,
-      line: cardPrisonLines[0],
-      message: `Card-prison repetition (${cardPrisonLines.length} \`rounded-2xl/3xl + shadow\` containers in one file).`,
-      suggestion: "Replace repetitive floating drop-shadow cards with a shared 1px hairline matrix, asymmetric split, or ledger rows."
-    });
+    if (cardPrisonLines.length >= 3) {
+      findings.push({
+        ruleId: "SLOP-LAY-001",
+        coreRule: "U-13",
+        domain: "ui",
+        severity: "WARN",
+        file: filePath,
+        line: cardPrisonLines[0],
+        message: `Card-prison repetition (${cardPrisonLines.length} \`rounded-2xl/3xl + shadow\` containers in one file).`,
+        suggestion: "Replace repetitive floating shadow cards with a shared 1px hairline matrix or ledger rows."
+      });
+    }
   }
 
   return findings;
@@ -325,16 +516,33 @@ export function computeScore(findings) {
   return { score, grade, errors, warnings };
 }
 
-export function runAudit(targetPaths) {
+export function formatDeliveryGate(report, projectRoot = process.cwd()) {
+  const hasDesignMd = fs.existsSync(path.join(projectRoot, "DESIGN.md"));
+  const tier1Failed = [...new Set(report.findings.filter((f) => f.severity === "ERROR").map((f) => f.coreRule || f.ruleId))];
+  const tier2Failed = [...new Set(report.findings.filter((f) => f.severity === "WARN").map((f) => f.coreRule || f.ruleId))];
+  const verdict = tier1Failed.length === 0 && tier2Failed.length === 0 ? "PASS" : "FAIL";
+
+  return [
+    "UNPROMPTED DELIVERY GATE",
+    `- Direction : ${hasDesignMd ? "DESIGN.md applied" : "DRAFT (NO DESIGN.MD)"}`,
+    `- Tier 1    : ${tier1Failed.length === 0 ? "PASS" : `FAIL (${tier1Failed.join(", ")})`}`,
+    `- Tier 2    : ${tier2Failed.length === 0 ? "PASS" : `FAIL (${tier2Failed.join(", ")})`}`,
+    `- Audit CLI : ${report.score}/100 Grade ${report.grade} (${report.filesScanned} file(s))`,
+    `- Verdict   : ${verdict}`
+  ].join("\n");
+}
+
+export function runAudit(targetPaths, { domain = "all" } = {}) {
+  const includeCode = domain === "all" || domain === "code";
   const uniqueFiles = new Set();
+
   for (const target of targetPaths) {
     const resolved = path.resolve(target);
-    const statExists = fs.existsSync(resolved);
-    if (!statExists) {
+    if (!fs.existsSync(resolved)) {
       throw new Error(`Target path does not exist: ${target}`);
     }
     const isFile = fs.statSync(resolved).isFile();
-    for (const file of collectFiles(resolved, isFile)) {
+    for (const file of collectFiles(resolved, isFile, includeCode)) {
       uniqueFiles.add(file);
     }
   }
@@ -342,40 +550,47 @@ export function runAudit(targetPaths) {
   const allFindings = [];
   for (const file of uniqueFiles) {
     const content = fs.readFileSync(file, "utf8");
-    const fileFindings = auditFileContent(file, content);
-    allFindings.push(...fileFindings);
+    allFindings.push(...auditFileContent(file, content, { domain }));
   }
 
   const summary = computeScore(allFindings);
   return {
+    domain,
     filesScanned: uniqueFiles.size,
     ...summary,
     findings: allFindings
   };
 }
 
-function main() {
-  const args = process.argv.slice(2);
+export function runAuditCli(args) {
   if (args.includes("-h") || args.includes("--help")) {
     printHelp();
-    process.exit(0);
+    return 0;
   }
 
   const jsonMode = args.includes("--json");
+  const gateMode = args.includes("--gate");
   const strictMode = args.includes("--strict");
-  const paths = args.filter((a) => !a.startsWith("-"));
+  const domainIdx = args.indexOf("--domain");
+  const domain = domainIdx !== -1 ? args[domainIdx + 1] : "all";
+
+  const paths = [];
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === "--domain") {
+      i++;
+      continue;
+    }
+    if (!args[i].startsWith("-")) paths.push(args[i]);
+  }
   const targets = paths.length > 0 ? paths : ["."];
 
   let report;
   try {
-    report = runAudit(targets);
+    report = runAudit(targets, { domain });
   } catch (err) {
-    if (jsonMode) {
-      console.log(JSON.stringify({ error: err.message }, null, 2));
-    } else {
-      console.error(`[slop-audit] Error: ${err.message}`);
-    }
-    process.exit(2);
+    if (jsonMode) console.log(JSON.stringify({ error: err.message }, null, 2));
+    else console.error(`[slop-audit] Error: ${err.message}`);
+    return 2;
   }
 
   if (jsonMode) {
@@ -387,9 +602,11 @@ function main() {
       }))
     };
     console.log(JSON.stringify(normalized, null, 2));
+  } else if (gateMode) {
+    console.log(formatDeliveryGate(report, process.cwd()));
   } else {
     console.log("==================================================================");
-    console.log(` UNPROMPTED // SLOP AUDIT REPORT`);
+    console.log(` UNPROMPTED // SLOP AUDIT REPORT (domain: ${report.domain})`);
     console.log("==================================================================");
     console.log(
       ` Files scanned : ${report.filesScanned}\n` +
@@ -403,7 +620,7 @@ function main() {
     } else {
       for (const f of report.findings) {
         const rel = path.relative(process.cwd(), f.file).replace(/\\/g, "/");
-        console.log(` [${f.severity}] ${f.ruleId}  ${rel}:${f.line}`);
+        console.log(` [${f.severity}] ${f.ruleId} (${f.coreRule})  ${rel}:${f.line}`);
         console.log(`   Why : ${f.message}`);
         console.log(`   Fix : ${f.suggestion}\n`);
       }
@@ -412,12 +629,12 @@ function main() {
   }
 
   const shouldFail = report.errors > 0 || (strictMode && report.warnings > 0);
-  process.exit(shouldFail ? 1 : 0);
+  return shouldFail ? 1 : 0;
 }
 
 const invokedDirectly =
   process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 
 if (invokedDirectly) {
-  main();
+  process.exit(runAuditCli(process.argv.slice(2)));
 }

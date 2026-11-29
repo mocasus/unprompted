@@ -207,16 +207,41 @@ Switch to `after` or `ask` anytime. Details live in [GUIDE.md](GUIDE.md#2-usage-
 
 ---
 
-## Automated CLI gates
+## Automated CLI gates & MCP server
 
-Two zero-dependency Node.js verifiers ship inside `skills/` for both autonomous agent self-checks and CI pipelines:
+Every verification tool runs offline on stock Node.js `>= 20` with zero npm dependencies:
 
 ```bash
-# Scan HTML, CSS, Tailwind, JSX, TSX, Vue, Svelte, or Astro for UI/copy slop (0–100, Grade A–F):
-node skills/unprompted/scripts/slop-audit.mjs ./src --strict
+# 1. Multi-domain Slop Linter (20 rules across UI, copy, a11y, mobile & code):
+npx github:mocasus/unprompted audit ./src --strict
+npx github:mocasus/unprompted audit ./src --gate      # Prints UNPROMPTED DELIVERY GATE
 
-# Verify WCAG 2.2 AA/AAA contrast ratios on hex pairs or CSS token files:
-node skills/unprompted-a11y/scripts/contrast-check.mjs --css ./skills/unprompted/assets/tokens.css
+# 2. DESIGN.md Generator, Validator & Reference Extractor:
+npx github:mocasus/unprompted init-design --preset editorial-paper --with-tokens
+npx github:mocasus/unprompted validate-design ./DESIGN.md
+npx github:mocasus/unprompted extract-design ./reference.html
+
+# 3. WCAG 2.2 Contrast Checker + Hue-Preserving Accessible Hex Solver:
+npx github:mocasus/unprompted contrast --fg "#78736b" --bg "#f7f5f0"
+npx github:mocasus/unprompted contrast --css ./skills/unprompted/assets/tokens.css
+
+# 4. Workspace & Agent Health Diagnostics:
+npx github:mocasus/unprompted doctor
+```
+
+### Built-in Model Context Protocol (MCP) server
+
+Expose `unprompted_audit`, `unprompted_contrast`, `unprompted_validate_design`, and `unprompted_init_design` directly to any MCP-capable agent (auto-configured in the Claude Code plugin, or add to `mcp_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "unprompted": {
+      "command": "npx",
+      "args": ["github:mocasus/unprompted", "mcp"]
+    }
+  }
+}
 ```
 
 ---

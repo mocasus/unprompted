@@ -1,13 +1,20 @@
 {
   "name": "unprompted",
   "displayName": "unprompted",
-  "version": "2.0.0",
-  "description": "Unprompted: Anti-Slop Rules, DESIGN.md Direction & Automated Verification for AI Coding Agents. Loads as seven modular skills.",
+  "version": "2.1.0",
+  "description": "Unprompted: Anti-Slop Rules, DESIGN.md Direction, CLI Gates & MCP Server for AI Coding Agents.",
   "author": {
     "name": "mocasus"
   },
   "repository": "https://github.com/mocasus/unprompted",
   "license": "MIT",
-  "keywords": ["anti-slop", "design-rules", "copywriting", "agent-skills", "ui", "accessibility", "mobile"],
-  "skills": ["./skills/"]
+  "keywords": ["anti-slop", "design-rules", "copywriting", "agent-skills", "ui", "accessibility", "mobile", "mcp"],
+  "skills": ["./skills/"],
+  "mcpServers": {
+    "unprompted": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.mjs"],
+      "env": {}
+    }
+  }
 }

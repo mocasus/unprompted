@@ -197,16 +197,41 @@ npx github:mocasus/unprompted --mode during
 
 ---
 
-## CLI Verifier Otomatis
+## CLI Verifier Otomatis & MCP Server
 
-Dua skrip Node.js tanpa dependensi tersedia di dalam `skills/` untuk audit mandiri oleh agent maupun pipeline CI:
+Seluruh alat verifikasi berjalan *offline* di atas Node.js `>= 20` bawaan tanpa dependensi paket `npm` apa pun:
 
 ```bash
-# Pindai file HTML, CSS, Tailwind, JSX, TSX, Vue, Svelte, atau Astro (Skor 0–100, Grade A–F):
-node skills/unprompted/scripts/slop-audit.mjs ./src --strict
+# 1. Slop Linter Lintas-Domain (20 aturan: UI, copy, a11y, mobile & kode sumber):
+npx github:mocasus/unprompted audit ./src --strict
+npx github:mocasus/unprompted audit ./src --gate      # Cetak UNPROMPTED DELIVERY GATE
 
-# Verifikasi rasio kontras WCAG 2.2 AA/AAA pada pasangan warna hex atau file token CSS:
-node skills/unprompted-a11y/scripts/contrast-check.mjs --css ./skills/unprompted/assets/tokens.css
+# 2. Generator, Validator & Ekstraktor DESIGN.md:
+npx github:mocasus/unprompted init-design --preset editorial-paper --with-tokens
+npx github:mocasus/unprompted validate-design ./DESIGN.md
+npx github:mocasus/unprompted extract-design ./referensi.html
+
+# 3. Kalkulator Kontras WCAG 2.2 + Penyaran Warna Hex Aksesibel Otomatis:
+npx github:mocasus/unprompted contrast --fg "#78736b" --bg "#f7f5f0"
+npx github:mocasus/unprompted contrast --css ./skills/unprompted/assets/tokens.css
+
+# 4. Diagnostik Kesehatan Workspace & Agent:
+npx github:mocasus/unprompted doctor
+```
+
+### Stdio MCP Server Bawaan
+
+Sediakan *tools* `unprompted_audit`, `unprompted_contrast`, `unprompted_validate_design`, dan `unprompted_init_design` langsung ke AI agent pendukung MCP (otomatis aktif di plugin Claude Code, atau tambahkan ke `mcp_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "unprompted": {
+      "command": "npx",
+      "args": ["github:mocasus/unprompted", "mcp"]
+    }
+  }
+}
 ```
 
 ---

@@ -1,6 +1,12 @@
 # Roadmap
 
-## v2.0.0 (Current)
+## v2.1.0 (Current)
+- **Zero-Dependency Stdio MCP Server (`mcp/server.mjs`)**: Exposes `unprompted_audit`, `unprompted_contrast`, `unprompted_validate_design`, and `unprompted_init_design` over JSON-RPC 2.0 (`newline` and `Content-Length` framing).
+- **20-Rule Multi-Domain Slop Linter**: Expanded `slop-audit.mjs` across UI, copywriting, accessibility (`outline-none`, unlabeled placeholder inputs, positive `tabindex`, `CLS` un-sized `<img>`), mobile fixed-width overflow, and source code hygiene (ASCII banner comments & emoji logs), plus `--gate` output.
+- **`DESIGN.md` Engine (`design-spec.mjs`)**: Added `init-design` (4 contrast-verified presets), `validate-design`, and `extract-design` (extracts measured palettes & typography from HTML/CSS or live URLs).
+- **Auto-Accessible Contrast Solver & `doctor` CLI**: `contrast-check.mjs` solves for the nearest hue-preserving AA (`4.5:1`) and AAA (`7.0:1`) hex values; `unprompted doctor` inspects agent installations and project `DESIGN.md` health.
+
+## v2.0.0
 - **Seven Modular Skills**: Split into `unprompted` (36 core rules + 3 tiers + Delivery Gate), `unprompted-ui`, `unprompted-direction` (`DESIGN.md` authoring & enforcement), `unprompted-copywriting`, `unprompted-a11y` (with zero-dependency WCAG 2.2 `contrast-check.mjs`), `unprompted-mobile`, and `unprompted-code`.
 - **Standalone Single-File Filter**: Added root `unprompted.md` for zero-install web chat sessions.
 - **Native Plugin Doors**: Added native manifests for Antigravity (`plugin.json`), Claude Code (`.claude-plugin/`), Codex (`.codex-plugin/`), Cursor (`.cursor-plugin/`), Cline (`.cline-plugin/`), Kimi Code (`.kimi-plugin/`), Qoder (`.qoder-plugin/`), plus Hermes Agent and OpenClaw support.

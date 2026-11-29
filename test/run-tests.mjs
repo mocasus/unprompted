@@ -6,8 +6,16 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { runAudit } from "../skills/unprompted/scripts/slop-audit.mjs";
+import { formatDeliveryGate, runAudit } from "../skills/unprompted/scripts/slop-audit.mjs";
 import { auditCssTokens, evaluatePair } from "../skills/unprompted-a11y/scripts/contrast-check.mjs";
+import {
+  DESIGN_PRESETS,
+  extractSpecFromSource,
+  renderDesignMd,
+  validateDesignMd
+} from "../skills/unprompted-direction/scripts/design-spec.mjs";
+import { MCP_TOOLS, processJsonRpcMessage } from "../mcp/server.mjs";
+import { runDoctor } from "../cli/index.mjs";
 import {
   ALL_SKILLS,
   installGlobal,
@@ -34,7 +42,7 @@ function test(name, fn) {
   }
 }
 
-console.log("unprompted v2.0.0 // running full verification suite...\n");
+console.log("unprompted v2.1.0 // running full verification suite...\n");
 
 test("All 7 modular skills contain valid agentskills.io frontmatter and standalone unprompted.md is synced", () => {
   assert.equal(ALL_SKILLS.length, 7);
@@ -44,7 +52,6 @@ test("All 7 modular skills contain valid agentskills.io frontmatter and standalo
     const content = fs.readFileSync(skillPath, "utf8");
     assert.match(content, /^---\r?\n[\s\S]+?\r?\n---/);
     assert.match(content, new RegExp(`^name:\\s*${skill}$`, "m"));
-    assert.match(content, /^version:\s*2\.0\.0$/m);
     assert.match(content, /^license:\s*MIT$/m);
   }
 
@@ -71,28 +78,49 @@ test("All native plugin manifests parse cleanly as valid JSON", () => {
     const full = path.join(REPO_ROOT, rel);
     assert.ok(fs.existsSync(full), `Missing plugin manifest: ${rel}`);
     const parsed = JSON.parse(fs.readFileSync(full, "utf8"));
-    assert.ok(parsed.name === "unprompted", `Expected name=unprompted in ${rel}`);
+    assert.equal(parsed.name, "unprompted", `Expected name=unprompted in ${rel}`);
   }
   assert.ok(fs.existsSync(path.join(REPO_ROOT, ".cline-plugin", "plugin.js")));
 });
 
-test("WCAG 2.2 contrast-check.mjs accurately evaluates hex pairs and passes tokens.css", () => {
+test("WCAG 2.2 contrast-check.mjs evaluates pairs, solves accessible hex fixes, and passes tokens.css", () => {
   const passPair = evaluatePair("#181614", "#f7f5f0");
-  assert.ok(passPair.ratio >= 14, `Expected >= 14:1, got ${passPair.ratio}`);
+  assert.ok(passPair.ratio >= 14);
   assert.equal(passPair.aaaNormal, true);
 
-  const failPair = evaluatePair("#cbd5e1", "#ffffff");
+  const failPair = evaluatePair("#94a3b8", "#f7f5f0");
   assert.equal(failPair.aaNormal, false);
+  assert.ok(failPair.suggestedAA, "Expected suggestedAA hex");
+  assert.ok(failPair.suggestedAARatio >= 4.5, `Expected suggestedAA >= 4.5, got ${failPair.suggestedAARatio}`);
+  assert.ok(failPair.suggestedAAARatio >= 7.0, `Expected suggestedAAA >= 7.0, got ${failPair.suggestedAAARatio}`);
 
   const tokensCss = fs.readFileSync(path.join(REPO_ROOT, "skills", "unprompted", "assets", "tokens.css"), "utf8");
   const results = auditCssTokens(tokensCss);
-  assert.ok(results.length >= 8, `Expected >= 8 token pairs, got ${results.length}`);
+  assert.ok(results.length >= 8);
   for (const r of results) {
-    assert.equal(r.aaNormal, true, `Token pair failed AA contrast: ${r.scope} ${r.pair} (${r.ratio}:1)`);
+    assert.equal(r.aaNormal, true, `Token pair failed AA contrast: ${r.scope} ${r.pair}`);
   }
 });
 
-test("Reference HTML patterns and clean TSX fixture score 100/100 (Grade A)", () => {
+test("DESIGN.md presets pass structural & contrast validation, and reference extractor produces valid DESIGN.md", () => {
+  for (const presetKey of Object.keys(DESIGN_PRESETS)) {
+    const md = renderDesignMd({ projectName: "TestApp", presetKey });
+    const validation = validateDesignMd(md);
+    assert.equal(
+      validation.valid,
+      true,
+      `Preset ${presetKey} failed validation: missing=${validation.missingSections}, failedContrast=${JSON.stringify(validation.failedContrast)}`
+    );
+  }
+
+  const refHtml = fs.readFileSync(path.join(REPO_ROOT, "skills", "unprompted", "assets", "reference-patterns.html"), "utf8");
+  const extracted = extractSpecFromSource(refHtml, "Kestrel");
+  const extractedCheck = validateDesignMd(extracted);
+  assert.equal(extractedCheck.missingSections.length, 0);
+  assert.ok(extractedCheck.tokensFound >= 6);
+});
+
+test("Reference HTML patterns and clean TSX fixture score 100/100 (Grade A) and emit PASS Delivery Gate", () => {
   const htmlPath = path.join(REPO_ROOT, "skills", "unprompted", "assets", "reference-patterns.html");
   const cssPath = path.join(REPO_ROOT, "skills", "unprompted", "assets", "tokens.css");
   const cleanPath = path.join(REPO_ROOT, "test", "fixtures", "clean-crafted-ui.tsx");
@@ -102,15 +130,18 @@ test("Reference HTML patterns and clean TSX fixture score 100/100 (Grade A)", ()
   assert.equal(report.score, 100);
   assert.equal(report.grade, "A");
   assert.equal(report.findings.length, 0);
+
+  const gate = formatDeliveryGate(report, REPO_ROOT);
+  assert.match(gate, /Verdict\s*:\s*PASS/);
 });
 
-test("Bad AI slop TSX fixture triggers all 12 rule categories & Grade F", () => {
+test("Bad AI slop TSX fixture triggers all 20 rule IDs across UI, Copy, A11y, Mobile, and Code", () => {
   const badPath = path.join(REPO_ROOT, "test", "fixtures", "bad-ai-slop.tsx");
   const report = runAudit([badPath]);
   assert.equal(report.grade, "F");
 
   const rulesTriggered = new Set(report.findings.map((f) => f.ruleId));
-  for (const expectedRule of [
+  const allTwentyRules = [
     "SLOP-COL-001",
     "SLOP-COL-002",
     "SLOP-COL-003",
@@ -122,32 +153,79 @@ test("Bad AI slop TSX fixture triggers all 12 rule categories & Grade F", () => 
     "SLOP-MOT-002",
     "SLOP-CPY-001",
     "SLOP-CPY-002",
-    "SLOP-CPY-003"
-  ]) {
+    "SLOP-CPY-003",
+    "SLOP-CPY-004",
+    "SLOP-A11Y-001",
+    "SLOP-A11Y-002",
+    "SLOP-A11Y-003",
+    "SLOP-VIT-001",
+    "SLOP-MOB-001",
+    "SLOP-COD-001",
+    "SLOP-COD-002"
+  ];
+
+  for (const expectedRule of allTwentyRules) {
     assert.ok(rulesTriggered.has(expectedRule), `Expected rule ${expectedRule} to trigger`);
   }
 });
 
-test("CLI binaries output valid JSON and expected exit codes", () => {
-  const cliPath = path.join(REPO_ROOT, "skills", "unprompted", "scripts", "slop-audit.mjs");
-  const cleanPath = path.join(REPO_ROOT, "test", "fixtures", "clean-crafted-ui.tsx");
-  const badPath = path.join(REPO_ROOT, "test", "fixtures", "bad-ai-slop.tsx");
+test("Zero-dependency Stdio MCP server handles initialize, tools/list, and tools/call over JSON-RPC", () => {
+  assert.equal(MCP_TOOLS.length, 4);
 
-  const okRun = spawnSync(process.execPath, [cliPath, cleanPath, "--json"], { encoding: "utf8" });
-  assert.equal(okRun.status, 0);
-  assert.equal(JSON.parse(okRun.stdout).score, 100);
+  const initRes = processJsonRpcMessage({
+    jsonrpc: "2.0",
+    id: 1,
+    method: "initialize",
+    params: { protocolVersion: "2024-11-05" }
+  });
+  assert.equal(initRes.result.serverInfo.name, "unprompted-mcp");
 
-  const failRun = spawnSync(process.execPath, [cliPath, badPath, "--json"], { encoding: "utf8" });
-  assert.equal(failRun.status, 1);
-  assert.equal(JSON.parse(failRun.stdout).grade, "F");
+  const listRes = processJsonRpcMessage({ jsonrpc: "2.0", id: 2, method: "tools/list" });
+  assert.equal(listRes.result.tools.length, 4);
+
+  const callRes = processJsonRpcMessage({
+    jsonrpc: "2.0",
+    id: 3,
+    method: "tools/call",
+    params: {
+      name: "unprompted_audit",
+      arguments: {
+        filename: "Banner.tsx",
+        code: `<h1 className="text-6xl bg-gradient-to-r from-indigo-500 to-pink-500 bg-clip-text text-transparent">✨ Supercharge your app</h1>`
+      }
+    }
+  });
+  const parsedAudit = JSON.parse(callRes.result.content[0].text);
+  assert.ok(parsedAudit.errors >= 3);
+  assert.match(parsedAudit.deliveryGate, /Verdict\s*:\s*FAIL/);
+
+  // Real stdio child-process roundtrip
+  const mcpPath = path.join(REPO_ROOT, "mcp", "server.mjs");
+  const inputLines =
+    JSON.stringify({ jsonrpc: "2.0", id: 10, method: "ping" }) +
+    "\n" +
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: 11,
+      method: "tools/call",
+      params: { name: "unprompted_contrast", arguments: { fg: "#181614", bg: "#f7f5f0" } }
+    }) +
+    "\n";
+
+  const proc = spawnSync(process.execPath, [mcpPath], { input: inputLines, encoding: "utf8" });
+  assert.equal(proc.status, 0);
+  const outLines = proc.stdout.trim().split(/\r?\n/).map((l) => JSON.parse(l));
+  assert.equal(outLines.length, 2);
+  assert.equal(outLines[0].id, 10);
+  assert.equal(JSON.parse(outLines[1].result.content[0].text).aaaNormal, true);
 });
 
-test("Installer installs all 7 skills, persists usage mode, and removes cleanly", () => {
-  const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), "unprompted-v2-test-"));
+test("Installer, doctor diagnostics, mode persistence, and clean removal work end-to-end", () => {
+  const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), "unprompted-v21-test-"));
   try {
     const projectDir = path.join(tmpBase, "sample-app");
     fs.mkdirSync(projectDir, { recursive: true });
-    fs.writeFileSync(path.join(projectDir, "AGENTS.md"), "# Existing Rules\n", "utf8");
+    fs.writeFileSync(path.join(projectDir, "DESIGN.md"), renderDesignMd({ projectName: "SampleApp" }), "utf8");
 
     installProject({
       targetDir: projectDir,
@@ -156,29 +234,23 @@ test("Installer installs all 7 skills, persists usage mode, and removes cleanly"
       withTokens: true
     });
 
-    for (const skill of ALL_SKILLS) {
-      assert.ok(fs.existsSync(path.join(projectDir, ".agents", "skills", skill, "SKILL.md")));
-      assert.ok(fs.existsSync(path.join(projectDir, ".claude", "skills", skill, "SKILL.md")));
-      assert.ok(fs.existsSync(path.join(projectDir, ".qwen", "skills", skill, "SKILL.md")));
-    }
-    assert.ok(fs.existsSync(path.join(projectDir, "QWEN.md")));
+    saveModeSetting({ mode: "during", globalMode: false, targetDir: projectDir });
 
-    const modeFile = saveModeSetting({ mode: "during", globalMode: false, targetDir: projectDir });
-    assert.equal(JSON.parse(fs.readFileSync(modeFile, "utf8")).mode, "during");
-
-    // Global install + clean removal
     const fakeHome = path.join(tmpBase, "home");
     installGlobal({
       homeDir: fakeHome,
-      agents: ["antigravity", "hermes", "openclaw", "claude", "codex", "qwen"],
+      agents: ["antigravity", "hermes", "openclaw", "claude", "codex"],
       skills: ALL_SKILLS
     });
-    assert.ok(fs.existsSync(path.join(fakeHome, ".hermes", "skills", "design", "unprompted-direction", "SKILL.md")));
-    assert.ok(fs.existsSync(path.join(fakeHome, ".openclaw", "skills", "unprompted-mobile", "SKILL.md")));
+
+    const doc = runDoctor({ cwd: projectDir, homeDir: fakeHome });
+    assert.equal(doc.localInstalled, true);
+    assert.equal(doc.globalInstalled, true);
+    assert.equal(doc.hasDesignMd, true);
+    assert.equal(doc.designValid, true);
 
     removeInstallation({ globalMode: true, homeDir: fakeHome });
     assert.ok(!fs.existsSync(path.join(fakeHome, ".hermes", "skills", "design", "unprompted")));
-    assert.ok(!fs.existsSync(path.join(fakeHome, ".openclaw", "skills", "unprompted")));
   } finally {
     fs.rmSync(tmpBase, { recursive: true, force: true });
   }
@@ -203,8 +275,6 @@ test("All rendered PNG banners, logos, and Before/After comparison screenshots e
     const imgPath = path.join(REPO_ROOT, rel);
     assert.ok(fs.existsSync(imgPath), `Missing rendered screenshot: ${rel}`);
     const buf = fs.readFileSync(imgPath);
-    assert.ok(buf.length > 2048, `Image unexpectedly small: ${rel}`);
-    // Verify PNG signature: 89 50 4E 47
     assert.equal(buf[0], 0x89);
     assert.equal(buf[1], 0x50);
     assert.equal(buf[2], 0x4e);

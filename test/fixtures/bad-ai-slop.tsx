@@ -1,7 +1,10 @@
-// Deliberately sloppy AI-generated component fixture used by test/run-tests.mjs
+// ==========================================
+// 🚀 HERO COMPONENT HELPERS
+// ==========================================
 export function BadAiSlopHero() {
+  console.log("✨ Seamlessly rendering hero!");
   return (
-    <section className="relative overflow-hidden bg-slate-950 py-20">
+    <section className="relative overflow-hidden bg-slate-950 py-20 w-[920px]">
       <div className="absolute -top-24 left-1/2 w-96 h-96 bg-purple-600 rounded-full blur-3xl opacity-30 pointer-events-none" />
 
       <div className="max-w-6xl mx-auto text-center px-6">
@@ -14,8 +17,11 @@ export function BadAiSlopHero() {
         </h1>
 
         <p className="mt-4 text-slate-300">
-          Lorem ipsum dolor sit amet, seamlessly integrate your tools and unlock the power of automation.
+          Lorem ipsum dolor sit amet — trusted by 50,000+ teams to unlock the power of 10,000% ROI.
         </p>
+
+        <img src="/hero-preview.png" alt="Dashboard" />
+        <input placeholder="Enter work email" tabIndex={3} className="outline-none px-4 py-2" />
 
         <div className="mt-12 grid grid-cols-3 gap-6">
           <div className="rounded-2xl shadow-xl backdrop-blur-md p-6 transition-all hover:scale-105" style={{ borderColor: "#6366f1" }}>
