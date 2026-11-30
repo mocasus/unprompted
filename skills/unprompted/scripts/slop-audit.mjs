@@ -265,7 +265,7 @@ export function auditFileContent(filePath, content, { domain = "all" } = {}) {
 
       // 21. SLOP-SVG-001 (U-37): AI sparkle icon or gradient-stroked decorative SVG
       if (
-        /\b(?:lucide-sparkles|SparklesIcon|<Sparkles\b)\b/.test(line) ||
+        /\b(?:lucide-sparkles|SparklesIcon)\b|<Sparkles\b/.test(line) ||
         (/<svg\b|<path\b|<linearGradient\b/i.test(line) && /\b(?:stroke|fill)=["']url\(#/i.test(line)) ||
         /M9\.937\s+15\.5A2\s+2/.test(line)
       ) {
