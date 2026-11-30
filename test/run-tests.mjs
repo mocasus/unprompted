@@ -264,13 +264,21 @@ test("Installer, doctor diagnostics, mode persistence, and clean removal work en
   }
 });
 
-test("All rendered PNG banners, logos, and studio showcase images exist and have valid PNG headers", () => {
+test("All 13 rendered PNG banners, logos, Before/After comparisons, and studio showcase images exist and have valid PNG headers", () => {
   const requiredImages = [
     "assets/logo.png",
     "assets/banner-light.png",
     "assets/banner-dark.png",
     "assets/showcase/xray-anatomy.png",
-    "assets/showcase/multi-brand-worlds.png"
+    "assets/showcase/multi-brand-worlds.png",
+    "assets/compare/ui/without.png",
+    "assets/compare/ui/with-all.png",
+    "assets/compare/ui/filter-only.png",
+    "assets/compare/ui/direction-only.png",
+    "assets/compare/copywriting/before-after.png",
+    "assets/compare/a11y/before-after.png",
+    "assets/compare/mobile/before-after.png",
+    "assets/compare/code/before-after.png"
   ];
 
   for (const rel of requiredImages) {

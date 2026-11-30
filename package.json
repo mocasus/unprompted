@@ -1,6 +1,6 @@
 {
   "name": "unprompted-ai",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Art-directed web design engine for AI coding agents: 6 WCAG-verified archetypes, 40 anti-slop rules, contrast solver, 22-rule CLI gate, and MCP server.",
   "type": "module",
   "license": "MIT",
