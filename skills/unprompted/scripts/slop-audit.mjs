@@ -129,7 +129,14 @@ export function auditFileContent(filePath, content, { domain = "all" } = {}) {
   const want = (d) => domain === "all" || domain === d;
 
   const hasFocusReplacement = /focus-visible:|focus:ring|focus:outline|:focus-visible/.test(content);
-  const hasAnyLabel = /<label\b|aria-label=|aria-labelledby=/i.test(content);
+  const LABEL_WINDOW = 4;
+  const hasNearbyLabel = (idx) => {
+    const start = Math.max(0, idx - LABEL_WINDOW);
+    for (let j = start; j <= idx; j++) {
+      if (/<label\b|aria-label=|aria-labelledby=/i.test(lines[j])) return true;
+    }
+    return false;
+  };
 
   let backdropBlurLines = [];
   let cardPrisonLines = [];
@@ -394,7 +401,7 @@ export function auditFileContent(filePath, content, { domain = "all" } = {}) {
       }
 
       // 15. SLOP-A11Y-002 (U-22)
-      if (isMarkupFile && /<input\b[^>]*\bplaceholder=/i.test(line) && !/type=["']hidden["']/i.test(line) && !hasAnyLabel) {
+      if (isMarkupFile && /<input\b[^>]*\bplaceholder=/i.test(line) && !/type=["']hidden["']/i.test(line) && !hasNearbyLabel(i)) {
         findings.push({
           ruleId: "SLOP-A11Y-002",
           coreRule: "U-22",
@@ -402,7 +409,7 @@ export function auditFileContent(filePath, content, { domain = "all" } = {}) {
           severity: "WARN",
           file: filePath,
           line: lineNum,
-          message: "Input relies on `placeholder` with no `<label>` or `aria-label` in component.",
+          message: "Input relies on `placeholder` with no nearby `<label>` or `aria-label`.",
           suggestion: "Pair every `<input>` with a persistent visible `<label for=\"...\">`."
         });
       }
