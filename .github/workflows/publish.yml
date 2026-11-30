@@ -20,16 +20,21 @@ jobs:
           registry-url: "https://npm.pkg.github.com"
           scope: "@mocasus"
       - run: node ./test/run-tests.mjs
-      - name: Prepare scoped package name for GitHub Packages
-        run: node -e 'const fs=require("fs"); const p=JSON.parse(fs.readFileSync("package.json")); p.name="@mocasus/unprompted"; fs.writeFileSync("package.json", JSON.stringify(p, null, 2));'
+      - name: Set scoped name for GitHub Packages
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            pkg.name = "@mocasus/unprompted";
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2));
+          '
       - run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   publish-npmjs:
-    name: Publish unprompted-ai to npmjs.com (when NPM_TOKEN configured)
+    name: Publish unprompted-ai to npmjs.com (optional NPM_TOKEN)
     runs-on: ubuntu-latest
-    if: ${{ secrets.NPM_TOKEN != '' }}
     permissions:
       contents: read
       id-token: write
@@ -39,7 +44,13 @@ jobs:
         with:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"
-      - run: node ./test/run-tests.mjs
-      - run: npm publish --provenance --access public
+      - name: Publish if NPM_TOKEN is configured
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "NPM_TOKEN secret not configured yet; skipping npmjs.com publish."
+            exit 0
+          fi
+          node ./test/run-tests.mjs
+          npm publish --provenance --access public
