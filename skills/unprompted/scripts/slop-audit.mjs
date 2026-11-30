@@ -262,6 +262,43 @@ export function auditFileContent(filePath, content, { domain = "all" } = {}) {
           suggestion: "Use crisp border contrast shifts, background tint steps, or subtle arrow nudges."
         });
       }
+
+      // 21. SLOP-SVG-001 (U-37): AI sparkle icon or gradient-stroked decorative SVG
+      if (
+        /\b(?:lucide-sparkles|SparklesIcon|<Sparkles\b)\b/.test(line) ||
+        (/<svg\b|<path\b|<linearGradient\b/i.test(line) && /\b(?:stroke|fill)=["']url\(#/i.test(line)) ||
+        /M9\.937\s+15\.5A2\s+2/.test(line)
+      ) {
+        findings.push({
+          ruleId: "SLOP-SVG-001",
+          coreRule: "U-37",
+          domain: "ui",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "AI sparkle icon (`Sparkles`) or neon gradient-filled/stroked inline SVG detected.",
+          suggestion: "Delete decorative AI sparkle icons and gradient SVGs; use monochrome `currentColor` icons from an established library only where functional."
+        });
+      }
+
+      // 22. SLOP-SVG-002 (U-37): Tinted icon-box badge spam (`w-10 h-10 rounded-xl bg-*-500/10`)
+      if (
+        /\bw-(?:9|10|11|12|14)\b/.test(line) &&
+        /\bh-(?:9|10|11|12|14)\b/.test(line) &&
+        /\brounded-(?:lg|xl|2xl|full)\b/.test(line) &&
+        /\bbg-[a-z]+-(?:400|500|600)\/(?:10|15|20|25)\b/.test(line)
+      ) {
+        findings.push({
+          ruleId: "SLOP-SVG-002",
+          coreRule: "U-37",
+          domain: "ui",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "Tinted translucent icon-box badge (`w-10 h-10 rounded-xl bg-*-500/10`) detected.",
+          suggestion: "Remove decorative icon-in-box badges above headings; let typography and layout carry hierarchy."
+        });
+      }
     }
 
     // =========================================================================

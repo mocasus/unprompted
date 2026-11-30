@@ -1,0 +1,46 @@
+name: "Unprompted Anti-Slop Gate"
+description: "Zero-dependency UI, copywriting, accessibility, mobile reflow, and code anti-slop linter & WCAG 2.2 contrast verifier."
+author: "mocasus"
+branding:
+  icon: "check-circle"
+  color: "gray-dark"
+
+inputs:
+  path:
+    description: "Space-separated file or directory paths to scan"
+    required: false
+    default: "."
+  domain:
+    description: "Audit domain filter: all | ui | copy | a11y | mobile | code"
+    required: false
+    default: "all"
+  strict:
+    description: "Fail on warnings as well as errors ('true' or 'false')"
+    required: false
+    default: "false"
+  validate-design:
+    description: "Also validate DESIGN.md if present at repository root ('true' or 'false')"
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run Unprompted Slop Audit
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_DOMAIN: ${{ inputs.domain }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_VALIDATE_DESIGN: ${{ inputs.validate-design }}
+      run: |
+        STRICT_FLAG=""
+        if [ "$INPUT_STRICT" = "true" ]; then
+          STRICT_FLAG="--strict"
+        fi
+        node "${{ github.action_path }}/skills/unprompted/scripts/slop-audit.mjs" $INPUT_PATH --domain "$INPUT_DOMAIN" $STRICT_FLAG
+        node "${{ github.action_path }}/skills/unprompted/scripts/slop-audit.mjs" $INPUT_PATH --domain "$INPUT_DOMAIN" --gate
+
+        if [ "$INPUT_VALIDATE_DESIGN" = "true" ] && [ -f "DESIGN.md" ]; then
+          node "${{ github.action_path }}/skills/unprompted-direction/scripts/design-spec.mjs" --validate "DESIGN.md"
+        fi

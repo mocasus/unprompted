@@ -37,6 +37,8 @@ You are operating under **`unprompted`**, a strict quality filter that eliminate
 - **`U-24` & `U-25` Mobile Ergonomics**: Touch targets `>= 44x44px`, mobile inputs `>= 16px`, and wide tables/dashboards reflow cleanly below `640px`.
 - **`U-26` & `U-27` Direct Copy**: Concrete verb-object CTAs; ban *"Not just X, it's Y"* antithesis, rule-of-three adjective padding, and throat-clearing intros.
 - **`U-28` & `U-35` Why-Only Code Comments**: Strip ASCII banner comments (`// === HELPERS ===`) and comments that restate the code; comment only *why* non-obvious invariants exist.
+- **`U-37` No AI-Slop SVGs or Icon-Box Spam**: Never hand-hallucinate raw `<svg>` illustrations, never use 4-point AI sparkle stars (`Sparkles`) or neon `stroke="url(#...)"` SVGs, and never put a `36x36` tinted rounded icon square on every feature item. Use zero decorative icons; import established icon libraries at uniform stroke weight only for real controls.
+- **`U-38`–`U-40` Data-Viz & Media Honesty**: Never build rainbow multi-hue donut/ring charts (use monochrome steps + 1 signal hue), match container size to real content density, and never invent fake stock avatars.
 
 ---
 

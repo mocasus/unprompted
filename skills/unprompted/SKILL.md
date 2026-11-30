@@ -33,7 +33,7 @@ Check `.unpromptedrc.json` or `~/.unprompted/settings.json` for `"mode"`. If uns
 
 ---
 
-## The 36 Core Rules (Three Tiers)
+## The 40 Core Rules (Three Tiers)
 
 Specialized skills (`unprompted-ui`, `unprompted-direction`, `unprompted-copywriting`, `unprompted-a11y`, `unprompted-mobile`, `unprompted-code`) deepen these rules by ID and never contradict them.
 
@@ -78,6 +78,10 @@ Specialized skills (`unprompted-ui`, `unprompted-direction`, `unprompted-copywri
 - **`U-34` Asset Stability (`CLS = 0`)**: Declare explicit `width`/`height` or `aspect-ratio` on images, videos, and embeds to prevent layout shift.
 - **`U-35` Why-Only Code Comments**: Keep comments solely for non-obvious invariants, protocol quirks, performance trade-offs, or bug workarounds.
 - **`U-36` Automated Gate Verification**: Run `slop-audit.mjs` (and `contrast-check.mjs` when modifying colors) on changed frontend files when Node.js is available.
+- **`U-37` No AI-Slop Inline SVGs or Tinted-Icon-Box Spam**: Never hand-hallucinate multi-path SVG illustrations, never use 4-point AI sparkle stars (`<Sparkles />`) or gradient-stroked (`stroke="url(#...)"`) decorative SVGs, and never top every grid item with a `36x36` translucent tinted icon square. Prefer zero icons over filler icons; when functional icons are needed, import an established icon package (`@phosphor-icons/react`, `lucide-react`, `@radix-ui/react-icons`) at one consistent stroke weight and `currentColor`.
+- **`U-38` Chart & Data-Viz Chromatic Restraint**: Never render "candy-shop" multi-hue ring, donut, or bar charts (mixing orange + blue + pink + teal on one card). Use monochrome luminance steps plus at most one deliberate signal hue for threshold anomalies.
+- **`U-39` Component Density & Negative Space**: Do not pad sparse three-word labels inside oversized cards; match container footprint to actual information density.
+- **`U-40` Authentic Media & Avatar Honesty**: Never fabricate stock portrait URLs, fake user avatars, or hand-drawn SVG blobs to fill empty hero columns; use real product captures, live interactive states, or pure typographic composition.
 
 ---
 

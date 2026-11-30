@@ -1,9 +1,10 @@
 {
-  "name": "unprompted-design",
-  "version": "2.1.0",
-  "description": "Rules, DESIGN.md Direction, Multi-Domain CLI Gates, and MCP Server for AI Coding Agents.",
+  "name": "unprompted-ai",
+  "version": "2.2.0",
+  "description": "Rules, DESIGN.md Direction, 22-Rule CLI Gate, and MCP Server for AI Coding Agents.",
   "type": "module",
   "license": "MIT",
+  "author": "mocasus",
   "repository": {
     "type": "git",
     "url": "https://github.com/mocasus/unprompted.git"
@@ -12,9 +13,25 @@
   "bugs": {
     "url": "https://github.com/mocasus/unprompted/issues"
   },
+  "files": [
+    "cli/",
+    "scripts/",
+    "skills/",
+    "mcp/",
+    "rules/",
+    "adapters/",
+    "unprompted.md",
+    "plugin.json",
+    "gemini-extension.json",
+    "server.json",
+    "README.md",
+    "GUIDE.md",
+    "LICENSE"
+  ],
   "keywords": [
     "ai-slop",
     "anti-slop",
+    "unprompted",
     "agent-skills",
     "agentskills",
     "design-rules",
@@ -33,6 +50,7 @@
     "node": ">=20.0.0"
   },
   "bin": {
+    "unprompted-ai": "./cli/index.mjs",
     "unprompted": "./cli/index.mjs",
     "slop-audit": "./skills/unprompted/scripts/slop-audit.mjs",
     "unprompted-contrast": "./skills/unprompted-a11y/scripts/contrast-check.mjs",

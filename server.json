@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.mocasus/unprompted",
+  "description": "Anti-slop UI, copy, accessibility, mobile & code audit + WCAG 2.2 contrast solver + DESIGN.md generator.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/mocasus/unprompted",
+    "source": "github"
+  },
+  "version_detail": {
+    "version": "2.2.0"
+  },
+  "packages": [
+    {
+      "registry_name": "npm",
+      "name": "unprompted-ai",
+      "version": "2.2.0",
+      "runtime": "node",
+      "package_arguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

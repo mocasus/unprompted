@@ -47,6 +47,8 @@ Extends core rules `U-01`–`U-04`, `U-12`–`U-21`, and `U-29`–`U-34`. Do not
 - **90 / 10 Chromatic Budget**: `>= 90%` of viewport area belongs to calibrated neutral surfaces and ink; `<= 10%` belongs to the primary brand/signal accent.
 - **Tonal Separation Over Shadows**: Establish depth primarily via subtle surface luminance shifts (`--bg-canvas` -> `--bg-surface` -> `--bg-subtle`) and `1px` hairlines (`10%–14%` foreground alpha) rather than heavy multi-layer drop shadows.
 - **Semantic Status Colors**: Keep destructive (red), warning (amber), and success (green) tokens reserved strictly for real system states—never spend them as random decorative icon backgrounds.
+- **SVG & Icon Restraint (`U-37`)**: Most headings and feature descriptions need **zero icons**. Never hand-write decorative `<svg>` paths from memory, never use 4-point AI sparkle/rocket/lightning badges, and never repeat `w-10 h-10 rounded-xl bg-accent/10` icon boxes across a grid. Use established icon libraries (`Phosphor`, `Radix`, `Lucide`, `Tabler`) strictly for interactive affordances (`16px–20px`, uniform stroke width, `currentColor`).
+- **Data-Viz Restraint (`U-38`)**: Render charts, progress bars, and allocation breakdowns in neutral ink/surface steps plus at most one accent color—never assign a different neon hue to every row or ring.
 - **Concentric Radii (`U-30`)**: Outer container radius equals inner child radius plus container padding (`R_outer = R_inner + P`). Prefer crisp radii (`0px`–`10px`) unless `DESIGN.md` specifies pill/organic geometry.
 
 ---

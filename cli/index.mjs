@@ -43,6 +43,7 @@ function printHelp() {
     validate-design [path]         Validate DESIGN.md sections & WCAG 2.2 contrast
     extract-design <file-or-url>   Extract measured DESIGN.md from HTML/CSS or live URL
     contrast --fg <hex> --bg <hex> Check WCAG 2.2 contrast & solve nearest accessible hex
+    init-hook [--target <dir>]     Install Git pre-commit hook to block AI slop before commit
     doctor                         Inspect installed agents, session mode & workspace health
     mcp                            Start zero-dependency Stdio MCP server
 
@@ -214,6 +215,35 @@ export async function runCli(args) {
         : `present (${doc.designFailedContrast} contrast warning(s) — run \`unprompted validate-design\`)`
   }
 `);
+    return;
+  }
+
+  if (sub === "init-hook") {
+    const tIdx = args.indexOf("--target");
+    const repoDir = path.resolve(tIdx !== -1 ? args[tIdx + 1] : process.cwd());
+    const gitHooksDir = path.join(repoDir, ".git", "hooks");
+    if (!fs.existsSync(path.join(repoDir, ".git"))) {
+      console.error(`[unprompted] Not a Git repository: ${repoDir}`);
+      process.exitCode = 1;
+      return;
+    }
+    fs.mkdirSync(gitHooksDir, { recursive: true });
+    const hookPath = path.join(gitHooksDir, "pre-commit");
+    const hookScript = `#!/usr/bin/env sh
+# unprompted pre-commit anti-slop gate
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\\.(html|css|scss|jsx|tsx|vue|svelte|astro|ts|js|py|go|rs)$' || true)
+if [ -n "$STAGED_FILES" ]; then
+  if [ -f "./.agents/skills/unprompted/scripts/slop-audit.mjs" ]; then
+    node ./.agents/skills/unprompted/scripts/slop-audit.mjs $STAGED_FILES
+  elif [ -f "./skills/unprompted/scripts/slop-audit.mjs" ]; then
+    node ./skills/unprompted/scripts/slop-audit.mjs $STAGED_FILES
+  else
+    npx --yes github:mocasus/unprompted audit $STAGED_FILES
+  fi
+fi
+`;
+    fs.writeFileSync(hookPath, hookScript, { encoding: "utf8", mode: 0o755 });
+    console.log(`unprompted // installed Git pre-commit gate -> ${hookPath}`);
     return;
   }
 

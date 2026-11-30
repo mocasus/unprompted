@@ -71,16 +71,22 @@ test("All native plugin manifests parse cleanly as valid JSON", () => {
     ".cursor-plugin/plugin.json",
     ".cursor-plugin/marketplace.json",
     ".kimi-plugin/plugin.json",
-    ".qoder-plugin/plugin.json"
+    ".qoder-plugin/plugin.json",
+    ".omp-plugin/marketplace.json",
+    "gemini-extension.json",
+    "server.json",
+    "glama.json"
   ];
 
   for (const rel of jsonManifests) {
     const full = path.join(REPO_ROOT, rel);
     assert.ok(fs.existsSync(full), `Missing plugin manifest: ${rel}`);
     const parsed = JSON.parse(fs.readFileSync(full, "utf8"));
-    assert.equal(parsed.name, "unprompted", `Expected name=unprompted in ${rel}`);
+    assert.ok(parsed.name || parsed.maintainers, `Invalid manifest structure in ${rel}`);
   }
   assert.ok(fs.existsSync(path.join(REPO_ROOT, ".cline-plugin", "plugin.js")));
+  assert.ok(fs.existsSync(path.join(REPO_ROOT, "action.yml")));
+  assert.ok(fs.existsSync(path.join(REPO_ROOT, "smithery.yaml")));
 });
 
 test("WCAG 2.2 contrast-check.mjs evaluates pairs, solves accessible hex fixes, and passes tokens.css", () => {
@@ -161,7 +167,9 @@ test("Bad AI slop TSX fixture triggers all 20 rule IDs across UI, Copy, A11y, Mo
     "SLOP-VIT-001",
     "SLOP-MOB-001",
     "SLOP-COD-001",
-    "SLOP-COD-002"
+    "SLOP-COD-002",
+    "SLOP-SVG-001",
+    "SLOP-SVG-002"
   ];
 
   for (const expectedRule of allTwentyRules) {

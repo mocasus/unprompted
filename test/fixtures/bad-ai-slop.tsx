@@ -25,6 +25,7 @@ export function BadAiSlopHero() {
 
         <div className="mt-12 grid grid-cols-3 gap-6">
           <div className="rounded-2xl shadow-xl backdrop-blur-md p-6 transition-all hover:scale-105" style={{ borderColor: "#6366f1" }}>
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/15"><svg stroke="url(#neonGrad)"><path d="M9.937 15.5A2 2 0 0 0 8.5 14" /></svg></div>
             <h3>🚀 Blazing Fast</h3>
           </div>
           <div className="rounded-2xl shadow-xl backdrop-blur-md p-6 transition-all hover:scale-105">
