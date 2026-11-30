@@ -14,9 +14,10 @@
 
 [Panduan Lengkap](GUIDE.md) · [Roadmap](ROADMAP.md) · [Instalasi](#instalasi) · [Daftar Skill](#daftar-skill) · [CLI Verifier](#cli-verifier-otomatis) · [FAQ](#faq) · [English](README.md)
 
-[![CI](https://github.com/mocasus/unprompted/actions/workflows/ci.yml/badge.svg)](https://github.com/mocasus/unprompted/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/mocasus/unprompted?style=flat-square&color=cb3837&label=release)](https://github.com/mocasus/unprompted/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/mocasus/unprompted/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/mocasus/unprompted/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
-[![skills.sh](https://skills.sh/b/mocasus/unprompted?style=flat-square)](https://skills.sh/mocasus/unprompted)
+[![AgentSkills](https://img.shields.io/badge/spec-agentskills.io-181614?style=flat-square)](https://agentskills.io)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-175C47?style=flat-square)](package.json)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
 
