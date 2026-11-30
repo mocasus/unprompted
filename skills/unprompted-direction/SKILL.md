@@ -17,9 +17,21 @@ metadata:
     requiredBins: ["node"]
 ---
 
-# unprompted-direction — Authoring & Enforcing `DESIGN.md`
+# unprompted-direction — Art-Directed Archetypes & `DESIGN.md` Engine
 
-`unprompted` removes AI clichés; **`DESIGN.md`** supplies positive visual identity (`U-12`). Activate this skill whenever starting a greenfield website/app without a `DESIGN.md`, redesigning an undirected interface, or extracting a design specification from an existing codebase.
+Activate this skill whenever starting a website or web app without an existing design system, selecting a built-in visual archetype, or extracting `DESIGN.md` + CSS tokens from a reference page.
+
+## Built-In Art-Directed Archetypes (Zero Manual Setup Required)
+Users do not need to write `DESIGN.md` from scratch. Match the product domain to one of the 6 WCAG-verified archetypes below (or scaffold it instantly via `node scripts/design-spec.mjs --init --archetype <name> --with-tokens`):
+
+| Archetype | Surface & Accent | Best For |
+| :--- | :--- | :--- |
+| `atelier` | Warm Alabaster `#f6f3ec` + Espresso `#1c1917` + Terracotta `#a83e1f` | E-commerce, storefronts, studios, hospitality, culinary & D2C |
+| `ledger` | Mineral Paper `#f5f7f6` + Pine Ink `#0f1915` + Forest `#14533d` | Fintech, B2B SaaS, billing, treasury, operational analytics |
+| `press` | Newsprint Cream `#faf7f2` + Charcoal `#161615` + Crimson `#9f1239` | Technical blogs, research labs, documentation, essays, media |
+| `instrument` | Matte Carbon `#101012` + Titanium `#f4f4f5` + Amber `#f59e0b` | DevTools, CLIs, cloud infrastructure, creative/audio hardware UIs |
+| `nordic` | Limestone `#f4f5f7` + Slate `#11141a` + Cobalt `#1d4ed8` | Calm productivity apps, scheduling, health, collaborative workspaces |
+| `brutalist` | Stark Chalk `#f2f2ef` + Pure Ink `#111111` + Signal Orange `#c2410c` | Design engineering agencies, architecture, developer launches |
 
 ---
 

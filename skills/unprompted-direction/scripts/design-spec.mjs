@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * unprompted-direction — DESIGN.md Generator, Validator & Reference Extractor
- * Zero-dependency CLI & module for scaffolding, auditing, or extracting DESIGN.md + tokens.css.
+ * unprompted-direction — Art-Directed Archetype Engine, Validator & Extractor
+ * Ships 6 contrast-verified web design archetypes (`atelier`, `ledger`, `press`,
+ * `instrument`, `nordic`, `brutalist`), plus DESIGN.md validation & extraction.
  * Repository: https://github.com/mocasus/unprompted
  */
 
@@ -12,104 +13,173 @@ import { fileURLToPath } from "node:url";
 
 import { evaluatePair, parseHex, relativeLuminance, rgbToHsl } from "../../unprompted-a11y/scripts/contrast-check.mjs";
 
-export const DESIGN_PRESETS = {
-  "editorial-paper": {
-    label: "Warm Editorial Paper",
-    referenceWorld: "Uncoated literary monograph & architectural specification sheet",
-    polarity: "Tinted Light (with Warm Obsidian Dark counterpart)",
-    density: "Balanced Editorial",
+export const DESIGN_ARCHETYPES = {
+  atelier: {
+    label: "Atelier — Warm Craft & Storefront",
+    bestFor: "E-commerce, independent studios, hospitality, D2C physical goods, culinary & lifestyle",
+    referenceWorld: "Tactile travertine showroom, uncoated cotton stock & warm natural daylight",
+    polarity: "Warm Alabaster Light",
+    density: "Spacious Tactile",
     tokens: {
-      "--bg-canvas": "#f7f5f0",
-      "--bg-surface": "#fdfcfa",
-      "--bg-subtle": "#efece4",
-      "--fg-primary": "#181614",
-      "--fg-secondary": "#524e48",
-      "--fg-muted": "#6e6961",
-      "--border-hairline": "rgba(24, 22, 20, 0.12)",
-      "--accent": "#c8371d",
-      "--accent-fg": "#fdfcfa"
+      "--bg-canvas": "#f6f3ec",
+      "--bg-surface": "#fcfbf8",
+      "--bg-subtle": "#ebe6dc",
+      "--fg-primary": "#1c1917",
+      "--fg-secondary": "#4f4943",
+      "--fg-muted": "#6b645c",
+      "--border-hairline": "rgba(28, 25, 23, 0.12)",
+      "--accent": "#a83e1f",
+      "--accent-fg": "#fcfbf8"
     },
     fonts: {
-      display: '"Instrument Serif", "Newsreader", Georgia, serif',
-      sans: '"Plus Jakarta Sans", "Inter Tight", system-ui, sans-serif',
-      mono: '"JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace'
+      display: '"Newsreader", "Instrument Serif", Georgia, serif',
+      sans: '"Plus Jakarta Sans", system-ui, sans-serif',
+      mono: '"JetBrains Mono", ui-monospace, monospace'
     },
-    motif: "7fr/5fr asymmetric split hero + shared 1px hairline capability matrices",
-    radii: "4px controls, 6px panels, concentric outer calc(inner + padding)"
+    motif: "Editorial product photography paired with structured provenance & specification rows",
+    radii: "4px buttons, 8px media frames, concentric nested radii"
   },
-  "obsidian-terminal": {
-    label: "Architectural Obsidian",
-    referenceWorld: "Avionics instrument cluster & precision hardware oscilloscope",
-    polarity: "Architectural Dark",
+  ledger: {
+    label: "Ledger — Institutional Fintech & B2B SaaS",
+    bestFor: "Fintech, treasury, billing, B2B operations, analytics, enterprise workflows",
+    referenceWorld: "Swiss central-bank statement & high-precision accounting ledger",
+    polarity: "Crisp Mineral Light",
+    density: "Balanced High-Clarity",
+    tokens: {
+      "--bg-canvas": "#f5f7f6",
+      "--bg-surface": "#ffffff",
+      "--bg-subtle": "#eaeeec",
+      "--fg-primary": "#0f1915",
+      "--fg-secondary": "#3e4d46",
+      "--fg-muted": "#596861",
+      "--border-hairline": "rgba(15, 25, 21, 0.11)",
+      "--accent": "#14533d",
+      "--accent-fg": "#ffffff"
+    },
+    fonts: {
+      display: '"Plus Jakarta Sans", "Inter Tight", system-ui, sans-serif',
+      sans: '"Inter", system-ui, sans-serif',
+      mono: '"IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace'
+    },
+    motif: "Multi-currency KPI header + clean horizontal approval/transaction tables with tabular-nums",
+    radii: "6px controls, 8px sheets, 1px hairline borders over heavy shadows"
+  },
+  press: {
+    label: "Press — Editorial Publication & Research",
+    bestFor: "Technical journals, AI/research labs, documentation, essays, long-form media",
+    referenceWorld: "Print monograph, academic journal masthead & footnote margin rail",
+    polarity: "Newsprint Cream Light",
+    density: "Editorial Reading Cadence",
+    tokens: {
+      "--bg-canvas": "#faf7f2",
+      "--bg-surface": "#ffffff",
+      "--bg-subtle": "#f0ebe1",
+      "--fg-primary": "#161615",
+      "--fg-secondary": "#464440",
+      "--fg-muted": "#66635d",
+      "--border-hairline": "rgba(22, 22, 21, 0.13)",
+      "--accent": "#9f1239",
+      "--accent-fg": "#ffffff"
+    },
+    fonts: {
+      display: '"Instrument Serif", "Playfair Display", Georgia, serif',
+      sans: '"Inter", system-ui, sans-serif',
+      mono: '"JetBrains Mono", ui-monospace, monospace'
+    },
+    motif: "Masthead rule + 62ch essay column paired with side-rail citations and table of contents",
+    radii: "2px sharp rules, 4px code blocks"
+  },
+  instrument: {
+    label: "Instrument — Obsidian Hardware & DevTools",
+    bestFor: "Developer CLIs, observability, cloud infrastructure, audio/video creative tools",
+    referenceWorld: "Anodized aluminum hardware console & calibrated phosphor display",
+    polarity: "Architectural Obsidian Dark",
     density: "High-Density Operational",
     tokens: {
-      "--bg-canvas": "#0f0f0e",
-      "--bg-surface": "#171715",
-      "--bg-subtle": "#20201d",
-      "--fg-primary": "#eceae3",
-      "--fg-secondary": "#aca89f",
-      "--fg-muted": "#8c887f",
-      "--border-hairline": "rgba(236, 234, 227, 0.11)",
-      "--accent": "#e09f24",
-      "--accent-fg": "#0f0f0e"
+      "--bg-canvas": "#101012",
+      "--bg-surface": "#18181b",
+      "--bg-subtle": "#222226",
+      "--fg-primary": "#f4f4f5",
+      "--fg-secondary": "#b4b4bc",
+      "--fg-muted": "#8e8e98",
+      "--border-hairline": "rgba(244, 244, 245, 0.11)",
+      "--accent": "#f59e0b",
+      "--accent-fg": "#101012"
     },
     fonts: {
-      display: '"Space Grotesk", "Inter Tight", system-ui, sans-serif',
-      sans: '"IBM Plex Sans", system-ui, sans-serif',
+      display: '"Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif',
+      sans: '"Inter", system-ui, sans-serif',
       mono: '"JetBrains Mono", "Fira Code", ui-monospace, monospace'
     },
-    motif: "Workspace-first telemetry shell + right-aligned tabular-nums specification ledgers",
-    radii: "3px controls, 5px panels, crisp 1px borders without drop shadows"
+    motif: "Workspace-first split pane + monochrome telemetry bars and keyboard-shortcut affordances",
+    radii: "4px controls, 6px panels"
   },
-  "swiss-mineral": {
-    label: "Swiss Mineral & Pine",
-    referenceWorld: "Swiss federal railway timetable & institutional financial ledger",
-    polarity: "Tinted Mineral Light",
-    density: "Balanced Structured",
-    tokens: {
-      "--bg-canvas": "#f4f6f4",
-      "--bg-surface": "#fcfdfc",
-      "--bg-subtle": "#e9edea",
-      "--fg-primary": "#111a16",
-      "--fg-secondary": "#42514a",
-      "--fg-muted": "#5c6b64",
-      "--border-hairline": "rgba(17, 26, 22, 0.12)",
-      "--accent": "#175c47",
-      "--accent-fg": "#fcfdfc"
-    },
-    fonts: {
-      display: '"Newsreader", Georgia, serif',
-      sans: '"Public Sans", "IBM Plex Sans", system-ui, sans-serif',
-      mono: '"IBM Plex Mono", ui-monospace, monospace'
-    },
-    motif: "Strict 12-column baseline grid + numbered index rows (01, 02, 03)",
-    radii: "4px controls, 6px containers"
-  },
-  "industrial-cobalt": {
-    label: "Industrial Cobalt & Stone",
-    referenceWorld: "Engineering drafting vellum & technical RFC handbook",
-    polarity: "Drafting Paper Light",
-    density: "Balanced Technical",
+  nordic: {
+    label: "Nordic — Quiet Consumer & Workspace",
+    bestFor: "Productivity apps, scheduling, health, collaborative docs, calm SaaS",
+    referenceWorld: "Matte ceramic architectural model & overcast Nordic daylight",
+    polarity: "Limestone Cool Light",
+    density: "Airy & Calm",
     tokens: {
       "--bg-canvas": "#f4f5f7",
-      "--bg-surface": "#fdfefe",
+      "--bg-surface": "#ffffff",
       "--bg-subtle": "#e8eaee",
       "--fg-primary": "#11141a",
-      "--fg-secondary": "#464c56",
-      "--fg-muted": "#5d6470",
-      "--border-hairline": "rgba(17, 20, 26, 0.12)",
-      "--accent": "#1c4ed8",
-      "--accent-fg": "#fdfefe"
+      "--fg-secondary": "#454b54",
+      "--fg-muted": "#5c6470",
+      "--border-hairline": "rgba(17, 20, 26, 0.10)",
+      "--accent": "#1d4ed8",
+      "--accent-fg": "#ffffff"
+    },
+    fonts: {
+      display: '"Plus Jakarta Sans", system-ui, sans-serif',
+      sans: '"Inter", system-ui, sans-serif',
+      mono: '"JetBrains Mono", ui-monospace, monospace'
+    },
+    motif: "Generous negative space + single focal task canvas with restrained secondary chrome",
+    radii: "6px controls, 10px workspace cards"
+  },
+  brutalist: {
+    label: "Brutalist — Raw Swiss Structural Grid",
+    bestFor: "Design engineering studios, architecture portfolios, developer launches, cultural events",
+    referenceWorld: "1960s Basel poster grid & exposed concrete gallery signage",
+    polarity: "Stark Chalk & Pure Carbon",
+    density: " Crisp Exposed Grid",
+    tokens: {
+      "--bg-canvas": "#f2f2ef",
+      "--bg-surface": "#fafaf8",
+      "--bg-subtle": "#e4e4df",
+      "--fg-primary": "#111111",
+      "--fg-secondary": "#383838",
+      "--fg-muted": "#575757",
+      "--border-hairline": "rgba(17, 17, 17, 0.22)",
+      "--accent": "#c2410c",
+      "--accent-fg": "#ffffff"
     },
     fonts: {
       display: '"Archivo", "Space Grotesk", system-ui, sans-serif',
-      sans: '"IBM Plex Sans", system-ui, sans-serif',
-      mono: '"JetBrains Mono", ui-monospace, monospace'
+      sans: '"IBM Plex Sans", "Inter", system-ui, sans-serif',
+      mono: '"IBM Plex Mono", ui-monospace, monospace'
     },
-    motif: "Left sticky specification rail + wide code/data canvas",
-    radii: "4px controls, 6px panels"
+    motif: "Visible 1px full-bleed structural grid lines, oversized typographic scale, zero drop shadows",
+    radii: "0px sharp corners across all surfaces and buttons"
   }
 };
+
+const PRESET_ALIASES = {
+  "editorial-paper": "atelier",
+  "obsidian-terminal": "instrument",
+  "swiss-mineral": "ledger",
+  "industrial-cobalt": "nordic"
+};
+
+// Backwards-compatible export for MCP server & tests
+export const DESIGN_PRESETS = DESIGN_ARCHETYPES;
+
+export function resolveArchetypeKey(key = "atelier") {
+  const normalized = String(key).trim().toLowerCase();
+  return PRESET_ALIASES[normalized] || normalized;
+}
 
 const REQUIRED_SECTIONS = [
   "Aesthetic Point of View",
@@ -120,10 +190,13 @@ const REQUIRED_SECTIONS = [
   "Anti-Patterns"
 ];
 
-export function renderDesignMd({ projectName = "Project", presetKey = "editorial-paper", customOverrides = {} }) {
-  const preset = DESIGN_PRESETS[presetKey];
+export function renderDesignMd({ projectName = "Project", presetKey = "atelier", customOverrides = {} }) {
+  const resolvedKey = resolveArchetypeKey(presetKey);
+  const preset = DESIGN_ARCHETYPES[resolvedKey];
   if (!preset) {
-    throw new Error(`Unknown preset "${presetKey}". Available: ${Object.keys(DESIGN_PRESETS).join(", ")}`);
+    throw new Error(
+      `Unknown archetype "${presetKey}". Available: ${Object.keys(DESIGN_ARCHETYPES).join(", ")}`
+    );
   }
 
   const t = { ...preset.tokens, ...(customOverrides.tokens || {}) };
@@ -132,7 +205,8 @@ export function renderDesignMd({ projectName = "Project", presetKey = "editorial
   return `# DESIGN.md — ${projectName}
 
 ## 1. Aesthetic Point of View
-- **Preset Archetype**: ${preset.label} (\`${presetKey}\`)
+- **Archetype**: ${preset.label} (\`${resolvedKey}\`)
+- **Domain Fit**: ${preset.bestFor}
 - **Reference World**: ${preset.referenceWorld}
 - **Surface Polarity**: ${preset.polarity}
 - **Density**: ${preset.density}
@@ -149,9 +223,9 @@ export function renderDesignMd({ projectName = "Project", presetKey = "editorial
 - \`--accent-fg\`: \`${t["--accent-fg"]}\` — Foreground ink on \`--accent\` (>= 4.5:1 AA contrast)
 
 ## 3. Typography & Optical Rules
-- **Display Font**: \`${f.display}\` — \`line-height: 1.03\`, \`letter-spacing: -0.03em\`, \`text-wrap: balance\`
+- **Display Font**: \`${f.display}\` — \`line-height: 1.04\`, \`letter-spacing: -0.03em\`, \`text-wrap: balance\`
 - **Body / UI Font**: \`${f.sans}\` — \`max-width: 64ch\`, \`line-height: 1.6\`, \`text-wrap: pretty\`
-- **Monospace Font**: \`${f.mono}\` — Uppercase eyebrows (\`0.08em\` tracking) and \`tabular-nums\` on all metrics
+- **Monospace Font**: \`${f.mono}\` — \`tabular-nums\` on all prices, metrics, timestamps, and tables
 
 ## 4. Spatial Grid & Geometry
 - **Max Container**: \`76rem\` (\`1216px\`) with \`clamp(1.25rem, 3.5vw, 3rem)\` horizontal gutter
@@ -164,19 +238,20 @@ export function renderDesignMd({ projectName = "Project", presetKey = "editorial
 
 ## 6. Anti-Patterns Specific to This Brand
 - Never introduce indigo/purple/pink neon gradients, rainbow clipped headings, or floating \`blur-3xl\` orbs.
-- Never replace structured hairline matrices or ledger rows with 3 identical \`rounded-2xl shadow-xl\` icon cards.
-- Never fabricate unverified social proof, ROI multipliers, or decorative emoji bullets.
+- Never scatter decorative 4-point AI sparkle SVGs, tinted icon-box badges, or candy-colored ring gauges.
+- Never fabricate unverified social proof, ROI multipliers, or placeholder \`Lorem ipsum\` copy.
 `;
 }
 
-export function renderTokensCssFromPreset(presetKey = "editorial-paper") {
-  const preset = DESIGN_PRESETS[presetKey];
+export function renderTokensCssFromPreset(presetKey = "atelier") {
+  const resolvedKey = resolveArchetypeKey(presetKey);
+  const preset = DESIGN_ARCHETYPES[resolvedKey];
   if (!preset) {
-    throw new Error(`Unknown preset "${presetKey}".`);
+    throw new Error(`Unknown archetype "${presetKey}".`);
   }
   const t = preset.tokens;
   const f = preset.fonts;
-  return `/* Generated by unprompted-direction (${preset.label}) */
+  return `/* Generated by unprompted (${preset.label}) */
 :root {
   --bg-canvas: ${t["--bg-canvas"]};
   --bg-surface: ${t["--bg-surface"]};
@@ -207,7 +282,6 @@ export function validateDesignMd(content) {
     }
   }
 
-  // Extract `--token-name`: `#hex` pairs
   const tokens = {};
   const tokenRegex = /`(--[a-z0-9-]+)`\s*:\s*`(#[0-9a-fA-F]{3,6})`/g;
   let m;
@@ -245,7 +319,6 @@ export function validateDesignMd(content) {
 }
 
 export function extractSpecFromSource(sourceText, sourceLabel = "Reference") {
-  // 1. Collect hex colors by frequency
   const hexCounts = new Map();
   const hexMatches = sourceText.matchAll(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g);
   for (const match of hexMatches) {
@@ -265,24 +338,18 @@ export function extractSpecFromSource(sourceText, sourceLabel = "Reference") {
       return { hex, lum, sat };
     });
 
-  // Classify surfaces, inks, and chromatic accents
   const lightSurfaces = sortedHexes.filter((c) => c.lum > 0.75 && c.sat < 25);
   const darkSurfaces = sortedHexes.filter((c) => c.lum < 0.08 && c.sat < 30);
   const chromatic = sortedHexes.filter((c) => c.sat >= 35 && c.lum > 0.06 && c.lum < 0.82);
 
   const isDarkTheme = darkSurfaces.length > lightSurfaces.length;
-  const bgCanvas = isDarkTheme
-    ? (darkSurfaces[0]?.hex || "#0f0f0e")
-    : (lightSurfaces[0]?.hex || "#f7f5f0");
-  const bgSurface = isDarkTheme
-    ? (darkSurfaces[1]?.hex || "#171715")
-    : (lightSurfaces[1]?.hex || "#fdfcfa");
-  const fgPrimary = isDarkTheme ? "#eceae3" : (darkSurfaces[0]?.hex || "#181614");
-  const accentRaw = chromatic[0]?.hex || (isDarkTheme ? "#e09f24" : "#c8371d");
-  const accentCheck = evaluatePair("#fdfcfa", accentRaw);
-  const accentFg = accentCheck.aaNormal ? "#fdfcfa" : "#0f0f0e";
+  const bgCanvas = isDarkTheme ? (darkSurfaces[0]?.hex || "#101012") : (lightSurfaces[0]?.hex || "#f6f3ec");
+  const bgSurface = isDarkTheme ? (darkSurfaces[1]?.hex || "#18181b") : (lightSurfaces[1]?.hex || "#fcfbf8");
+  const fgPrimary = isDarkTheme ? "#f4f4f5" : (darkSurfaces[0]?.hex || "#1c1917");
+  const accentRaw = chromatic[0]?.hex || (isDarkTheme ? "#f59e0b" : "#a83e1f");
+  const accentCheck = evaluatePair("#fcfbf8", accentRaw);
+  const accentFg = accentCheck.aaNormal ? "#fcfbf8" : "#101012";
 
-  // 2. Collect font-family declarations
   const fonts = [];
   for (const fm of sourceText.matchAll(/font-family\s*:\s*([^;}{]+)/gi)) {
     const cleaned = fm[1].trim().replace(/\s+/g, " ");
@@ -291,7 +358,7 @@ export function extractSpecFromSource(sourceText, sourceLabel = "Reference") {
     }
   }
 
-  const presetKey = isDarkTheme ? "obsidian-terminal" : "editorial-paper";
+  const presetKey = isDarkTheme ? "instrument" : "atelier";
   return renderDesignMd({
     projectName: sourceLabel,
     presetKey,
@@ -304,9 +371,9 @@ export function extractSpecFromSource(sourceText, sourceLabel = "Reference") {
         "--accent-fg": accentFg
       },
       fonts: {
-        display: fonts[0] || DESIGN_PRESETS[presetKey].fonts.display,
-        sans: fonts[1] || fonts[0] || DESIGN_PRESETS[presetKey].fonts.sans,
-        mono: fonts.find((f) => /mono|consolas|menlo/i.test(f)) || DESIGN_PRESETS[presetKey].fonts.mono
+        display: fonts[0] || DESIGN_ARCHETYPES[presetKey].fonts.display,
+        sans: fonts[1] || fonts[0] || DESIGN_ARCHETYPES[presetKey].fonts.sans,
+        mono: fonts.find((f) => /mono|consolas|menlo/i.test(f)) || DESIGN_ARCHETYPES[presetKey].fonts.mono
       }
     }
   });
@@ -320,16 +387,26 @@ export async function runDesignSpecCli(args) {
 
   if (args.includes("-h") || args.includes("--help") || args.length === 0) {
     console.log(`
-unprompted-direction // design-spec v2.1.0
+unprompted // design-spec v2.3.0
 
 Usage:
-  node design-spec.mjs --init [--preset <name>] [--project <name>] [--out <dir>] [--with-tokens]
+  node design-spec.mjs --init [--archetype <name>] [--project <name>] [--out <dir>] [--with-tokens]
+  node design-spec.mjs --list
   node design-spec.mjs --validate <path-to-DESIGN.md> [--json]
   node design-spec.mjs --extract <file-or-url> [--out <dir>]
 
-Presets:
-  ${Object.keys(DESIGN_PRESETS).join(", ")}
+Built-in Art-Directed Archetypes:
+${Object.entries(DESIGN_ARCHETYPES)
+  .map(([k, v]) => `  - ${k.padEnd(12)} ${v.label} (${v.bestFor})`)
+  .join("\n")}
 `.trim());
+    return 0;
+  }
+
+  if (args.includes("--list")) {
+    for (const [k, v] of Object.entries(DESIGN_ARCHETYPES)) {
+      console.log(`${k.padEnd(12)} | ${v.label}\n             | Best for: ${v.bestFor}\n`);
+    }
     return 0;
   }
 
@@ -373,23 +450,23 @@ Presets:
     const dest = path.join(outDir, "DESIGN.md");
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(dest, md, "utf8");
-    console.log(`unprompted-direction // extracted measured DESIGN.md -> ${dest}`);
+    console.log(`unprompted // extracted measured DESIGN.md -> ${dest}`);
     return 0;
   }
 
   if (initMode) {
-    const presetKey = getArg("--preset") || "editorial-paper";
+    const presetKey = getArg("--archetype") || getArg("--preset") || "atelier";
     const projectName = getArg("--project") || path.basename(outDir);
     const md = renderDesignMd({ projectName, presetKey });
     fs.mkdirSync(outDir, { recursive: true });
     const designPath = path.join(outDir, "DESIGN.md");
     fs.writeFileSync(designPath, md, "utf8");
-    console.log(`unprompted-direction // created DESIGN.md (${presetKey}) -> ${designPath}`);
+    console.log(`unprompted // created DESIGN.md (${resolveArchetypeKey(presetKey)}) -> ${designPath}`);
 
     if (args.includes("--with-tokens")) {
       const cssPath = path.join(outDir, "tokens.css");
       fs.writeFileSync(cssPath, renderTokensCssFromPreset(presetKey), "utf8");
-      console.log(`unprompted-direction // created tokens.css -> ${cssPath}`);
+      console.log(`unprompted // created tokens.css -> ${cssPath}`);
     }
     return 0;
   }

@@ -1,7 +1,7 @@
 {
   "name": "unprompted-ai",
-  "version": "2.2.0",
-  "description": "Rules, DESIGN.md Direction, 22-Rule CLI Gate, and MCP Server for AI Coding Agents.",
+  "version": "2.3.0",
+  "description": "Art-directed web design engine for AI coding agents: 6 WCAG-verified archetypes, 40 anti-slop rules, contrast solver, 22-rule CLI gate, and MCP server.",
   "type": "module",
   "license": "MIT",
   "author": "mocasus",

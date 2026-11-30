@@ -18,9 +18,11 @@ metadata:
 
 # unprompted — Core Rulebook & Delivery Gate
 
-`unprompted` is a quality filter read by an AI coding agent on every session. It strips statistical LLM clichés ("slop") out of generated interfaces, prose, and code.
+`unprompted` is an art-directed web design engine and verification suite for AI coding agents. It eliminates statistical LLM clichés ("slop") across UI, copywriting, accessibility, mobile layout, and code—while equipping agents with **six curated, WCAG-verified Design Archetypes** (`atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`) when a project does not yet have its own `DESIGN.md`.
 
-**Filter vs. Direction**: Removing slop alone does not invent visual taste. For production UI work, visual direction comes from `DESIGN.md` in the project root (created by the human or scaffolded with `unprompted-direction`). Without `DESIGN.md`, `unprompted` removes every cliché and labels the UI output **`DRAFT (NO DESIGN.MD)`**.
+**Direction Resolution (`U-12`)**:
+1. If `DESIGN.md` or an existing design system exists in the repository, obey it strictly.
+2. If `DESIGN.md` is missing on a greenfield UI task, select the best-matching built-in archetype via `unprompted-direction` (`npx unprompted-ai init-design --archetype <name> --with-tokens`) rather than falling back to generic purple SaaS templates or leaving the user with an unstyled page.
 
 ---
 
