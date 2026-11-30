@@ -2,15 +2,17 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/banner-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png">
-    <img src="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png" alt="unprompted. — Art-Directed Web Design Engine & Anti-Slop Suite for AI Agents" width="100%" />
+    <img src="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png" alt="/unprompted" width="100%" />
   </picture>
 </p>
 
 <div align="center">
 
+# Art-Directed Web Design & Anti-Slop Suite for AI Agents
+
 <code>npx github:mocasus/unprompted</code>
 
-[What is unprompted?](#what-is-unprompted) · [Before & After](#before-and-after) · [X-Ray Anatomy](#x-ray-anatomy) · [6 Archetypes](#six-built-in-design-archetypes) · [CLI & MCP Gates](#automated-cli-ci--mcp-gates) · [Install](#install) · [Guide](GUIDE.md) · [Bahasa Indonesia](README.id.md)
+[What is /unprompted?](#what-is-unprompted) · [Before & After](#before-and-after) · [X-Ray Anatomy](#x-ray-anatomy) · [6 Archetypes](#six-built-in-design-archetypes) · [CLI & MCP Gates](#automated-cli-ci--mcp-gates) · [Install](#install) · [Guide](GUIDE.md) · [Bahasa Indonesia](README.id.md)
 
 [![Release](https://img.shields.io/github/v/release/mocasus/unprompted?style=flat-square&color=A83E1F&label=release)](https://github.com/mocasus/unprompted/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/mocasus/unprompted/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/mocasus/unprompted/actions/workflows/ci.yml)
@@ -23,11 +25,11 @@
 
 ---
 
-## What is `unprompted.`?
+## What is `/unprompted`?
 
 Left unguided, almost every AI coding agent converges on the same statistical average: indigo-to-pink neon gradients, glowing blur orbs, four-point sparkle badges, three identical `rounded-2xl` shadow cards, low-contrast grey forms, clipped mobile tables, and comments that narrate every line of code.
 
-**`unprompted.` is both a ruthless anti-slop filter and an active art-directed web design engine for AI coding agents.** It unites three layers that keep AI output unmistakably human-directed:
+**`/unprompted` is both a ruthless anti-slop filter and an active art-directed web design engine for AI coding agents.** It unites three layers that keep AI output unmistakably human-directed:
 
 1. **40 Anti-Slop Craft Rules (7 Progressive Skills)** — Strips out first-generation neon SaaS templates and second-generation LLM clichés across UI, copywriting, accessibility, mobile reflow, SVGs/charts, and source code, closing substantive turns with a mandatory `UNPROMPTED DELIVERY GATE`.
 2. **Flexible Visual Direction (`DESIGN.md` + 6 Built-In Industry Archetypes)** — Bring your own project `DESIGN.md`, extract one from an existing webpage, or pick one of **six WCAG-verified industry archetypes** (`atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`) so greenfield builds have real art direction out of the box without manual token setup.

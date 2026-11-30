@@ -2,15 +2,17 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/banner-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png">
-    <img src="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png" alt="unprompted. — Art-Directed Web Design Engine & Anti-Slop Suite for AI Agents" width="100%" />
+    <img src="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png" alt="/unprompted" width="100%" />
   </picture>
 </p>
 
 <div align="center">
 
+# Mesin Pengarah Desain Web & Filter Anti-Slop untuk AI Agent
+
 <code>npx github:mocasus/unprompted</code>
 
-[Apa itu unprompted?](#apa-itu-unprompted) · [Sebelum & Sesudah](#sebelum-dan-sesudah) · [Bedah X-Ray](#bedah-x-ray) · [6 Archetype](#enam-archetype-desain-siap-pakai) · [CLI & MCP Gates](#cli-github-action--mcp-gates) · [Instalasi](#instalasi) · [Panduan](GUIDE.md) · [English](README.md)
+[Apa itu /unprompted?](#apa-itu-unprompted) · [Sebelum & Sesudah](#sebelum-dan-sesudah) · [Bedah X-Ray](#bedah-x-ray) · [6 Archetype](#enam-archetype-desain-siap-pakai) · [CLI & MCP Gates](#cli-github-action--mcp-gates) · [Instalasi](#instalasi) · [Panduan](GUIDE.md) · [English](README.md)
 
 [![Release](https://img.shields.io/github/v/release/mocasus/unprompted?style=flat-square&color=A83E1F&label=release)](https://github.com/mocasus/unprompted/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/mocasus/unprompted/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/mocasus/unprompted/actions/workflows/ci.yml)
@@ -23,11 +25,11 @@
 
 ---
 
-## Apa itu `unprompted.`?
+## Apa itu `/unprompted`?
 
 Tanpa arahan yang tegas, hampir semua AI coding agent jatuh ke pola rata-rata statistik yang sama: gradasi neon ungu-ke-pink, bola blur bercahaya, *badge* kilau empat sudut, tiga kotak `rounded-2xl` seragam, formulir abu pucat rendah kontras, tabel mobile yang meluber ke samping, serta komentar yang sekadar mengulang baris kode.
 
-**`unprompted.` menggabungkan filter anti-slop yang ketat dengan mesin pengarah desain web aktif (*Art-Directed Web Design Engine*) untuk AI coding agent.** Terdiri dari tiga lapisan yang saling melengkapi:
+**`/unprompted` menggabungkan filter anti-slop yang ketat dengan mesin pengarah desain web aktif (*Art-Directed Web Design Engine*) untuk AI coding agent.** Terdiri dari tiga lapisan yang saling melengkapi:
 
 1. **40 Aturan Craft Anti-Slop (7 Skill Modular)** — Menyapu klise SaaS ungu generasi pertama maupun klise pseudo-editorial generasi kedua pada UI, *copywriting*, aksesibilitas, *reflow* mobile, ikon SVG/grafik, dan komentar kode, ditutup dengan laporan wajib `UNPROMPTED DELIVERY GATE`.
 2. **Arah Visual Fleksibel (`DESIGN.md` + 6 Archetype Industri Siap Pakai)** — Gunakan `DESIGN.md` milik proyekmu sendiri, ekstrak otomatis dari web referensi, atau langsung pilih satu dari **enam archetype terverifikasi WCAG** (`atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`) tanpa perlu menyusun token dari nol.
