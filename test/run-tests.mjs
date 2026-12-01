@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { formatDeliveryGate, runAudit } from "../skills/unprompted/scripts/slop-audit.mjs";
+import { auditFileContent, formatDeliveryGate, runAudit } from "../skills/unprompted/scripts/slop-audit.mjs";
 import { auditCssTokens, evaluatePair } from "../skills/unprompted-a11y/scripts/contrast-check.mjs";
 import {
   DESIGN_PRESETS,
@@ -182,6 +182,34 @@ test("Bad AI slop TSX fixture triggers all 20 rule IDs across UI, Copy, A11y, Mo
   for (const expectedRule of allTwentyRules) {
     assert.ok(rulesTriggered.has(expectedRule), `Expected rule ${expectedRule} to trigger`);
   }
+});
+
+test("Per-element JSX <Sparkles /> and mixed labeled/unlabeled <input> detection works without false negatives", () => {
+  const jsxSample = [
+    "export function MixedForm() {",
+    "  return (",
+    "    <form>",
+    "      <div><Sparkles className=\"h-4 w-4\" /></div>",
+    "      <label htmlFor=\"work-email\">Work email</label>",
+    "      <div className=\"mt-1\">",
+    "        <input id=\"work-email\" type=\"email\" placeholder=\"rina@kaldera.id\" />",
+    "      </div>",
+    "      <div className=\"mt-6\">",
+    "        <input type=\"search\" placeholder=\"Search invoices...\" />",
+    "      </div>",
+    "    </form>",
+    "  );",
+    "}"
+  ].join("\n");
+
+  const findings = auditFileContent("MixedForm.tsx", jsxSample);
+  const svgHits = findings.filter((f) => f.ruleId === "SLOP-SVG-001");
+  const labelHits = findings.filter((f) => f.ruleId === "SLOP-A11Y-002");
+
+  assert.equal(svgHits.length, 1);
+  assert.equal(svgHits[0].line, 4);
+  assert.equal(labelHits.length, 1);
+  assert.equal(labelHits[0].line, 10);
 });
 
 test("Zero-dependency Stdio MCP server handles initialize, tools/list, and tools/call over JSON-RPC", () => {

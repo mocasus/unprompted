@@ -129,7 +129,25 @@ export function auditFileContent(filePath, content, { domain = "all" } = {}) {
   const want = (d) => domain === "all" || domain === d;
 
   const hasFocusReplacement = /focus-visible:|focus:ring|focus:outline|:focus-visible/.test(content);
-  const hasAnyLabel = /<label\b|aria-label=|aria-labelledby=/i.test(content);
+  const labeledControlIds = new Set();
+  for (const match of content.matchAll(/<label\b[^>]*\b(?:for|htmlFor)\s*=\s*["']([^"']+)["']/gi)) {
+    labeledControlIds.add(match[1]);
+  }
+
+  function isInputLabeledAtLine(lineIdx) {
+    const current = lines[lineIdx];
+    if (/\baria-label(?:ledby)?\s*=/.test(current)) return true;
+    const idMatch = current.match(/\bid\s*=\s*["']([^"']+)["']/i);
+    if (idMatch && labeledControlIds.has(idMatch[1])) return true;
+    if (/<label\b(?![^>]*\b(?:for|htmlFor)\s*=)/i.test(current)) return true;
+
+    const winStart = Math.max(0, lineIdx - 4);
+    for (let k = lineIdx - 1; k >= winStart; k--) {
+      if (/<\/label>|<input\b/i.test(lines[k])) break;
+      if (/<label\b(?![^>]*\b(?:for|htmlFor)\s*=)/i.test(lines[k])) return true;
+    }
+    return false;
+  }
 
   let backdropBlurLines = [];
   let cardPrisonLines = [];
@@ -265,7 +283,8 @@ export function auditFileContent(filePath, content, { domain = "all" } = {}) {
 
       // 21. SLOP-SVG-001 (U-37): AI sparkle icon or gradient-stroked decorative SVG
       if (
-        /\b(?:lucide-sparkles|SparklesIcon|<Sparkles\b)\b/.test(line) ||
+        /<(?:Sparkles|HiSparkles|IconSparkles)\b/.test(line) ||
+        /\b(?:lucide-sparkles|SparklesIcon)\b/.test(line) ||
         (/<svg\b|<path\b|<linearGradient\b/i.test(line) && /\b(?:stroke|fill)=["']url\(#/i.test(line)) ||
         /M9\.937\s+15\.5A2\s+2/.test(line)
       ) {
@@ -394,7 +413,12 @@ export function auditFileContent(filePath, content, { domain = "all" } = {}) {
       }
 
       // 15. SLOP-A11Y-002 (U-22)
-      if (isMarkupFile && /<input\b[^>]*\bplaceholder=/i.test(line) && !/type=["']hidden["']/i.test(line) && !hasAnyLabel) {
+      if (
+        isMarkupFile &&
+        /<input\b[^>]*\bplaceholder=/i.test(line) &&
+        !/type=["'](?:hidden|submit|button|reset)["']/i.test(line) &&
+        !isInputLabeledAtLine(i)
+      ) {
         findings.push({
           ruleId: "SLOP-A11Y-002",
           coreRule: "U-22",
@@ -402,7 +426,7 @@ export function auditFileContent(filePath, content, { domain = "all" } = {}) {
           severity: "WARN",
           file: filePath,
           line: lineNum,
-          message: "Input relies on `placeholder` with no `<label>` or `aria-label` in component.",
+          message: "Input relies on `placeholder` without an associated `<label>` or `aria-label`.",
           suggestion: "Pair every `<input>` with a persistent visible `<label for=\"...\">`."
         });
       }

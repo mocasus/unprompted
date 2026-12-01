@@ -263,14 +263,36 @@ function applyArchetype(key) {
 function runBrowserLinter(sourceText) {
   const lines = sourceText.split(/\r?\n/);
   const findings = [];
+  const labeledIds = new Set();
+  for (const m of sourceText.matchAll(/<label\b[^>]*\b(?:for|htmlFor)\s*=\s*["']([^"']+)["']/gi)) {
+    labeledIds.add(m[1]);
+  }
+
+  const isLineInputLabeled = (idx) => {
+    const cur = lines[idx];
+    if (/\baria-label(?:ledby)?\s*=/.test(cur)) return true;
+    const idMatch = cur.match(/\bid\s*=\s*["']([^"']+)["']/i);
+    if (idMatch && labeledIds.has(idMatch[1])) return true;
+    if (/<label\b(?![^>]*\b(?:for|htmlFor)\s*=)/i.test(cur)) return true;
+    for (let k = idx - 1; k >= Math.max(0, idx - 4); k--) {
+      if (/<\/label>|<input\b/i.test(lines[k])) break;
+      if (/<label\b(?![^>]*\b(?:for|htmlFor)\s*=)/i.test(lines[k])) return true;
+    }
+    return false;
+  };
 
   for (const rule of state.data.linterRules) {
-    if (rule.requiresMissing && sourceText.toLowerCase().includes(rule.requiresMissing.toLowerCase())) {
+    if (
+      rule.requiresMissing &&
+      rule.id !== "SLOP-A11Y-002" &&
+      sourceText.toLowerCase().includes(rule.requiresMissing.toLowerCase())
+    ) {
       continue;
     }
     const regex = new RegExp(rule.pattern, rule.flags || "");
     for (let i = 0; i < lines.length; i++) {
       if (regex.test(lines[i])) {
+        if (rule.id === "SLOP-A11Y-002" && isLineInputLabeled(i)) continue;
         findings.push({
           id: rule.id,
           core: rule.core,
