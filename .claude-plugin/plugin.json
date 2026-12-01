@@ -1,7 +1,7 @@
 {
   "name": "unprompted",
   "displayName": "unprompted",
-  "version": "2.1.0",
+  "version": "2.5.0",
   "description": "Unprompted: Anti-Slop Rules, DESIGN.md Direction, CLI Gates & MCP Server for AI Coding Agents.",
   "author": {
     "name": "mocasus"

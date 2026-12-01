@@ -1,6 +1,6 @@
 ---
 name: unprompted
-version: 2.0.0
+version: 2.5.0
 license: MIT
 description: >-
   Core anti-slop rulebook and Delivery Gate for AI coding agents. Stops generic
@@ -22,7 +22,7 @@ metadata:
 
 **Direction Resolution (`U-12`)**:
 1. If `DESIGN.md` or an existing design system exists in the repository, obey it strictly.
-2. If `DESIGN.md` is missing on a greenfield UI task, select the best-matching built-in archetype via `unprompted-direction` (`npx unprompted-ai init-design --archetype <name> --with-tokens`) rather than falling back to generic purple SaaS templates or leaving the user with an unstyled page.
+2. If `DESIGN.md` is missing on a greenfield UI task, select the best-matching built-in archetype via `unprompted-direction` (`npx github:mocasus/unprompted init-design --archetype <name> --with-tokens`) rather than falling back to generic purple SaaS templates or leaving the user with an unstyled page.
 
 ---
 

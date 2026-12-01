@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>/unprompted — Art-Directed Web Design &amp; Anti-Slop Studio for AI Agents</title>
+  <meta name="description" content="Interactive studio for /unprompted: preview 6 WCAG-verified industry design archetypes, run the 22-rule browser slop linter, solve contrast pairs, and install across 19 AI coding agents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to interactive studio</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand-mark" href="#top" aria-label="/unprompted home">
+        <span class="brand-slash">/</span>unprompted
+      </a>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#archetypes">6 Archetypes</a>
+        <a href="#slop-linter">Live Slop Linter</a>
+        <a href="#contrast-solver">WCAG Solver</a>
+        <a href="#rules-ledger">40 Rules</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/mocasus/unprompted" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="archetype-bar" id="archetypes" role="region" aria-label="Live Design Archetype Switcher">
+    <div class="shell archetype-bar-inner">
+      <span class="eyebrow-label">Live Studio Archetype</span>
+      <div class="archetype-pills" id="archetype-pills"></div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="masthead" id="top" aria-labelledby="hero-heading">
+      <div class="shell masthead-grid">
+        <div>
+          <div class="eyebrow-label tabular">Art-Directed Web Design Engine · v2.5.0 · Zero Dependencies</div>
+          <h1 class="masthead-title" id="hero-heading">
+            Replace statistical AI slop with verifiable design direction.
+          </h1>
+          <p class="masthead-lead">
+            Left unguided, coding agents converge on neon purple gradients, three identical shadow cards, low-contrast forms, and narrated comments. <strong>/unprompted</strong> pairs 40 craft rules and six WCAG-verified archetypes with deterministic CLI and MCP gates.
+          </p>
+
+          <div class="cli-bar">
+            <code>npx github:mocasus/unprompted</code>
+            <button type="button" class="btn btn-primary" id="copy-hero-cli">Copy command</button>
+          </div>
+
+          <div class="masthead-meta tabular">
+            <span>7 modular skills</span>
+            <span>22-rule AST/source gate</span>
+            <span>19 agent environments</span>
+            <a class="prose-link" href="https://github.com/mocasus/unprompted" target="_blank" rel="noopener">Read source &amp; docs on GitHub</a>
+          </div>
+        </div>
+
+        <aside class="spec-sheet" aria-label="Active archetype specification">
+          <div class="spec-header">
+            <h2 class="spec-name" id="spec-name">Atelier — Warm Craft &amp; Storefront</h2>
+            <span class="eyebrow-label">WCAG 2.2 AA/AAA</span>
+          </div>
+
+          <div class="token-strip" id="token-strip"></div>
+
+          <ul class="spec-rows">
+            <li>
+              <span class="spec-key">Polarity</span>
+              <span class="spec-val" id="spec-polarity">Warm Alabaster Light</span>
+            </li>
+            <li>
+              <span class="spec-key">Type Pairing</span>
+              <span class="spec-val" id="spec-fonts">Newsreader + Plus Jakarta Sans</span>
+            </li>
+            <li>
+              <span class="spec-key">Radii</span>
+              <span class="spec-val tabular" id="spec-radii">4px controls · 8px panels</span>
+            </li>
+            <li>
+              <span class="spec-key">Built For</span>
+              <span class="spec-val" id="spec-bestfor">E-commerce, studios, hospitality</span>
+            </li>
+          </ul>
+
+          <code class="spec-cli-line" id="spec-cli-cmd">
+            npx github:mocasus/unprompted init-design --archetype atelier --with-tokens
+          </code>
+
+          <div class="spec-actions">
+            <button type="button" class="btn btn-primary" id="copy-design-md">Copy DESIGN.md</button>
+            <button type="button" class="btn" id="copy-tokens-css">Copy tokens.css</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="studio-section" id="slop-linter" aria-labelledby="linter-heading">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow-label">Deterministic Verification Workbench 01</div>
+            <h2 class="section-title" id="linter-heading">Live Browser Slop Linter</h2>
+            <p class="section-desc">
+              Paste JSX, TSX, HTML, Vue, Svelte, or CSS below, or switch between raw LLM output and art-directed code to inspect real-time rule diagnostics and the Delivery Gate block.
+            </p>
+          </div>
+        </div>
+
+        <div class="workbench-matrix">
+          <div class="workbench-pane">
+            <div class="preset-row" id="audit-presets" aria-label="Sample code presets"></div>
+            <label class="field-label" for="linter-input">Component or stylesheet source</label>
+            <textarea id="linter-input" class="code-editor" spellcheck="false"></textarea>
+          </div>
+
+          <div class="workbench-pane">
+            <div class="score-header">
+              <span class="score-big tabular" id="audit-score">100/100 · Grade A</span>
+              <span class="verdict-tag verdict-pass" id="audit-verdict">PASS</span>
+            </div>
+            <div class="luminance-track" aria-hidden="true">
+              <div class="luminance-fill" id="audit-bar" style="width: 100%;"></div>
+            </div>
+
+            <div class="eyebrow-label" style="margin-bottom: 0.4rem;">Diagnostics</div>
+            <ul class="findings-list" id="audit-findings" aria-live="polite"></ul>
+
+            <div class="score-header" style="margin-bottom: 0.45rem;">
+              <span class="eyebrow-label">Mandatory Delivery Gate Output</span>
+              <button type="button" class="btn" id="copy-gate-btn">Copy Gate</button>
+            </div>
+            <pre class="gate-pre" id="audit-gate"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-section" id="contrast-solver" aria-labelledby="contrast-heading">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow-label">Deterministic Verification Workbench 02</div>
+            <h2 class="section-title" id="contrast-heading">WCAG 2.2 Contrast Verifier &amp; Hex Auto-Solver</h2>
+            <p class="section-desc">
+              Never eyeball muted text on tinted paper or dark surfaces. Test any foreground/background pair—when contrast falls short, the hue-preserving binary-search solver computes the nearest passing AA and AAA hex values.
+            </p>
+          </div>
+        </div>
+
+        <div class="workbench-matrix">
+          <div class="workbench-pane">
+            <div class="preset-row">
+              <button type="button" class="btn" id="test-low-contrast">Test failing muted grey (#8e96a4)</button>
+              <button type="button" class="btn" id="test-active-archetype">Load active archetype pair</button>
+              <button type="button" class="btn" id="swap-colors">Swap foreground / background</button>
+            </div>
+
+            <div class="color-pair-grid">
+              <div>
+                <label class="field-label" for="fg-hex">Foreground hex</label>
+                <div class="hex-control">
+                  <input type="color" id="fg-picker" class="color-swatch-input" value="#8e96a4" aria-label="Foreground color picker" />
+                  <input type="text" id="fg-hex" class="text-input tabular" value="#8e96a4" maxlength="7" />
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="bg-hex">Background hex</label>
+                <div class="hex-control">
+                  <input type="color" id="bg-picker" class="color-swatch-input" value="#f6f3ec" aria-label="Background color picker" />
+                  <input type="text" id="bg-hex" class="text-input tabular" value="#f6f3ec" maxlength="7" />
+                </div>
+              </div>
+            </div>
+
+            <div class="contrast-specimen" id="contrast-specimen">
+              <h3>Quarterly settlement reconciliation</h3>
+              <p>
+                Body prose below 24px requires at least 4.5:1 luminance contrast against its rendered surface so secondary metadata remains effortless to read.
+              </p>
+              <span class="contrast-specimen-chip">Interactive boundary &gt;= 3.0:1</span>
+            </div>
+          </div>
+
+          <div class="workbench-pane">
+            <div class="eyebrow-label">Measured Luminance Ratio</div>
+            <div class="score-big tabular" id="contrast-ratio" style="margin: 0.35rem 0 1rem;">2.75 : 1</div>
+
+            <div class="wcag-grid tabular">
+              <div class="wcag-cell">
+                AA Body (4.5:1)
+                <strong id="wcag-aa">FAIL</strong>
+              </div>
+              <div class="wcag-cell">
+                AAA Body (7.0:1)
+                <strong id="wcag-aaa">FAIL</strong>
+              </div>
+              <div class="wcag-cell">
+                Large / UI (3.0:1)
+                <strong id="wcag-large">FAIL</strong>
+              </div>
+            </div>
+
+            <div class="solver-box" id="solver-box" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-section" id="rules-ledger" aria-labelledby="rules-heading">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow-label">Complete Specification Index</div>
+            <h2 class="section-title" id="rules-heading">The 40 Anti-Slop &amp; Craft Rules</h2>
+          </div>
+          <span class="eyebrow-label tabular" id="rules-count">Showing 40 of 40 rules</span>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="archetype-pills" role="group" aria-label="Filter rules by severity tier">
+            <button type="button" class="pill-btn" data-tier="all" aria-pressed="true">All 40</button>
+            <button type="button" class="pill-btn" data-tier="1" aria-pressed="false">Tier 1 · Hard Blockers (12)</button>
+            <button type="button" class="pill-btn" data-tier="2" aria-pressed="false">Tier 2 · Craft Defects (16)</button>
+            <button type="button" class="pill-btn" data-tier="3" aria-pressed="false">Tier 3 · Liveliness &amp; SVG Restraint (12)</button>
+          </div>
+          <div class="search-wrap">
+            <label class="field-label" for="rule-search">Filter by rule ID, domain, or keyword</label>
+            <input type="search" id="rule-search" class="text-input" placeholder="Search U-37, SVG, contrast, mobile..." />
+          </div>
+        </div>
+
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Tier</th>
+              <th scope="col">Domain</th>
+              <th scope="col">Rule &amp; Engineering Requirement</th>
+            </tr>
+          </thead>
+          <tbody id="rules-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="studio-section" id="install" aria-labelledby="install-heading">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow-label">Multi-Provider Distribution</div>
+            <h2 class="section-title" id="install-heading">Install Across 19 Agent Environments</h2>
+            <p class="section-desc">
+              Ship the seven progressive skills, CLI verifiers, and zero-dependency Stdio MCP server into your preferred coding agent in one command.
+            </p>
+          </div>
+        </div>
+
+        <div class="install-list" id="install-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span><strong>/unprompted</strong> v2.5.0 · Built on stock Node.js 20+ with zero external dependencies.</span>
+      <span>
+        MIT License · <a class="prose-link" href="https://github.com/mocasus/unprompted">github.com/mocasus/unprompted</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="sr-status" id="copy-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

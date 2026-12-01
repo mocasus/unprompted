@@ -1,0 +1,393 @@
+{
+  "version": "2.5.0",
+  "archetypes": {
+    "atelier": {
+      "key": "atelier",
+      "name": "Atelier",
+      "subtitle": "Warm Craft & Storefront",
+      "bestFor": "E-commerce, independent studios, hospitality, D2C physical goods",
+      "polarity": "Warm Alabaster Light",
+      "motif": "Editorial photography paired with structured provenance & specification rows",
+      "radii": { "sm": "4px", "md": "8px" },
+      "fonts": {
+        "display": "\"Newsreader\", Georgia, serif",
+        "displayLabel": "Newsreader + Plus Jakarta Sans",
+        "sans": "\"Plus Jakarta Sans\", \"Inter\", system-ui, sans-serif",
+        "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+      },
+      "tokens": {
+        "--bg-canvas": "#f6f3ec",
+        "--bg-surface": "#fcfbf8",
+        "--bg-subtle": "#ebe6dc",
+        "--fg-primary": "#1c1917",
+        "--fg-secondary": "#4f4943",
+        "--fg-muted": "#5f5850",
+        "--border-hairline": "rgba(28, 25, 23, 0.14)",
+        "--accent": "#a83e1f",
+        "--accent-fg": "#fcfbf8"
+      }
+    },
+    "ledger": {
+      "key": "ledger",
+      "name": "Ledger",
+      "subtitle": "Institutional Fintech & B2B SaaS",
+      "bestFor": "Fintech, treasury, billing, B2B operations, operational analytics",
+      "polarity": "Mineral Paper Light",
+      "motif": "Multi-currency KPI header + hairlined settlement rows with tabular-nums",
+      "radii": { "sm": "5px", "md": "8px" },
+      "fonts": {
+        "display": "\"Plus Jakarta Sans\", \"Inter\", system-ui, sans-serif",
+        "displayLabel": "Plus Jakarta Sans + Tabular Mono",
+        "sans": "\"Inter\", system-ui, sans-serif",
+        "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+      },
+      "tokens": {
+        "--bg-canvas": "#f5f7f6",
+        "--bg-surface": "#ffffff",
+        "--bg-subtle": "#eaeeec",
+        "--fg-primary": "#0f1915",
+        "--fg-secondary": "#3e4d46",
+        "--fg-muted": "#52615a",
+        "--border-hairline": "rgba(15, 25, 21, 0.13)",
+        "--accent": "#14533d",
+        "--accent-fg": "#ffffff"
+      }
+    },
+    "press": {
+      "key": "press",
+      "name": "Press",
+      "subtitle": "Editorial Publication & Research",
+      "bestFor": "Technical blogs, AI/research labs, documentation, essays",
+      "polarity": "Newsprint Cream Light",
+      "motif": "Masthead rule + 62ch prose column paired with side-rail citations",
+      "radii": { "sm": "2px", "md": "4px" },
+      "fonts": {
+        "display": "\"Instrument Serif\", \"Newsreader\", Georgia, serif",
+        "displayLabel": "Instrument Serif + Inter 62ch",
+        "sans": "\"Inter\", system-ui, sans-serif",
+        "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+      },
+      "tokens": {
+        "--bg-canvas": "#faf7f2",
+        "--bg-surface": "#ffffff",
+        "--bg-subtle": "#f0ebe1",
+        "--fg-primary": "#161615",
+        "--fg-secondary": "#464440",
+        "--fg-muted": "#5e5b55",
+        "--border-hairline": "rgba(22, 22, 21, 0.14)",
+        "--accent": "#9f1239",
+        "--accent-fg": "#ffffff"
+      }
+    },
+    "instrument": {
+      "key": "instrument",
+      "name": "Instrument",
+      "subtitle": "Obsidian Hardware & DevTools",
+      "bestFor": "Developer CLIs, observability, cloud infra, creative hardware UIs",
+      "polarity": "Matte Carbon Dark",
+      "motif": "Workspace-first split pane + monochrome telemetry bars & keyboard hints",
+      "radii": { "sm": "4px", "md": "6px" },
+      "fonts": {
+        "display": "\"Space Grotesk\", \"Plus Jakarta Sans\", system-ui, sans-serif",
+        "displayLabel": "Space Grotesk + JetBrains Mono",
+        "sans": "\"Inter\", system-ui, sans-serif",
+        "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+      },
+      "tokens": {
+        "--bg-canvas": "#101012",
+        "--bg-surface": "#18181b",
+        "--bg-subtle": "#222226",
+        "--fg-primary": "#f4f4f5",
+        "--fg-secondary": "#c2c2ca",
+        "--fg-muted": "#9a9aa4",
+        "--border-hairline": "rgba(244, 244, 245, 0.13)",
+        "--accent": "#f59e0b",
+        "--accent-fg": "#101012"
+      }
+    },
+    "nordic": {
+      "key": "nordic",
+      "name": "Nordic",
+      "subtitle": "Calm Consumer & Workspace",
+      "bestFor": "Productivity apps, scheduling, health, collaborative docs",
+      "polarity": "Limestone Cool Light",
+      "motif": "Generous negative space + single focal task canvas",
+      "radii": { "sm": "6px", "md": "10px" },
+      "fonts": {
+        "display": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "displayLabel": "Plus Jakarta Sans + Inter",
+        "sans": "\"Inter\", system-ui, sans-serif",
+        "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+      },
+      "tokens": {
+        "--bg-canvas": "#f4f5f7",
+        "--bg-surface": "#ffffff",
+        "--bg-subtle": "#e8eaee",
+        "--fg-primary": "#11141a",
+        "--fg-secondary": "#454b54",
+        "--fg-muted": "#565e69",
+        "--border-hairline": "rgba(17, 20, 26, 0.12)",
+        "--accent": "#1d4ed8",
+        "--accent-fg": "#ffffff"
+      }
+    },
+    "brutalist": {
+      "key": "brutalist",
+      "name": "Brutalist",
+      "subtitle": "Raw Swiss Structural Grid",
+      "bestFor": "Design engineering studios, architecture, developer launches",
+      "polarity": "Stark Chalk & Pure Ink",
+      "motif": "0px sharp corners, exposed 1px structural grid, zero drop shadows",
+      "radii": { "sm": "0px", "md": "0px" },
+      "fonts": {
+        "display": "\"Space Grotesk\", \"Plus Jakarta Sans\", system-ui, sans-serif",
+        "displayLabel": "Space Grotesk + Exposed 1px Grid",
+        "sans": "\"Inter\", system-ui, sans-serif",
+        "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+      },
+      "tokens": {
+        "--bg-canvas": "#f2f2ef",
+        "--bg-surface": "#fafaf8",
+        "--bg-subtle": "#e4e4df",
+        "--fg-primary": "#111111",
+        "--fg-secondary": "#383838",
+        "--fg-muted": "#545454",
+        "--border-hairline": "rgba(17, 17, 17, 0.24)",
+        "--accent": "#c2410c",
+        "--accent-fg": "#ffffff"
+      }
+    }
+  },
+  "auditSamples": {
+    "rawSlop": {
+      "label": "Raw AI SaaS (FAIL)",
+      "filename": "HeroBanner.tsx",
+      "code": "// ==========================================\n// HERO COMPONENT\n// ==========================================\nexport function HeroBanner() {\n  console.log(\"🚀 Rendering next-generation hero!\");\n  return (\n    <section className=\"relative overflow-hidden bg-slate-950 py-20\">\n      <div className=\"absolute -top-24 left-20 h-72 w-72 rounded-full bg-purple-500/30 blur-3xl\" />\n      <span className=\"rounded-full border border-indigo-500/40 px-3 py-1 text-xs\">✨ AI 3.0 Beta</span>\n      <h1 className=\"text-6xl font-extrabold bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent\">\n        Supercharge Your Workflow Seamlessly\n      </h1>\n      <p className=\"text-slate-400\">Trusted by 50,000+ world-class teams at Acme Corp.</p>\n      <input type=\"email\" placeholder=\"user@example.com\" className=\"outline-none transition-all\" />\n      <button className=\"hover:scale-105 transition-all\">Get Started</button>\n    </section>\n  );\n}"
+    },
+    "editorialSlop": {
+      "label": "2nd-Gen Editorial Slop (FAIL)",
+      "filename": "Landing.tsx",
+      "code": "export function SecondGenSlop() {\n  return (\n    <header className=\"py-16\">\n      <p className=\"text-xs tracking-widest uppercase\">SYSTEM ARCHITECTURE // V2.0</p>\n      <h1 className=\"font-serif text-5xl\">\n        Orchestrate your <em className=\"italic text-amber-600\">autonomous</em> pipeline\n      </h1>\n      <div className=\"grid grid-cols-3 gap-6 mt-10\">\n        <div className=\"rounded-2xl shadow-lg p-6\">\n          <div className=\"w-10 h-10 rounded-xl bg-indigo-500/10\"><Sparkles /></div>\n          <h3>01 / VELOCITY</h3>\n          <p>Unlock the power of cutting-edge execution.</p>\n        </div>\n        <div className=\"rounded-2xl shadow-lg p-6\">02 / SYNERGY</div>\n        <div className=\"rounded-2xl shadow-lg p-6\">03 / SCALE</div>\n      </div>\n    </header>\n  );\n}"
+    },
+    "cleanCraft": {
+      "label": "Art-Directed Ledger (100/100 PASS)",
+      "filename": "SettlementTable.tsx",
+      "code": "interface SettlementRow {\n  id: string;\n  counterparty: string;\n  settledAt: string;\n  amountIdr: string;\n}\n\nexport function SettlementTable({ rows }: { rows: SettlementRow[] }) {\n  return (\n    <section aria-labelledby=\"settlement-heading\" className=\"border-t border-[var(--border-hairline)] pt-6\">\n      <div className=\"flex flex-wrap items-baseline justify-between gap-4 pb-4\">\n        <h2 id=\"settlement-heading\" className=\"text-2xl font-semibold tracking-tight\">\n          Daily settlement batch\n        </h2>\n        <a href=\"/exports/settlement-2026-12-01.csv\" className=\"underline underline-offset-4\">\n          Export 184 rows (.csv)\n        </a>\n      </div>\n      <div className=\"overflow-x-auto\">\n        <table className=\"w-full border-collapse text-left text-sm\">\n          <thead>\n            <tr className=\"border-b border-[var(--border-hairline)]\">\n              <th scope=\"col\" className=\"py-2.5 pr-4 font-medium\">Batch ID</th>\n              <th scope=\"col\" className=\"py-2.5 pr-4 font-medium\">Counterparty</th>\n              <th scope=\"col\" className=\"py-2.5 text-right font-medium\">Settled (IDR)</th>\n            </tr>\n          </thead>\n          <tbody className=\"tabular-nums\">\n            {rows.map((row) => (\n              <tr key={row.id} className=\"border-b border-[var(--border-hairline)]\">\n                <td className=\"py-3 pr-4 font-mono text-xs\">{row.id}</td>\n                <td className=\"py-3 pr-4\">{row.counterparty}</td>\n                <td className=\"py-3 text-right font-mono\">{row.amountIdr}</td>\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </div>\n    </section>\n  );\n}"
+    }
+  },
+  "linterRules": [
+    {
+      "id": "SLOP-COL-001",
+      "core": "U-01",
+      "severity": "ERROR",
+      "domain": "ui",
+      "pattern": "\\b(?:from|via|to)-(?:indigo|violet|purple|fuchsia|pink)-(?:400|500|600)\\b",
+      "message": "Default AI indigo/purple/pink gradient utility detected.",
+      "fix": "Replace with calibrated neutral surface tokens or one domain-grounded accent from DESIGN.md."
+    },
+    {
+      "id": "SLOP-COL-002",
+      "core": "U-01",
+      "severity": "WARN",
+      "domain": "ui",
+      "pattern": "#(?:6366f1|8b5cf6|a855f7|ec4899)\\b",
+      "flags": "i",
+      "message": "Default purple/pink hex accent detected.",
+      "fix": "Select an intentional brand or archetype accent verified against your canvas token."
+    },
+    {
+      "id": "SLOP-COL-003",
+      "core": "U-02",
+      "severity": "ERROR",
+      "domain": "ui",
+      "pattern": "bg-clip-text\\s+text-transparent|text-transparent\\s+bg-clip-text|-webkit-background-clip:\\s*text",
+      "message": "Gradient-clipped rainbow text heading detected.",
+      "fix": "Set display headings in solid high-contrast primary ink."
+    },
+    {
+      "id": "SLOP-VIS-001",
+      "core": "U-03",
+      "severity": "ERROR",
+      "domain": "ui",
+      "pattern": "\\bblur-(?:2xl|3xl|\\[\\d+px\\])\\b",
+      "message": "Decorative blurred glow orb detected.",
+      "fix": "Establish depth via tonal surface steps and crisp 1px hairlines instead of floating glow blobs."
+    },
+    {
+      "id": "SLOP-LAY-001",
+      "core": "U-04",
+      "severity": "WARN",
+      "domain": "ui",
+      "pattern": "[A-Z]{3,}[A-Z0-9\\s]{2,}\\s*\\/\\/\\s*[A-Z0-9]",
+      "message": "Second-generation 'UPPERCASE // SLASH' eyebrow cliché detected.",
+      "fix": "Write plain factual section labels without double-slash terminal cosplay."
+    },
+    {
+      "id": "SLOP-LAY-002",
+      "core": "U-13",
+      "severity": "WARN",
+      "domain": "ui",
+      "pattern": "rounded-(?:2xl|3xl)[^\"']*shadow-(?:lg|xl|2xl)",
+      "message": "Heavy rounded drop-shadow card wrapper ('Card Prison') detected.",
+      "fix": "Group related metrics and prose with shared 1px hairlines or subtle surface elevation."
+    },
+    {
+      "id": "SLOP-SVG-001",
+      "core": "U-37",
+      "severity": "ERROR",
+      "domain": "ui",
+      "pattern": "<Sparkles\\b|lucide-sparkles|stroke=\"url\\(#",
+      "message": "AI sparkle icon or gradient-stroked decorative SVG detected.",
+      "fix": "Remove decorative filler icons; keep functional icons monochrome via currentColor."
+    },
+    {
+      "id": "SLOP-SVG-002",
+      "core": "U-37",
+      "severity": "WARN",
+      "domain": "ui",
+      "pattern": "w-(?:9|10|11|12)\\s+h-(?:9|10|11|12)\\s+rounded-(?:lg|xl|2xl)\\s+bg-[a-z]+-500\\/(?:10|15|20)",
+      "message": "Tinted translucent icon-square grid cliché detected.",
+      "fix": "Let typographic hierarchy lead feature items instead of repeating tinted icon boxes."
+    },
+    {
+      "id": "SLOP-MOT-001",
+      "core": "U-19",
+      "severity": "WARN",
+      "domain": "ui",
+      "pattern": "\\btransition-all\\b|transition:\\s*all\\b",
+      "message": "Broad 'transition-all' detected.",
+      "fix": "List explicit compositor or color properties (transform, opacity, background-color, border-color)."
+    },
+    {
+      "id": "SLOP-MOT-002",
+      "core": "U-20",
+      "severity": "WARN",
+      "domain": "ui",
+      "pattern": "hover:scale-1(?:05|10)",
+      "message": "Rubbery card hover bounce (hover:scale-105/110) detected.",
+      "fix": "Use subtle border/surface luminance shifts and a 1px active press instead."
+    },
+    {
+      "id": "SLOP-CPY-001",
+      "core": "U-06",
+      "severity": "ERROR",
+      "domain": "copy",
+      "pattern": "\\b(?:supercharge|turbocharge|unlock the power|unleash|seamlessly|revolutionize|game-changing|next-generation|cutting-edge|elevate your)\\b",
+      "flags": "i",
+      "message": "Banned AI hype vocabulary detected.",
+      "fix": "State the concrete technical mechanism and measurable outcome in plain prose."
+    },
+    {
+      "id": "SLOP-CPY-002",
+      "core": "U-07",
+      "severity": "ERROR",
+      "domain": "copy",
+      "pattern": "[✨🚀⚡🔥💡🎯🎉]",
+      "message": "Decorative emoji crutch detected in UI copy or log string.",
+      "fix": "Remove decorative emojis from badges, headings, release notes, and console logs."
+    },
+    {
+      "id": "SLOP-CPY-003",
+      "core": "U-08",
+      "severity": "ERROR",
+      "domain": "copy",
+      "pattern": "\\b(?:lorem ipsum|acme corp|john doe|jane smith|user@example\\.com)\\b",
+      "flags": "i",
+      "message": "Raw placeholder leftover detected.",
+      "fix": "Use realistic domain records or explicit bracketed data slots."
+    },
+    {
+      "id": "SLOP-CPY-004",
+      "core": "U-05",
+      "severity": "WARN",
+      "domain": "copy",
+      "pattern": "\\b(?:10,000\\+|50,000\\+|99\\.999%|10,000%\\s*ROI|0\\.0001ms)\\b",
+      "flags": "i",
+      "message": "Unverified fabricated metric or social-proof claim detected.",
+      "fix": "Cite measured benchmark figures or remove invented numbers."
+    },
+    {
+      "id": "SLOP-A11Y-001",
+      "core": "U-10",
+      "severity": "ERROR",
+      "domain": "a11y",
+      "pattern": "\\boutline-none\\b|outline:\\s*none",
+      "requiresMissing": "focus-visible",
+      "message": "Focus ring removed ('outline-none') without an explicit ':focus-visible' replacement.",
+      "fix": "Provide a high-contrast 2px ':focus-visible' ring on all interactive elements."
+    },
+    {
+      "id": "SLOP-A11Y-002",
+      "core": "U-22",
+      "severity": "ERROR",
+      "domain": "a11y",
+      "pattern": "<input\\b(?![^>]*type=[\"'](?:hidden|submit|button)[\"'])",
+      "requiresMissing": "<label",
+      "message": "Form '<input>' appears without an associated '<label>' in the component.",
+      "fix": "Pair every text, email, search, or select control with a persistent visible <label for=\"...\">."
+    },
+    {
+      "id": "SLOP-COD-001",
+      "core": "U-28",
+      "severity": "WARN",
+      "domain": "code",
+      "pattern": "^\\s*\\/\\/\\s*[=\\-*]{5,}",
+      "message": "ASCII section-banner comment divider detected.",
+      "fix": "Delete decorative comment banners; let small focused modules and clear function names structure the file."
+    }
+  ],
+  "rulesCatalog": [
+    { "id": "U-01", "tier": 1, "domain": "UI", "title": "No Default AI Neon Gradients", "summary": "Bans default indigo/violet/purple/pink gradients unless mandated in DESIGN.md." },
+    { "id": "U-02", "tier": 1, "domain": "UI", "title": "No Rainbow Clipped Headings", "summary": "Never clip multi-stop gradients onto transparent display headings." },
+    { "id": "U-03", "tier": 1, "domain": "UI", "title": "No Decorative Glow Orbs", "summary": "Bans floating blur-2xl/3xl neon circles behind heroes and dark sections." },
+    { "id": "U-04", "tier": 1, "domain": "UI", "title": "No Cookie-Cutter or 2nd-Gen Templates", "summary": "Rejects both [Sparkle Pill + Gradient H1 + 3 Cards] and 2nd-gen [CAPS // SLASH + colored italic H1] clichés." },
+    { "id": "U-05", "tier": 1, "domain": "Copy", "title": "No Invented Metrics or Quotes", "summary": "Never fabricate user counts, star ratings, fake latencies, or customer logos." },
+    { "id": "U-06", "tier": 1, "domain": "Copy", "title": "No Banned AI Hype Vocabulary", "summary": "Strips 'Supercharge', 'Seamlessly', 'Unlock', 'Game-changing', and 'Next-generation'." },
+    { "id": "U-07", "tier": 1, "domain": "Copy", "title": "No Decorative Emoji Crutches", "summary": "Zero rocket, sparkle, fire, or lightning emojis in UI badges, headings, or logs." },
+    { "id": "U-08", "tier": 1, "domain": "Copy", "title": "No Raw Placeholder Leftovers", "summary": "Bans 'Lorem ipsum', 'Acme Corp', 'John Doe', and 'user@example.com'." },
+    { "id": "U-09", "tier": 1, "domain": "A11y", "title": "Mandatory Contrast Floor", "summary": "Enforces WCAG 2.2 >= 4.5:1 body text and >= 3.0:1 large text / interactive boundaries." },
+    { "id": "U-10", "tier": 1, "domain": "A11y", "title": "Keyboard & Focus Completeness", "summary": "Every control is keyboard-operable with a visible :focus-visible ring." },
+    { "id": "U-11", "tier": 1, "domain": "Mobile", "title": "Zero Horizontal Viewport Overflow", "summary": "Clean reflow from 320px to 1920px+ with zero page-level horizontal scroll." },
+    { "id": "U-12", "tier": 1, "domain": "Direction", "title": "Direction Gate (DESIGN.md)", "summary": "Obeys DESIGN.md strictly or commits to a domain-matched archetype / explicit DRAFT status." },
+    { "id": "U-13", "tier": 2, "domain": "UI", "title": "Escape the Card Prison", "summary": "Replaces uniform rounded-2xl shadow boxes with whitespace, 1px hairlines, and ledger rows." },
+    { "id": "U-14", "tier": 2, "domain": "UI", "title": "Intentional Surface Polarity", "summary": "90% calibrated tinted neutrals and <= 10% primary signal accent." },
+    { "id": "U-15", "tier": 2, "domain": "UI", "title": "Glassmorphism Restraint", "summary": "Limits backdrop-blur to at most one sticky navigation bar or modal overlay." },
+    { "id": "U-16", "tier": 2, "domain": "UI", "title": "Optical Display Tracking", "summary": "Applies tight leading (1.0–1.12) and negative tracking (-0.02em to -0.04em) on large headings." },
+    { "id": "U-17", "tier": 2, "domain": "UI", "title": "Readable Prose Measure", "summary": "Constrains multi-line reading columns between 55ch and 68ch." },
+    { "id": "U-18", "tier": 2, "domain": "UI", "title": "Tabular Numerals on Data", "summary": "Applies tabular-nums to counters, prices, timestamps, ratios, and tables." },
+    { "id": "U-19", "tier": 2, "domain": "UI", "title": "Explicit Transition Properties", "summary": "Bans transition: all; declares explicit transform, opacity, or color properties." },
+    { "id": "U-20", "tier": 2, "domain": "UI", "title": "No Rubbery Card Bounce", "summary": "Bans hover:scale-105/110 on content cards." },
+    { "id": "U-21", "tier": 2, "domain": "A11y", "title": "Honor Reduced Motion", "summary": "Guards non-essential motion under prefers-reduced-motion: reduce." },
+    { "id": "U-22", "tier": 2, "domain": "A11y", "title": "Explicit Form Labels", "summary": "Every input, select, and textarea pairs with a persistent visible <label>." },
+    { "id": "U-23", "tier": 2, "domain": "A11y", "title": "Honest Link vs. Button Semantics", "summary": "Links navigate (with underline in prose); buttons trigger in-page actions." },
+    { "id": "U-24", "tier": 2, "domain": "Mobile", "title": "Mobile Touch Target Floor", "summary": "Interactive tap targets provide at least 44x44 CSS px hit area on touch viewports." },
+    { "id": "U-25", "tier": 2, "domain": "Mobile", "title": "Responsive Data Reflow", "summary": "Adapts multi-column tables and toolbars into stacked ledgers or bounded scroll containers." },
+    { "id": "U-26", "tier": 2, "domain": "Copy", "title": "Specific Action Microcopy", "summary": "Uses verb-object outcomes ('Export 184 rows') over vague 'Get Started' / 'Learn More'." },
+    { "id": "U-27", "tier": 2, "domain": "Copy", "title": "Ban AI Cadence & Sycophancy", "summary": "Cuts 'Not just X, it's Y' antithesis, rule-of-three adjectives, and filler intros." },
+    { "id": "U-28", "tier": 2, "domain": "Code", "title": "Ban Slop Code Comments", "summary": "Deletes ASCII section banners and comments that restate the next line of syntax." },
+    { "id": "U-29", "tier": 3, "domain": "UI", "title": "Focal Anchor Discipline", "summary": "Commits each viewport to one primary focal point rather than competing boxes." },
+    { "id": "U-30", "tier": 3, "domain": "UI", "title": "Concentric Nested Radii", "summary": "Aligns outer and inner corner curvature optically (R_outer = R_inner + padding)." },
+    { "id": "U-31", "tier": 3, "domain": "UI", "title": "Varied Vertical Cadence", "summary": "Alternates tight proof groupings with generous narrative pauses." },
+    { "id": "U-32", "tier": 3, "domain": "UI", "title": "Complete UI States", "summary": "Covers empty, error, disabled, focus-visible, hover, and 1px active press states." },
+    { "id": "U-33", "tier": 3, "domain": "UI", "title": "Headline Rag Control", "summary": "Uses text-wrap: balance on headings and text-wrap: pretty on prose." },
+    { "id": "U-34", "tier": 3, "domain": "UI", "title": "Asset Stability (CLS = 0)", "summary": "Reserves explicit width/height or aspect-ratio on media embeds." },
+    { "id": "U-35", "tier": 3, "domain": "Code", "title": "Why-Only Code Comments", "summary": "Retains comments strictly for invariants, protocol quirks, and non-obvious trade-offs." },
+    { "id": "U-36", "tier": 3, "domain": "Code", "title": "Automated Gate Verification", "summary": "Verifies frontend changes with slop-audit.mjs and contrast-check.mjs." },
+    { "id": "U-37", "tier": 3, "domain": "UI", "title": "No Slop Inline SVGs or Icon Spam", "summary": "Bans hallucinated multi-path SVGs, sparkle stars, and repeated tinted icon squares." },
+    { "id": "U-38", "tier": 3, "domain": "UI", "title": "Chart Chromatic Restraint", "summary": "Uses monochrome luminance steps plus at most one signal hue—never rainbow rings." },
+    { "id": "U-39", "tier": 3, "domain": "UI", "title": "Component Density Honesty", "summary": "Matches container size to real information density without padded empty cards." },
+    { "id": "U-40", "tier": 3, "domain": "UI", "title": "Authentic Media & Avatar Honesty", "summary": "Never fabricates stock avatars or decorative SVG blobs to fill hero columns." }
+  ],
+  "installCommands": [
+    { "agent": "Interactive CLI (19 agents)", "cmd": "npx github:mocasus/unprompted" },
+    { "agent": "skills.sh Directory", "cmd": "npx skills add mocasus/unprompted" },
+    { "agent": "Google Antigravity", "cmd": "agy plugin install https://github.com/mocasus/unprompted" },
+    { "agent": "Gemini CLI", "cmd": "gemini extensions install https://github.com/mocasus/unprompted" },
+    { "agent": "Claude Code", "cmd": "/plugin marketplace add https://github.com/mocasus/unprompted" },
+    { "agent": "OpenAI Codex", "cmd": "codex plugin marketplace add mocasus/unprompted && codex plugin add unprompted@unprompted" },
+    { "agent": "Cursor", "cmd": "agent plugin marketplace add https://github.com/mocasus/unprompted" },
+    { "agent": "Hermes & OpenClaw", "cmd": "npx github:mocasus/unprompted --global --agents hermes,openclaw" },
+    { "agent": "Cline CLI", "cmd": "cline plugin install https://github.com/mocasus/unprompted.git" },
+    { "agent": "Single Web-Chat File", "cmd": "curl -fsSL -o unprompted.md https://raw.githubusercontent.com/mocasus/unprompted/main/unprompted.md" }
+  ]
+}

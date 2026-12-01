@@ -15,7 +15,8 @@ import {
   validateDesignMd
 } from "../skills/unprompted-direction/scripts/design-spec.mjs";
 import { MCP_TOOLS, processJsonRpcMessage } from "../mcp/server.mjs";
-import { runDoctor } from "../cli/index.mjs";
+import { CLI_VERSION, runDoctor } from "../cli/index.mjs";
+import { syncAllVersions } from "../scripts/sync-versions.mjs";
 import {
   ALL_SKILLS,
   installGlobal,
@@ -42,7 +43,13 @@ function test(name, fn) {
   }
 }
 
-console.log("unprompted v2.1.0 // running full verification suite...\n");
+console.log(`/unprompted v${CLI_VERSION} — running full verification suite...\n`);
+
+test("All 21 plugin, skill, and registry manifests are locked in sync with package.json version", () => {
+  const { version, drifted } = syncAllVersions({ checkOnly: true });
+  assert.equal(version, CLI_VERSION);
+  assert.deepEqual(drifted, [], `Version drift found: ${drifted.join(", ")}`);
+});
 
 test("All 7 modular skills contain valid agentskills.io frontmatter and standalone unprompted.md is synced", () => {
   assert.equal(ALL_SKILLS.length, 7);
@@ -58,7 +65,7 @@ test("All 7 modular skills contain valid agentskills.io frontmatter and standalo
   const singleFile = fs.readFileSync(path.join(REPO_ROOT, "unprompted.md"), "utf8");
   assert.match(singleFile, /UNPROMPTED DELIVERY GATE/);
   assert.match(singleFile, /`U-01`/);
-  assert.match(singleFile, /`U-35`/);
+  assert.match(singleFile, /`U-40`/);
 });
 
 test("All native plugin manifests parse cleanly as valid JSON", () => {
@@ -264,31 +271,59 @@ test("Installer, doctor diagnostics, mode persistence, and clean removal work en
   }
 });
 
-test("All 13 rendered PNG banners, logos, Before/After comparisons, and studio showcase images exist and have valid PNG headers", () => {
-  const requiredImages = [
+test("Live GitHub Pages studio (docs/) passes 100/100 Slop Audit, CSS token contrast, and DESIGN.md validation", () => {
+  const docsDir = path.join(REPO_ROOT, "docs");
+  const docsAudit = runAudit([docsDir]);
+  assert.equal(docsAudit.score, 100);
+  assert.equal(docsAudit.grade, "A");
+  assert.equal(docsAudit.findings.length, 0);
+
+  const docsCss = fs.readFileSync(path.join(docsDir, "styles.css"), "utf8");
+  const cssChecks = auditCssTokens(docsCss);
+  assert.ok(cssChecks.length >= 5);
+  for (const check of cssChecks) {
+    assert.equal(check.aaNormal, true, `docs/styles.css failed AA contrast: ${check.pair}`);
+  }
+
+  const docsDesign = fs.readFileSync(path.join(docsDir, "DESIGN.md"), "utf8");
+  const designCheck = validateDesignMd(docsDesign);
+  assert.equal(designCheck.valid, true);
+});
+
+test("PNG brand marks and all 10 Retina WebP comparison/showcase assets exist with valid binary headers", () => {
+  const pngBrandMarks = [
     "assets/logo.png",
     "assets/banner-light.png",
-    "assets/banner-dark.png",
-    "assets/showcase/xray-anatomy.png",
-    "assets/showcase/multi-brand-worlds.png",
-    "assets/compare/ui/without.png",
-    "assets/compare/ui/with-all.png",
-    "assets/compare/ui/filter-only.png",
-    "assets/compare/ui/direction-only.png",
-    "assets/compare/copywriting/before-after.png",
-    "assets/compare/a11y/before-after.png",
-    "assets/compare/mobile/before-after.png",
-    "assets/compare/code/before-after.png"
+    "assets/banner-dark.png"
   ];
-
-  for (const rel of requiredImages) {
+  for (const rel of pngBrandMarks) {
     const imgPath = path.join(REPO_ROOT, rel);
-    assert.ok(fs.existsSync(imgPath), `Missing rendered screenshot: ${rel}`);
+    assert.ok(fs.existsSync(imgPath), `Missing PNG brand asset: ${rel}`);
     const buf = fs.readFileSync(imgPath);
     assert.equal(buf[0], 0x89);
     assert.equal(buf[1], 0x50);
     assert.equal(buf[2], 0x4e);
     assert.equal(buf[3], 0x47);
+  }
+
+  const webpGalleryAssets = [
+    "assets/showcase/xray-anatomy.webp",
+    "assets/showcase/multi-brand-worlds.webp",
+    "assets/compare/ui/without.webp",
+    "assets/compare/ui/with-all.webp",
+    "assets/compare/ui/filter-only.webp",
+    "assets/compare/ui/direction-only.webp",
+    "assets/compare/copywriting/before-after.webp",
+    "assets/compare/a11y/before-after.webp",
+    "assets/compare/mobile/before-after.webp",
+    "assets/compare/code/before-after.webp"
+  ];
+  for (const rel of webpGalleryAssets) {
+    const imgPath = path.join(REPO_ROOT, rel);
+    assert.ok(fs.existsSync(imgPath), `Missing WebP gallery asset: ${rel}`);
+    const buf = fs.readFileSync(imgPath);
+    assert.equal(buf.subarray(0, 4).toString("ascii"), "RIFF");
+    assert.equal(buf.subarray(8, 12).toString("ascii"), "WEBP");
   }
 });
 

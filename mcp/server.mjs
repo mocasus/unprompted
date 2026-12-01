@@ -25,16 +25,19 @@ import {
   validateDesignMd
 } from "../skills/unprompted-direction/scripts/design-spec.mjs";
 
+const __mcpFilename = fileURLToPath(import.meta.url);
+const __mcpRepoRoot = path.resolve(path.dirname(__mcpFilename), "..");
+
 const SERVER_INFO = {
   name: "unprompted-mcp",
-  version: "2.1.0"
+  version: JSON.parse(fs.readFileSync(path.join(__mcpRepoRoot, "package.json"), "utf8")).version
 };
 
 export const MCP_TOOLS = [
   {
     name: "unprompted_audit",
     description:
-      "Scan frontend/code files or an inline code snippet across 20 anti-slop rules (UI, copywriting, accessibility, mobile reflow, and code hygiene) and return diagnostics plus the UNPROMPTED DELIVERY GATE verdict.",
+      "Scan frontend/code files or an inline code snippet across 22 anti-slop rules (UI, SVGs, copywriting, accessibility, mobile reflow, and code hygiene) and return diagnostics plus the UNPROMPTED DELIVERY GATE verdict.",
     inputSchema: {
       type: "object",
       properties: {

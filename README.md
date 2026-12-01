@@ -12,9 +12,10 @@
 
 <code>npx github:mocasus/unprompted</code>
 
-[What is /unprompted?](#what-is-unprompted) · [Before & After](#before-and-after) · [X-Ray Anatomy](#x-ray-anatomy) · [6 Archetypes](#six-built-in-design-archetypes) · [CLI & MCP Gates](#automated-cli-ci--mcp-gates) · [Install](#install) · [Guide](GUIDE.md) · [Bahasa Indonesia](README.id.md)
+[Live Studio](https://mocasus.github.io/unprompted/) · [What is /unprompted?](#what-is-unprompted) · [Before & After](#before-and-after) · [X-Ray Anatomy](#x-ray-anatomy) · [6 Archetypes](#six-built-in-design-archetypes) · [CLI & MCP Gates](#automated-cli-ci--mcp-gates) · [Install](#install) · [Guide](GUIDE.md) · [Bahasa Indonesia](README.id.md)
 
-[![Release](https://img.shields.io/github/v/release/mocasus/unprompted?style=flat-square&color=A83E1F&label=release)](https://github.com/mocasus/unprompted/releases)
+[![Live Studio](https://img.shields.io/badge/studio-live_playground-A83E1F?style=flat-square)](https://mocasus.github.io/unprompted/)
+[![Release](https://img.shields.io/github/v/release/mocasus/unprompted?style=flat-square&color=1C1917&label=release)](https://github.com/mocasus/unprompted/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/mocasus/unprompted/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/mocasus/unprompted/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-14533D?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
 [![AgentSkills](https://img.shields.io/badge/spec-agentskills.io-1C1917?style=flat-square)](https://agentskills.io)
@@ -47,39 +48,39 @@ With `unprompted-ui` + `unprompted-direction`. Clearing slop removes the visual 
 
 | **Before: without unprompted** | **After: unprompted + `DESIGN.md`** |
 |:--|:--|
-| <a href="assets/compare/ui/without.png"><img src="assets/compare/ui/without.png" alt="Before: dark slate landing page with purple-pink neon gradients, glowing blur orbs, fake 0.0001ms terminal output, and three neon stat cards" width="100%"></a> | <a href="assets/compare/ui/with-all.png"><img src="assets/compare/ui/with-all.png" alt="After: full-bleed twilight oil-painting hero with clean geometric typography, plain navigation, and one calm install command bar" width="100%"></a> |
-| Unguided LLM output: neon purple gradients, glow blobs, fake terminal claims, and three identical stat boxes. | Slop cleared by `unprompted.`; twilight artwork, geometric display type, and calm focal hierarchy supplied by `DESIGN.md`. |
+| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Before: dark slate landing page with purple-pink neon gradients, glowing blur orbs, fake 0.0001ms terminal output, and three neon stat cards" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="After: full-bleed twilight oil-painting hero with clean geometric typography, plain navigation, and one calm install command bar" width="100%"></a> |
+| Unguided LLM output: neon purple gradients, glow blobs, fake terminal claims, and three identical stat boxes. | Slop cleared by `/unprompted`; twilight artwork, geometric display type, and calm focal hierarchy supplied by `DESIGN.md`. |
 
 The two intermediate states show why filtering and visual direction each need the other:
 
 | **Partial: filter alone (no `DESIGN.md` or archetype)** | **Partial: `DESIGN.md` alone (no filter)** |
 |:--|:--|
-| <a href="assets/compare/ui/filter-only.png"><img src="assets/compare/ui/filter-only.png" alt="Partial: unprompted filter without DESIGN.md, clean dark developer layout with fake numbers and gradients removed" width="100%"></a> | <a href="assets/compare/ui/direction-only.png"><img src="assets/compare/ui/direction-only.png" alt="Partial: DESIGN.md artwork and fonts applied without unprompted filter, still leaking hype slogans and 10,000% ROI cards" width="100%"></a> |
+| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Partial: unprompted filter without DESIGN.md, clean dark developer layout with fake numbers and gradients removed" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Partial: DESIGN.md artwork and fonts applied without unprompted filter, still leaking hype slogans and 10,000% ROI cards" width="100%"></a> |
 | Every cliché and fake number is gone, leaving an honest neutral baseline (`DRAFT · NO DESIGN.MD`). | The artwork and font are present, yet without the filter the agent still pastes `10,000% ROI` stat boxes and hype slogans over it. |
 
 ### Copywriting
 
 With `unprompted-copywriting`. One release announcement, run twice.
 
-<a href="assets/compare/copywriting/before-after.png"><img src="assets/compare/copywriting/before-after.png" alt="Before: release post filled with siren and rocket emojis, game-changing hype, and em-dashes; After: plain factual release summary naming zstd dictionary reuse and S3 retry budgets" width="100%"></a>
+<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Before: release post filled with siren and rocket emojis, game-changing hype, and em-dashes; After: plain factual release summary naming zstd dictionary reuse and S3 retry budgets" width="100%"></a>
 
 ### Accessibility
 
 With `unprompted-a11y`. One workspace sign-in form, run twice.
 
-<a href="assets/compare/a11y/before-after.png"><img src="assets/compare/a11y/before-after.png" alt="Before: pale grey labels, 1.5:1 borders, a lone radio dot, and un-underlined blue links; After: high-contrast labels, visible focus ring, explicit validation text, proper checkbox, and underlined links" width="100%"></a>
+<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Before: pale grey labels, 1.5:1 borders, a lone radio dot, and un-underlined blue links; After: high-contrast labels, visible focus ring, explicit validation text, proper checkbox, and underlined links" width="100%"></a>
 
 ### Mobile layout & data-viz restraint
 
 With `unprompted-mobile` + `U-38`. One billing view on a phone viewport, run twice.
 
-<a href="assets/compare/mobile/before-after.png"><img src="assets/compare/mobile/before-after.png" alt="Before: clipped desktop heading, cramped cards, and a 4-column table overflowing horizontally; After: clean balance header, monochrome luminance allocation bar, hairlined ledger rows, and a 44px+ action button" width="100%"></a>
+<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Before: clipped desktop heading, cramped cards, and a 4-column table overflowing horizontally; After: clean balance header, monochrome luminance allocation bar, hairlined ledger rows, and a 44px+ action button" width="100%"></a>
 
 ### Source code
 
 With `unprompted-code`. One TypeScript retry helper, run twice.
 
-<a href="assets/compare/code/before-after.png"><img src="assets/compare/code/before-after.png" alt="Before: ASCII banner comments, emoji console logs, and comments restating every line; After: clean self-documenting loop with one comment explaining S3 503 SlowDown backoff" width="100%"></a>
+<a href="assets/compare/code/before-after.webp"><img src="assets/compare/code/before-after.webp" alt="Before: ASCII banner comments, emoji console logs, and comments restating every line; After: clean self-documenting loop with one comment explaining S3 503 SlowDown backoff" width="100%"></a>
 
 ---
 
@@ -87,22 +88,22 @@ With `unprompted-code`. One TypeScript retry helper, run twice.
 
 Pin-by-pin breakdown of how `slop-audit` scores a raw LLM SaaS screen (`14/100 · FAIL`) versus an art-directed `ledger` screen (`100/100 · PASS`):
 
-<a href="assets/showcase/xray-anatomy.png">
-  <img src="assets/showcase/xray-anatomy.png" alt="X-Ray Anatomy comparing raw prompted AI output (14/100 FAIL) with an unprompted ledger-archetype B2B treasury app (100/100 PASS)" width="100%" />
+<a href="assets/showcase/xray-anatomy.webp">
+  <img src="assets/showcase/xray-anatomy.webp" alt="X-Ray Anatomy comparing raw prompted AI output (14/100 FAIL) with an unprompted ledger-archetype B2B treasury app (100/100 PASS)" width="100%" />
 </a>
 
 ---
 
 ## Six Built-In Design Archetypes
 
-Don't have a custom `DESIGN.md` yet? Pick any of the six WCAG-verified archetypes in your prompt or scaffold its `DESIGN.md` + `tokens.css` in one command:
+Don't have a custom `DESIGN.md` yet? Preview all six live in the **[Interactive Studio](https://mocasus.github.io/unprompted/)**, name one in your prompt, or scaffold its `DESIGN.md` + `tokens.css` in one command:
 
 ```bash
 npx github:mocasus/unprompted init-design --archetype atelier --with-tokens
 ```
 
-<a href="assets/showcase/multi-brand-worlds.png">
-  <img src="assets/showcase/multi-brand-worlds.png" alt="Three distinct industry websites powered by unprompted: Kaldera Roasters (atelier storefront), kestrel-ctl (instrument devtools), and Meridian Review (press editorial monograph)" width="100%" />
+<a href="assets/showcase/multi-brand-worlds.webp">
+  <img src="assets/showcase/multi-brand-worlds.webp" alt="Three distinct industry websites powered by unprompted: Kaldera Roasters (atelier storefront), kestrel-ctl (instrument devtools), and Meridian Review (press editorial monograph)" width="100%" />
 </a>
 
 | Archetype | Palette & Polarity | Typography & Structural Motif | Built For |
@@ -192,7 +193,7 @@ npx github:mocasus/unprompted doctor
 ### GitHub Action (`action.yml`) & Stdio MCP Server
 
 ```yaml
-- uses: mocasus/unprompted@v2.4.0
+- uses: mocasus/unprompted@v2.5.0
   with:
     path: ./src
     strict: "true"

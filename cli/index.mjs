@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * unprompted v2.1.0 — Unified Interactive & Subcommand CLI
+ * /unprompted — Unified Interactive & Subcommand CLI
  * Run: npx github:mocasus/unprompted [subcommand]
  */
 
@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   ALL_SKILLS,
+  REPO_ROOT,
   SUPPORTED_AGENTS,
   detectInstalledAgents,
   installGlobal,
@@ -26,10 +27,14 @@ import { auditCssTokens, evaluatePair } from "../skills/unprompted-a11y/scripts/
 import { runDesignSpecCli, validateDesignMd } from "../skills/unprompted-direction/scripts/design-spec.mjs";
 import { startMcpStdioServer } from "../mcp/server.mjs";
 
+export const CLI_VERSION = JSON.parse(
+  fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf8")
+).version;
+
 function printBanner() {
   console.log(`
-  unprompted v2.1.0 — Rules, DESIGN.md & Verification Gates for AI Agents
-  ───────────────────────────────────────────────────────────────────────
+  /unprompted v${CLI_VERSION} — Rules, DESIGN.md & Verification Gates for AI Agents
+  ────────────────────────────────────────────────────────────────────────
 `.trimEnd());
 }
 
@@ -252,6 +257,11 @@ fi
     return;
   }
 
+  if (args.includes("-v") || args.includes("--version")) {
+    console.log(CLI_VERSION);
+    return;
+  }
+
   if (args.includes("-h") || args.includes("--help")) {
     printHelp();
     return;
@@ -305,7 +315,7 @@ fi
 
   if (updateMode && !targetDir && !globalMode) {
     const gActions = installGlobal({ agents, skills, dryRun });
-    console.log(`unprompted // UPDATED v2.1.0 across ${gActions.length} global skill paths.`);
+    console.log(`/unprompted: updated v${CLI_VERSION} across ${gActions.length} global skill paths.`);
     return;
   }
 
@@ -323,7 +333,7 @@ fi
     saveModeSetting({ mode: modeVal, globalMode, targetDir: targetDir || process.cwd(), dryRun });
   }
 
-  console.log(`unprompted // ${dryRun ? "DRY RUN" : "INSTALLED"} v2.1.0 (${globalMode ? "global" : path.resolve(targetDir)})`);
+  console.log(`/unprompted: ${dryRun ? "dry-run" : "installed"} v${CLI_VERSION} (${globalMode ? "global" : path.resolve(targetDir)})`);
   for (const act of actions) {
     console.log(`  [${act.type}] ${act.dest}`);
   }

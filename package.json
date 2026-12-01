@@ -1,6 +1,6 @@
 {
   "name": "unprompted-ai",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "Art-directed web design engine for AI coding agents: 6 WCAG-verified archetypes, 40 anti-slop rules, contrast solver, 22-rule CLI gate, and MCP server.",
   "type": "module",
   "license": "MIT",
@@ -9,7 +9,7 @@
     "type": "git",
     "url": "https://github.com/mocasus/unprompted.git"
   },
-  "homepage": "https://github.com/mocasus/unprompted#readme",
+  "homepage": "https://mocasus.github.io/unprompted/",
   "bugs": {
     "url": "https://github.com/mocasus/unprompted/issues"
   },
@@ -62,6 +62,7 @@
     "contrast": "node ./skills/unprompted-a11y/scripts/contrast-check.mjs",
     "design": "node ./skills/unprompted-direction/scripts/design-spec.mjs",
     "mcp": "node ./mcp/server.mjs",
+    "sync-versions": "node ./scripts/sync-versions.mjs",
     "test": "node ./test/run-tests.mjs"
   }
 }
