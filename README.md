@@ -14,6 +14,7 @@
 
 [Live Studio](https://mocasus.github.io/unprompted/) · [What is /unprompted?](#what-is-unprompted) · [Before & After](#before-and-after) · [X-Ray Anatomy](#x-ray-anatomy) · [6 Archetypes](#six-built-in-design-archetypes) · [CLI & MCP Gates](#automated-cli-ci--mcp-gates) · [Install](#install) · [Guide](GUIDE.md) · [Bahasa Indonesia](README.id.md)
 
+[![Stars](https://img.shields.io/github/stars/mocasus/unprompted?style=flat-square&color=1C1917&label=stars)](https://github.com/mocasus/unprompted/stargazers)
 [![Live Studio](https://img.shields.io/badge/studio-live_playground-A83E1F?style=flat-square)](https://mocasus.github.io/unprompted/)
 [![Release](https://img.shields.io/github/v/release/mocasus/unprompted?style=flat-square&color=1C1917&label=release)](https://github.com/mocasus/unprompted/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/mocasus/unprompted/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/mocasus/unprompted/actions/workflows/ci.yml)
@@ -33,54 +34,54 @@ Left unguided, almost every AI coding agent converges on the same statistical av
 **`/unprompted` is both a ruthless anti-slop filter and an active art-directed web design engine for AI coding agents.** It unites three layers that keep AI output unmistakably human-directed:
 
 1. **40 Anti-Slop Craft Rules (7 Progressive Skills)** — Strips out first-generation neon SaaS templates and second-generation LLM clichés across UI, copywriting, accessibility, mobile reflow, SVGs/charts, and source code, closing substantive turns with a mandatory `UNPROMPTED DELIVERY GATE`.
-2. **Flexible Visual Direction (`DESIGN.md` + 6 Built-In Industry Archetypes)** — Bring your own project `DESIGN.md`, extract one from an existing webpage, or pick one of **six WCAG-verified industry archetypes** (`atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`) so greenfield builds have real art direction out of the box without manual token setup.
-3. **Deterministic Verification Gates** — Zero-dependency Node.js tools (`slop-audit` 22-rule scanner, hue-preserving WCAG 2.2 `contrast-check` solver, Git pre-commit hook, composite GitHub Action, and a 4-tool Stdio MCP server).
+2. **Flexible Visual Direction (`DESIGN.md` + 6 Archetypes + Tailwind v4 / shadcn Exporters)** — Bring your own project `DESIGN.md`, extract one from an existing webpage, or scaffold any of **six WCAG-verified industry archetypes** (`atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`) directly into CSS custom properties, **Tailwind CSS v4 `@theme`**, or **shadcn/ui** theme tokens.
+3. **Deterministic Verification & Auto-Fix Gates** — Zero-dependency Node.js tools (`slop-audit` 25-rule scanner, deterministic `unprompted fix` auto-fixer, hue-preserving WCAG 2.2 `contrast-check` solver, Git pre-commit hook, composite GitHub Action, and a 5-tool Stdio MCP server).
 
 ---
 
 ## Before and after
 
-Every pair below runs the exact same brief twice so the difference is visible side by side. Click any image to inspect full resolution.
+Every pair below runs the exact same real-world product brief twice so the structural difference is visible side by side. Click any image to inspect full Retina resolution.
 
 ### UI
 
-With `unprompted-ui` + `unprompted-direction`. Clearing slop removes the visual noise; `DESIGN.md` (or a chosen archetype) supplies art direction, typography, and surface hierarchy.
+With `unprompted-ui` + `unprompted-direction`. Brief: *Managed NVMe PostgreSQL infrastructure service (`nusadb`)*.
 
-| **Before: without unprompted** | **After: unprompted + `DESIGN.md`** |
+| **Before: without unprompted** | **After: `/unprompted` + `DESIGN.md` (`ledger`)** |
 |:--|:--|
-| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Before: dark slate landing page with purple-pink neon gradients, glowing blur orbs, fake 0.0001ms terminal output, and three neon stat cards" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="After: full-bleed twilight oil-painting hero with clean geometric typography, plain navigation, and one calm install command bar" width="100%"></a> |
-| Unguided LLM output: neon purple gradients, glow blobs, fake terminal claims, and three identical stat boxes. | Slop cleared by `/unprompted`; twilight artwork, geometric display type, and calm focal hierarchy supplied by `DESIGN.md`. |
+| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Before: dark slate SaaS hero with purple-pink neon blur orbs, rainbow gradient heading, vague CTAs, and three fake 0.0001ms / 10,000% ROI stat cards" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="After: mineral-paper asymmetric split with synchronous failover headline, CLI provisioning bar, shared-hairline RPO metrics, monochrome IOPS bar, and replica RTT table" width="100%"></a> |
+| Unguided LLM output: neon purple gradients, glow orbs, rhetorical filler, vague buttons, and three invented stat cards. | Slop cleared by `/unprompted`; Swiss mineral polarity, asymmetric `7fr/5fr` topology sheet, and `tabular-nums` hierarchy supplied by `DESIGN.md`. |
 
 The two intermediate states show why filtering and visual direction each need the other:
 
 | **Partial: filter alone (no `DESIGN.md` or archetype)** | **Partial: `DESIGN.md` alone (no filter)** |
 |:--|:--|
-| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Partial: unprompted filter without DESIGN.md, clean dark developer layout with fake numbers and gradients removed" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Partial: DESIGN.md artwork and fonts applied without unprompted filter, still leaking hype slogans and 10,000% ROI cards" width="100%"></a> |
-| Every cliché and fake number is gone, leaving an honest neutral baseline (`DRAFT · NO DESIGN.MD`). | The artwork and font are present, yet without the filter the agent still pastes `10,000% ROI` stat boxes and hype slogans over it. |
+| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Partial: unprompted filter without DESIGN.md, clean neutral dark architectural baseline with regional replication table and zero fake metrics" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Partial: DESIGN.md mineral palette and font applied without unprompted filter, still leaking Supercharge slogans and 10,000% ROI shadow cards" width="100%"></a> |
+| Every cliché and fake number is gone, leaving an honest architectural baseline (`DRAFT · NO DESIGN.MD`). | The mineral palette and font are present, yet without the filter the agent still outputs *Supercharge* headlines and `10,000% ROI` cards. |
 
 ### Copywriting
 
-With `unprompted-copywriting`. One release announcement, run twice.
+With `unprompted-copywriting`. Brief: *`kestrel v3.4.0` release notes*.
 
-<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Before: release post filled with siren and rocket emojis, game-changing hype, and em-dashes; After: plain factual release summary naming zstd dictionary reuse and S3 retry budgets" width="100%"></a>
+<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Before: release announcement packed with rocket/sparkle emojis, 'isn't just a queue' antithesis, and 'Learn More' pill; After: mechanism-first release summary citing 2ms fsync batching reducing p99 latency from 18.4ms to 3.1ms" width="100%"></a>
 
 ### Accessibility
 
-With `unprompted-a11y`. One workspace sign-in form, run twice.
+With `unprompted-a11y`. Brief: *Production webhook registration form*.
 
-<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Before: pale grey labels, 1.5:1 borders, a lone radio dot, and un-underlined blue links; After: high-contrast labels, visible focus ring, explicit validation text, proper checkbox, and underlined links" width="100%"></a>
+<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Before: placeholder-only inputs with 2.1:1 contrast, red-border-only error, outline:none, and lone radio circle; After: explicit 15.8:1 labels, 2px offset focus-visible ring, inline TLS error text, proper checkbox, and underlined spec link" width="100%"></a>
 
 ### Mobile layout & data-viz restraint
 
-With `unprompted-mobile` + `U-38`. One billing view on a phone viewport, run twice.
+With `unprompted-mobile` + `U-38`. Brief: *Monthly cloud spend view at `375px` viewport width*.
 
-<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Before: clipped desktop heading, cramped cards, and a 4-column table overflowing horizontally; After: clean balance header, monochrome luminance allocation bar, hairlined ledger rows, and a 44px+ action button" width="100%"></a>
+<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Before: clipped heading, 4-hue neon donut ring, tiny 22px buttons, and overflowing 5-column desktop table; After: fluid Rp 18.444.000 header, monochrome luminance allocation bar, stacked ledger rows, and 46px invoice download button" width="100%"></a>
 
 ### Source code
 
-With `unprompted-code`. One TypeScript retry helper, run twice.
+With `unprompted-code`. Brief: *TypeScript HMAC-SHA256 webhook signature verifier*.
 
-<a href="assets/compare/code/before-after.webp"><img src="assets/compare/code/before-after.webp" alt="Before: ASCII banner comments, emoji console logs, and comments restating every line; After: clean self-documenting loop with one comment explaining S3 503 SlowDown backoff" width="100%"></a>
+<a href="assets/compare/code/before-after.webp"><img src="assets/compare/code/before-after.webp" alt="Before: ASCII section banner, emoji console logs, line-by-line narration comments, and timing-unsafe === check; After: clean verifyWebhookSignature using crypto.timingSafeEqual with one invariant why-comment" width="100%"></a>
 
 ---
 
@@ -100,6 +101,9 @@ Don't have a custom `DESIGN.md` yet? Preview all six live in the **[Interactive 
 
 ```bash
 npx github:mocasus/unprompted init-design --archetype atelier --with-tokens
+# Export directly as Tailwind CSS v4 @theme or shadcn/ui CSS variables:
+npx github:mocasus/unprompted init-design --archetype ledger --format tailwind
+npx github:mocasus/unprompted init-design --archetype press --format shadcn
 ```
 
 <a href="assets/showcase/multi-brand-worlds.webp">
@@ -172,12 +176,14 @@ npx skills add mocasus/unprompted
 Every verifier runs offline on stock Node.js `>= 20` with **zero npm dependencies**:
 
 ```bash
-# 1. 22-rule multi-domain Slop Linter (UI, SVGs, copy, a11y, mobile & code):
+# 1. 25-rule multi-domain Slop Linter + Deterministic Auto-Fixer:
 npx github:mocasus/unprompted audit ./src --strict
+npx github:mocasus/unprompted fix ./src --dry-run
+npx github:mocasus/unprompted fix ./src
 npx github:mocasus/unprompted audit ./src --gate
 
-# 2. Archetype Scaffolder, DESIGN.md Validator & Reference Extractor:
-npx github:mocasus/unprompted init-design --archetype ledger --with-tokens
+# 2. Archetype Scaffolder (CSS / Tailwind v4 / shadcn), Validator & Extractor:
+npx github:mocasus/unprompted init-design --archetype ledger --format shadcn
 npx github:mocasus/unprompted validate-design ./DESIGN.md
 npx github:mocasus/unprompted extract-design ./reference.html
 
@@ -190,10 +196,10 @@ npx github:mocasus/unprompted --update
 npx github:mocasus/unprompted doctor
 ```
 
-### GitHub Action (`action.yml`) & Stdio MCP Server
+### GitHub Action (`action.yml`) & 5-Tool Stdio MCP Server
 
 ```yaml
-- uses: mocasus/unprompted@v2.5.0
+- uses: mocasus/unprompted@v3.0.0
   with:
     path: ./src
     strict: "true"

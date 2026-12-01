@@ -1,6 +1,6 @@
 ---
 name: unprompted
-version: 2.5.0
+version: 3.0.0
 license: MIT
 description: >-
   Core anti-slop rulebook and Delivery Gate for AI coding agents. Stops generic

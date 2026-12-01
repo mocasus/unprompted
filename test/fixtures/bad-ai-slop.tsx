@@ -4,7 +4,7 @@
 export function BadAiSlopHero() {
   console.log("✨ Seamlessly rendering hero!");
   return (
-    <section className="relative overflow-hidden bg-slate-950 py-20 w-[920px]">
+    <section className="relative overflow-hidden bg-slate-950 py-20 w-[920px] h-screen">
       <div className="absolute -top-24 left-1/2 w-96 h-96 bg-purple-600 rounded-full blur-3xl opacity-30 pointer-events-none" />
 
       <div className="max-w-6xl mx-auto text-center px-6">
@@ -17,8 +17,10 @@ export function BadAiSlopHero() {
         </h1>
 
         <p className="mt-4 text-slate-300">
-          Lorem ipsum dolor sit amet — trusted by 50,000+ teams to unlock the power of 10,000% ROI.
+          In today's fast-paced world, Acme isn't just a tool — Lorem ipsum dolor sit amet trusted by 50,000+ teams for 10,000% ROI.
         </p>
+
+        <button className="px-5 py-2">Get Started</button>
 
         <img src="/hero-preview.png" alt="Dashboard" />
         <input placeholder="Enter work email" tabIndex={3} className="outline-none px-4 py-2" />

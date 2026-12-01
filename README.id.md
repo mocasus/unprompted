@@ -14,6 +14,7 @@
 
 [Live Studio](https://mocasus.github.io/unprompted/) · [Apa itu /unprompted?](#apa-itu-unprompted) · [Sebelum & Sesudah](#sebelum-dan-sesudah) · [Bedah X-Ray](#bedah-x-ray) · [6 Archetype](#enam-archetype-desain-siap-pakai) · [CLI & MCP Gates](#cli-github-action--mcp-gates) · [Instalasi](#instalasi) · [Panduan](GUIDE.md) · [English](README.md)
 
+[![Stars](https://img.shields.io/github/stars/mocasus/unprompted?style=flat-square&color=1C1917&label=stars)](https://github.com/mocasus/unprompted/stargazers)
 [![Live Studio](https://img.shields.io/badge/studio-live_playground-A83E1F?style=flat-square)](https://mocasus.github.io/unprompted/)
 [![Release](https://img.shields.io/github/v/release/mocasus/unprompted?style=flat-square&color=1C1917&label=release)](https://github.com/mocasus/unprompted/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/mocasus/unprompted/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/mocasus/unprompted/actions/workflows/ci.yml)
@@ -33,54 +34,54 @@ Tanpa arahan yang tegas, hampir semua AI coding agent jatuh ke pola rata-rata st
 **`/unprompted` menggabungkan filter anti-slop yang ketat dengan mesin pengarah desain web aktif (*Art-Directed Web Design Engine*) untuk AI coding agent.** Terdiri dari tiga lapisan yang saling melengkapi:
 
 1. **40 Aturan Craft Anti-Slop (7 Skill Modular)** — Menyapu klise SaaS ungu generasi pertama maupun klise pseudo-editorial generasi kedua pada UI, *copywriting*, aksesibilitas, *reflow* mobile, ikon SVG/grafik, dan komentar kode, ditutup dengan laporan wajib `UNPROMPTED DELIVERY GATE`.
-2. **Arah Visual Fleksibel (`DESIGN.md` + 6 Archetype Industri Siap Pakai)** — Gunakan `DESIGN.md` milik proyekmu sendiri, ekstrak otomatis dari web referensi, atau langsung pilih satu dari **enam archetype terverifikasi WCAG** (`atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`) tanpa perlu menyusun token dari nol.
-3. **Gerbang Verifikasi Deterministik** — Alat Node.js tanpa dependensi (`slop-audit` 22 aturan, penyaran hex kontras otomatis WCAG 2.2 `contrast-check`, Git `pre-commit` hook, GitHub Action, dan Stdio MCP server 4-tool).
+2. **Arah Visual Fleksibel (`DESIGN.md` + 6 Archetype + Eksportir Tailwind v4 & shadcn/ui)** — Gunakan `DESIGN.md` milik proyekmu sendiri, ekstrak otomatis dari web referensi, atau langsung scaffold satu dari **enam archetype terverifikasi WCAG** (`atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`) ke format CSS variabel, **Tailwind CSS v4 `@theme`**, atau **shadcn/ui**.
+3. **Gerbang Verifikasi & Auto-Fix Deterministik** — Alat Node.js tanpa dependensi (`slop-audit` 25 aturan, auto-fixer aman `unprompted fix`, penyaran hex kontras otomatis WCAG 2.2 `contrast-check`, Git `pre-commit` hook, GitHub Action, dan Stdio MCP server 5-tool).
 
 ---
 
 ## Sebelum dan sesudah
 
-Setiap pasang perbandingan di bawah menjalankan *brief* yang sama persis dua kali agar perbedaannya langsung terlihat berdampingan. Klik gambar mana pun untuk ukuran penuh.
+Setiap pasang perbandingan di bawah menjalankan *brief* produk dunia nyata yang sama persis dua kali agar perbedaan strukturnya langsung terlihat berdampingan. Klik gambar untuk resolusi Retina penuh.
 
 ### UI
 
-Dengan `unprompted-ui` + `unprompted-direction`. Filter membersihkan *slop*; `DESIGN.md` (atau archetype pilihanmu) memasok arah artistik, tipografi, dan hierarki permukaan.
+Dengan `unprompted-ui` + `unprompted-direction`. Brief: *Layanan database Managed NVMe PostgreSQL (`nusadb`)*.
 
-| **Sebelum: tanpa unprompted** | **Sesudah: unprompted + `DESIGN.md`** |
+| **Sebelum: tanpa unprompted** | **Sesudah: `/unprompted` + `DESIGN.md` (`ledger`)** |
 |:--|:--|
-| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Sebelum: halaman gelap dengan gradasi neon ungu-pink, bola blur bercahaya, terminal palsu 0.0001ms, dan tiga kotak statistik neon" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="Sesudah: hero lukisan lanskap senja full-bleed dengan tipografi geometris bersih, navigasi jujur, dan satu bilah perintah instalasi" width="100%"></a> |
-| Keluaran AI tanpa panduan: gradasi ungu-pink neon, bola cahaya blur, terminal karangan, dan tiga kotak seragam. | *Slop* dibersihkan oleh `/unprompted`; lukisan senja, tipografi geometris bersih, dan fokus tenang dipandu oleh `DESIGN.md`. |
+| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Sebelum: halaman SaaS gelap dengan bola blur ungu-pink neon, judul gradasi pelangi, tombol generik, dan tiga kartu statistik karangan 0.0001ms / 10,000% ROI" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="Sesudah: layout asimetris kertas mineral dengan headline failover sinkron, bilah perintah CLI, metrik RPO hairline, bar IOPS monokrom, dan tabel RTT replika" width="100%"></a> |
+| Keluaran AI tanpa panduan: gradasi ungu-pink neon, bola cahaya blur, kalimat bombastis, dan tiga kotak statistik karangan. | *Slop* dibersihkan oleh `/unprompted`; nuansa kertas mineral, panel topologi asimetris `7fr/5fr`, dan hierarki `tabular-nums` dipandu oleh `DESIGN.md`. |
 
 Dua kondisi parsial berikut memperlihatkan mengapa filter dan arah desain saling membutuhkan:
 
 | **Parsial: filter saja (tanpa `DESIGN.md` / archetype)** | **Parsial: `DESIGN.md` saja (tanpa filter)** |
 |:--|:--|
-| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Parsial: filter unprompted tanpa DESIGN.md menghasilkan layout gelap netral tanpa angka palsu maupun gradasi" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Parsial: lukisan dan font DESIGN.md diterapkan tanpa filter unprompted, masih bocor slogan bombastis dan kotak 10,000% ROI" width="100%"></a> |
-| Semua klise dan angka palsu hilang, menyisakan tata letak netral jujur (`DRAFT · NO DESIGN.MD`). | Lukisan latar dan font sudah masuk, tetapi tanpa filter AI tetap menempelkan kotak `10,000% ROI` dan kalimat hiperbola di atasnya. |
+| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Parsial: filter unprompted tanpa DESIGN.md menghasilkan baseline gelap arsitektural jujur dengan tabel replikasi regional tanpa angka palsu" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Parsial: palet mineral dan font DESIGN.md diterapkan tanpa filter unprompted, masih bocor slogan Supercharge dan kartu 10,000% ROI" width="100%"></a> |
+| Semua klise dan angka palsu hilang, menyisakan tata letak netral jujur (`DRAFT · NO DESIGN.MD`). | Palet mineral dan font sudah masuk, tetapi tanpa filter AI tetap menempelkan judul *Supercharge* dan kotak `10,000% ROI`. |
 
 ### Copywriting
 
-Dengan `unprompted-copywriting`. Satu pengumuman rilis, dijalankan dua kali.
+Dengan `unprompted-copywriting`. Brief: *Catatan rilis `kestrel v3.4.0`*.
 
-<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Sebelum: rilis penuh emoji sirine dan roket serta kalimat bombastis; Sesudah: pengumuman rilis lugas yang merinci kamus zstd dan retry S3" width="100%"></a>
+<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Sebelum: pengumuman rilis penuh emoji roket/kilau, klise 'isn't just a queue', dan tombol 'Learn More'; Sesudah: ringkasan teknis lugas menyebutkan batching fsync 2ms yang memangkas latensi p99 dari 18.4ms ke 3.1ms" width="100%"></a>
 
 ### Aksesibilitas
 
-Dengan `unprompted-a11y`. Satu formulir masuk workspace, dijalankan dua kali.
+Dengan `unprompted-a11y`. Brief: *Formulir pendaftaran endpoint webhook produksi*.
 
-<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Sebelum: label abu pucat, border tipis 1.5:1, tombol radio tunggal, dan tautan biru tanpa garis bawah; Sesudah: label tajam 15:1+, focus ring jelas, pesan validasi eksplisit, checkbox, dan tautan bergaris bawah" width="100%"></a>
+<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Sebelum: input tanpa label hanya mengandalkan placeholder kontras 2.1:1, border merah tanpa teks error, outline:none, dan tombol radio tunggal; Sesudah: label tajam 15.8:1, focus-visible ring 2px, pesan error TLS eksplisit, checkbox, dan tautan bergaris bawah" width="100%"></a>
 
 ### Layout mobile & disiplin visualisasi data
 
-Dengan `unprompted-mobile` + `U-38`. Satu tampilan tagihan ponsel, dijalankan dua kali.
+Dengan `unprompted-mobile` + `U-38`. Brief: *Pemantau tagihan bulanan cloud pada layar ponsel `375px`*.
 
-<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Sebelum: judul terpotong, kartu sempit warna-warni, dan tabel 4 kolom meluber ke samping; Sesudah: ringkasan saldo bersih, batang alokasi monokrom, baris ledger hairline, dan tombol utama 44px+" width="100%"></a>
+<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Sebelum: judul terpotong, cincin donat neon 4 warna, tombol sempit 22px, dan tabel desktop 5 kolom meluber; Sesudah: ringkasan Rp 18.444.000 proporsional, batang alokasi monokrom, baris ledger bertumpuk, dan tombol unduh faktur 46px" width="100%"></a>
 
 ### Kode sumber
 
-Dengan `unprompted-code`. Satu fungsi *retry* TypeScript, dijalankan dua kali.
+Dengan `unprompted-code`. Brief: *Verifikator signature webhook HMAC-SHA256 di TypeScript*.
 
-<a href="assets/compare/code/before-after.webp"><img src="assets/compare/code/before-after.webp" alt="Sebelum: komentar pembatas ASCII, log penuh emoji, dan komentar pengulang baris; Sesudah: kode bersih dengan satu komentar teknis alasan backoff S3 503 SlowDown" width="100%"></a>
+<a href="assets/compare/code/before-after.webp"><img src="assets/compare/code/before-after.webp" alt="Sebelum: komentar pembatas ASCII, log penuh emoji, komentar pengulang baris kode, dan perbandingan === tidak aman; Sesudah: fungsi verifyWebhookSignature bersih memakai crypto.timingSafeEqual dengan satu komentar invariant" width="100%"></a>
 
 ---
 
@@ -100,6 +101,9 @@ Belum punya `DESIGN.md` khusus? Coba langsung keenamnya di **[Live Interactive S
 
 ```bash
 npx github:mocasus/unprompted init-design --archetype atelier --with-tokens
+# Ekspor langsung sebagai Tailwind CSS v4 @theme atau variabel shadcn/ui:
+npx github:mocasus/unprompted init-design --archetype ledger --format tailwind
+npx github:mocasus/unprompted init-design --archetype press --format shadcn
 ```
 
 <a href="assets/showcase/multi-brand-worlds.webp">
@@ -149,12 +153,14 @@ npx skills add mocasus/unprompted
 ## CLI, GitHub Action & MCP Gates
 
 ```bash
-# 1. 22 aturan Slop Linter lintas-domain (UI, SVG, copy, a11y, mobile & kode sumber):
+# 1. 25 aturan Slop Linter lintas-domain + Deterministic Auto-Fixer:
 npx github:mocasus/unprompted audit ./src --strict
+npx github:mocasus/unprompted fix ./src --dry-run
+npx github:mocasus/unprompted fix ./src
 npx github:mocasus/unprompted audit ./src --gate
 
-# 2. Scaffolder Archetype, Validator DESIGN.md & Ekstraktor Referensi:
-npx github:mocasus/unprompted init-design --archetype ledger --with-tokens
+# 2. Scaffolder Archetype (CSS / Tailwind v4 / shadcn), Validator & Ekstraktor:
+npx github:mocasus/unprompted init-design --archetype ledger --format shadcn
 npx github:mocasus/unprompted validate-design ./DESIGN.md
 npx github:mocasus/unprompted extract-design ./referensi.html
 
@@ -168,7 +174,7 @@ npx github:mocasus/unprompted doctor
 ```
 
 ```yaml
-- uses: mocasus/unprompted@v2.5.0
+- uses: mocasus/unprompted@v3.0.0
   with:
     path: ./src
     strict: "true"

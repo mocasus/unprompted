@@ -1,19 +1,32 @@
 {
   "name": "unprompted",
   "displayName": "unprompted",
-  "version": "2.5.0",
+  "version": "3.0.0",
   "description": "Unprompted: Anti-Slop Rules, DESIGN.md Direction, CLI Gates & MCP Server for AI Coding Agents.",
   "author": {
     "name": "mocasus"
   },
   "repository": "https://github.com/mocasus/unprompted",
   "license": "MIT",
-  "keywords": ["anti-slop", "design-rules", "copywriting", "agent-skills", "ui", "accessibility", "mobile", "mcp"],
-  "skills": ["./skills/"],
+  "keywords": [
+    "anti-slop",
+    "design-rules",
+    "copywriting",
+    "agent-skills",
+    "ui",
+    "accessibility",
+    "mobile",
+    "mcp"
+  ],
+  "skills": [
+    "./skills/"
+  ],
   "mcpServers": {
     "unprompted": {
       "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.mjs"],
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/server.mjs"
+      ],
       "env": {}
     }
   }

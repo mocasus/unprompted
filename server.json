@@ -8,13 +8,13 @@
     "source": "github"
   },
   "version_detail": {
-    "version": "2.5.0"
+    "version": "3.0.0"
   },
   "packages": [
     {
       "registry_name": "npm",
       "name": "unprompted-ai",
-      "version": "2.5.0",
+      "version": "3.0.0",
       "runtime": "node",
       "package_arguments": [
         {

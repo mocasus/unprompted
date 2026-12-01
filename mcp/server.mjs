@@ -14,8 +14,10 @@ import { fileURLToPath } from "node:url";
 import {
   auditFileContent,
   computeScore,
+  fixFileContent,
   formatDeliveryGate,
-  runAudit
+  runAudit,
+  runFix
 } from "../skills/unprompted/scripts/slop-audit.mjs";
 import { auditCssTokens, evaluatePair } from "../skills/unprompted-a11y/scripts/contrast-check.mjs";
 import {
@@ -37,7 +39,7 @@ export const MCP_TOOLS = [
   {
     name: "unprompted_audit",
     description:
-      "Scan frontend/code files or an inline code snippet across 22 anti-slop rules (UI, SVGs, copywriting, accessibility, mobile reflow, and code hygiene) and return diagnostics plus the UNPROMPTED DELIVERY GATE verdict.",
+      "Scan frontend/code files or an inline code snippet across 25 anti-slop rules (UI, SVGs, copywriting, accessibility, mobile reflow, and code hygiene) and return diagnostics plus the UNPROMPTED DELIVERY GATE verdict.",
     inputSchema: {
       type: "object",
       properties: {
@@ -90,7 +92,7 @@ export const MCP_TOOLS = [
   {
     name: "unprompted_init_design",
     description:
-      "Generate a contrast-verified DESIGN.md specification and matching tokens.css from a curated archetype preset.",
+      "Generate a contrast-verified DESIGN.md specification and matching CSS, Tailwind v4 (@theme), or shadcn/ui theme tokens from a curated archetype preset.",
     inputSchema: {
       type: "object",
       properties: {
@@ -100,8 +102,40 @@ export const MCP_TOOLS = [
           enum: Object.keys(DESIGN_PRESETS),
           description: "Aesthetic preset archetype."
         },
-        outDir: { type: "string", description: "Optional directory to write DESIGN.md and tokens.css." },
+        format: {
+          type: "string",
+          enum: ["css", "tailwind", "shadcn"],
+          description: "Token output format: plain CSS variables ('css'), Tailwind v4 @theme ('tailwind'), or shadcn/ui variables ('shadcn')."
+        },
+        outDir: { type: "string", description: "Optional directory to write DESIGN.md and theme tokens." },
         writeFiles: { type: "boolean", description: "If true and outDir is set, write files to disk." }
+      }
+    }
+  },
+  {
+    name: "unprompted_fix",
+    description:
+      "Deterministically auto-fix safe anti-slop issues (ASCII banner comments, emoji log prefixes, transition-all, hover:scale-105, missing focus-visible on outline-none, and 100vh -> 100dvh) in an inline snippet or files on disk.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        paths: {
+          type: "array",
+          items: { type: "string" },
+          description: "File or directory paths on disk to auto-fix."
+        },
+        code: {
+          type: "string",
+          description: "Optional inline code snippet to transform and return without touching disk."
+        },
+        filename: {
+          type: "string",
+          description: "Virtual filename when transforming inline `code` (e.g. 'Hero.tsx')."
+        },
+        dryRun: {
+          type: "boolean",
+          description: "Preview planned file modifications on disk without writing."
+        }
       }
     }
   }
@@ -164,17 +198,19 @@ export function handleToolCall(name, args = {}) {
   }
 
   if (name === "unprompted_init_design") {
-    const presetKey = args.preset || "editorial-paper";
+    const presetKey = args.preset || "atelier";
     const projectName = args.projectName || "Project";
+    const format = args.format || "css";
     const designMd = renderDesignMd({ projectName, presetKey });
-    const tokensCss = renderTokensCssFromPreset(presetKey);
+    const tokensCss = renderTokensCssFromPreset(presetKey, { format });
     const written = [];
 
     if (args.writeFiles && args.outDir) {
       const dir = path.resolve(args.outDir);
       fs.mkdirSync(dir, { recursive: true });
       const dPath = path.join(dir, "DESIGN.md");
-      const tPath = path.join(dir, "tokens.css");
+      const tokenFile = format === "shadcn" ? "shadcn-theme.css" : format === "tailwind" ? "tailwind-theme.css" : "tokens.css";
+      const tPath = path.join(dir, tokenFile);
       fs.writeFileSync(dPath, designMd, "utf8");
       fs.writeFileSync(tPath, tokensCss, "utf8");
       written.push(dPath, tPath);
@@ -184,9 +220,24 @@ export function handleToolCall(name, args = {}) {
       content: [
         {
           type: "text",
-          text: JSON.stringify({ preset: presetKey, written, designMd, tokensCss }, null, 2)
+          text: JSON.stringify({ preset: presetKey, format, written, designMd, tokensCss }, null, 2)
         }
       ]
+    };
+  }
+
+  if (name === "unprompted_fix") {
+    if (typeof args.code === "string") {
+      const virtualFile = args.filename || "snippet.tsx";
+      const fixed = fixFileContent(virtualFile, args.code);
+      return {
+        content: [{ type: "text", text: JSON.stringify(fixed, null, 2) }]
+      };
+    }
+    const targets = Array.isArray(args.paths) && args.paths.length > 0 ? args.paths : ["."];
+    const summary = runFix(targets, { dryRun: Boolean(args.dryRun) });
+    return {
+      content: [{ type: "text", text: JSON.stringify(summary, null, 2) }]
     };
   }
 

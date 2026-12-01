@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * unprompted — Multi-Domain AI Slop Linter (slop-audit.mjs v2.1.0)
- * 20 zero-dependency rules across UI, Copywriting, Accessibility, Mobile, and Code.
+ * /unprompted — Multi-Domain AI Slop Linter & Deterministic Auto-Fixer
+ * 25 zero-dependency rules across UI, SVGs, Copywriting, Accessibility, Mobile, and Code.
  * Repository: https://github.com/mocasus/unprompted
  */
 
@@ -76,14 +76,15 @@ const PLACEHOLDER_SLOP = [
 
 function printHelp() {
   console.log(`
-unprompted // slop-audit v2.1.0
-20-rule zero-dependency scanner across UI, Copywriting, Accessibility, Mobile, and Code.
+/unprompted — slop-audit (25-rule scanner & deterministic auto-fixer)
 
 Usage:
   node slop-audit.mjs [paths...] [options]
 
 Options:
   --domain <name>  Filter domain: all | ui | copy | a11y | mobile | code (default: all)
+  --fix            Deterministically auto-fix safe CSS, accessibility, and comment slop in-place
+  --dry-run        Preview --fix changes without modifying files on disk
   --gate           Output compact UNPROMPTED DELIVERY GATE verification block
   --json           Output machine-readable JSON diagnostics
   --strict         Exit with code 1 on warnings as well as errors
@@ -392,6 +393,38 @@ export function auditFileContent(filePath, content, { domain = "all" } = {}) {
           suggestion: "Cite only verified numbers and write plain human labels instead of `CATEGORY // TAG`."
         });
       }
+
+      // 23. SLOP-CPY-005 (U-27): LLM rhetorical antithesis & throat-clearing prose clichés
+      if (
+        /\b(?:isn['’]t just a|is not just a|more than just a|in today['’]s fast-paced|whether you['’]re a startup or|take your [a-z\s]{2,24} to the next level)\b/i.test(line)
+      ) {
+        findings.push({
+          ruleId: "SLOP-CPY-005",
+          coreRule: "U-27",
+          domain: "copy",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "LLM rhetorical cadence cliché ('isn't just a...', 'in today's fast-paced...') detected.",
+          suggestion: "Cut rhetorical warm-ups; state what the software does directly in the first clause."
+        });
+      }
+
+      // 24. SLOP-CPY-006 (U-26): Vague generic CTA microcopy inside links or buttons
+      if (
+        /<(?:a|button)\b[^>]*>\s*(?:get started(?:\s+for\s+free|\s+free)?|learn more|click here)\s*<\/(?:a|button)>/i.test(line)
+      ) {
+        findings.push({
+          ruleId: "SLOP-CPY-006",
+          coreRule: "U-26",
+          domain: "copy",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "Generic vague CTA microcopy ('Get Started' / 'Learn More' / 'Click Here') detected.",
+          suggestion: "Use concrete verb-object outcomes ('Provision cluster', 'Read wire protocol', 'Export .csv')."
+        });
+      }
     }
 
     // =========================================================================
@@ -484,6 +517,23 @@ export function auditFileContent(filePath, content, { domain = "all" } = {}) {
           line: lineNum,
           message: "Unprefixed fixed width >= 500px risks horizontal overflow on 320px–430px phones.",
           suggestion: "Use `w-full max-w-[...]` or scope wide fixed widths behind `md:` / `lg:` breakpoints."
+        });
+      }
+
+      // 25. SLOP-MOB-002 (U-24): Rigid 100vh / h-screen clipping trap on mobile browsers
+      if (
+        !/\b100dvh\b|\b(?:h|min-h)-dvh\b/.test(content) &&
+        (/(?<![a-z]:)\bh-screen\b/.test(line) || /\b(?:min-)?height:\s*100vh\b/i.test(line))
+      ) {
+        findings.push({
+          ruleId: "SLOP-MOB-002",
+          coreRule: "U-24",
+          domain: "mobile",
+          severity: "WARN",
+          file: filePath,
+          line: lineNum,
+          message: "`100vh` / `h-screen` ignores mobile browser address bars and clips bottom actions.",
+          suggestion: "Prefer `min-h-dvh` (`100dvh`) so full-height shells adapt to dynamic mobile viewport chrome."
         });
       }
     }
@@ -624,10 +674,183 @@ export function runAudit(targetPaths, { domain = "all" } = {}) {
   };
 }
 
+export function fixFileContent(filePath, content) {
+  const ext = path.extname(filePath).toLowerCase();
+  const isUiFile = UI_EXTENSIONS.has(ext);
+  const isCodeFile = CODE_EXTENSIONS.has(ext);
+  const hasFocusVisible = /focus-visible:|focus:ring|:focus-visible/.test(content);
+
+  const lines = content.split(/\r?\n/);
+  const lineEnding = content.includes("\r\n") ? "\r\n" : "\n";
+  const outLines = [];
+  const appliedRules = new Set();
+  let changesCount = 0;
+
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+
+    // 1. Strip 3-line ASCII section-banner blocks (`// =====` + `// TITLE` + `// =====`)
+    if (isCodeFile && /^\s*(?:\/\/|#)\s*[=*~-]{12,}\s*$/.test(line)) {
+      const mid = lines[i + 1] || "";
+      const bot = lines[i + 2] || "";
+      if (/^\s*(?:\/\/|#)\s*[^a-z\r\n]*[A-Z]{3,}/.test(mid) && /^\s*(?:\/\/|#)\s*[=*~-]{12,}\s*$/.test(bot)) {
+        appliedRules.add("SLOP-COD-001");
+        changesCount++;
+        i += 2;
+        continue;
+      }
+      appliedRules.add("SLOP-COD-001");
+      changesCount++;
+      continue;
+    }
+
+    const beforeLine = line;
+
+    // 2. Strip decorative AI emoji crutches in log calls & UI markup lines
+    if (/[✨🚀⚡🔥🎉💡🎯]/.test(line)) {
+      const cleaned = line.replace(/[✨🚀⚡🔥🎉💡🎯]\s*/g, "");
+      if (cleaned !== line) {
+        line = cleaned;
+        appliedRules.add(isUiFile ? "SLOP-CPY-002" : "SLOP-COD-002");
+      }
+    }
+
+    if (isUiFile) {
+      // 3. Replace transition-all / transition: all with explicit safe transitions
+      if (/\btransition-all\b/.test(line)) {
+        line = line.replace(/\btransition-all\b/g, "transition-colors");
+        appliedRules.add("SLOP-MOT-001");
+      }
+      if (/transition:\s*all\b/i.test(line)) {
+        line = line.replace(
+          /transition:\s*all(\s+[^;}"']+)?/gi,
+          (_, timing = " 150ms ease") =>
+            `transition: background-color${timing}, border-color${timing}, color${timing}, opacity${timing}`
+        );
+        appliedRules.add("SLOP-MOT-001");
+      }
+
+      // 4. Remove rubbery card hover scale utilities
+      if (/\bhover:scale-(?:105|110|115|125)\b/.test(line)) {
+        line = line.replace(/\s*\bhover:scale-(?:105|110|115|125)\b/g, "");
+        appliedRules.add("SLOP-MOT-002");
+      }
+
+      // 5. Add explicit focus-visible replacement when bare outline-none is used
+      if (!hasFocusVisible && /\boutline-none\b/.test(line) && !/focus-visible:/.test(line)) {
+        line = line.replace(
+          /\boutline-none\b/g,
+          "outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+        );
+        appliedRules.add("SLOP-A11Y-001");
+      }
+
+      // 6. Upgrade h-screen / 100vh to dynamic viewport height (dvh)
+      if (/(?<![a-z]:)\bh-screen\b/.test(line)) {
+        line = line.replace(/(?<![a-z]:)\bh-screen\b/g, "min-h-dvh");
+        appliedRules.add("SLOP-MOB-002");
+      }
+      if (/\bheight:\s*100vh\b/i.test(line)) {
+        line = line.replace(/\bheight:\s*100vh\b/gi, "min-height: 100dvh");
+        appliedRules.add("SLOP-MOB-002");
+      }
+    }
+
+    if (line !== beforeLine) changesCount++;
+    outLines.push(line);
+  }
+
+  const output = outLines.join(lineEnding);
+  return {
+    changed: output !== content,
+    changesCount,
+    appliedRules: [...appliedRules],
+    output
+  };
+}
+
+export function runFix(targetPaths, { dryRun = false } = {}) {
+  const uniqueFiles = new Set();
+  for (const target of targetPaths) {
+    const resolved = path.resolve(target);
+    if (!fs.existsSync(resolved)) {
+      throw new Error(`Target path does not exist: ${target}`);
+    }
+    const isFile = fs.statSync(resolved).isFile();
+    for (const file of collectFiles(resolved, isFile, true)) {
+      uniqueFiles.add(file);
+    }
+  }
+
+  const modifiedFiles = [];
+  let totalChanges = 0;
+
+  for (const file of uniqueFiles) {
+    const original = fs.readFileSync(file, "utf8");
+    const res = fixFileContent(file, original);
+    if (res.changed) {
+      if (!dryRun) {
+        fs.writeFileSync(file, res.output, "utf8");
+      }
+      totalChanges += res.changesCount;
+      modifiedFiles.push({
+        file,
+        changesCount: res.changesCount,
+        appliedRules: res.appliedRules
+      });
+    }
+  }
+
+  return {
+    filesScanned: uniqueFiles.size,
+    filesModified: modifiedFiles.length,
+    totalChanges,
+    dryRun,
+    modifiedFiles
+  };
+}
+
+export function runFixCli(args) {
+  const dryRun = args.includes("--dry-run");
+  const jsonMode = args.includes("--json");
+  const paths = args.filter((a) => !a.startsWith("-"));
+  const targets = paths.length > 0 ? paths : ["."];
+
+  const summary = runFix(targets, { dryRun });
+  if (jsonMode) {
+    console.log(
+      JSON.stringify(
+        {
+          ...summary,
+          modifiedFiles: summary.modifiedFiles.map((m) => ({
+            ...m,
+            file: path.relative(process.cwd(), m.file).replace(/\\/g, "/")
+          }))
+        },
+        null,
+        2
+      )
+    );
+    return 0;
+  }
+
+  const modeLabel = dryRun ? "DRY RUN (no files written)" : "APPLIED";
+  console.log(`/unprompted fix — ${modeLabel}: ${summary.totalChanges} fix(es) across ${summary.filesModified}/${summary.filesScanned} file(s).`);
+  for (const item of summary.modifiedFiles) {
+    const rel = path.relative(process.cwd(), item.file).replace(/\\/g, "/");
+    console.log(`  [fixed] ${rel} (${item.changesCount} change(s): ${item.appliedRules.join(", ")})`);
+  }
+  return 0;
+}
+
 export function runAuditCli(args) {
   if (args.includes("-h") || args.includes("--help")) {
     printHelp();
     return 0;
+  }
+
+  if (args.includes("--fix")) {
+    return runFixCli(args);
   }
 
   const jsonMode = args.includes("--json");

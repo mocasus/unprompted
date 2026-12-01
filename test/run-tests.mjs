@@ -6,12 +6,13 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { auditFileContent, formatDeliveryGate, runAudit } from "../skills/unprompted/scripts/slop-audit.mjs";
+import { auditFileContent, fixFileContent, formatDeliveryGate, runAudit } from "../skills/unprompted/scripts/slop-audit.mjs";
 import { auditCssTokens, evaluatePair } from "../skills/unprompted-a11y/scripts/contrast-check.mjs";
 import {
   DESIGN_PRESETS,
   extractSpecFromSource,
   renderDesignMd,
+  renderTokensCssFromPreset,
   validateDesignMd
 } from "../skills/unprompted-direction/scripts/design-spec.mjs";
 import { MCP_TOOLS, processJsonRpcMessage } from "../mcp/server.mjs";
@@ -148,13 +149,13 @@ test("Reference HTML patterns and clean TSX fixture score 100/100 (Grade A) and 
   assert.match(gate, /Verdict\s*:\s*PASS/);
 });
 
-test("Bad AI slop TSX fixture triggers all 20 rule IDs across UI, Copy, A11y, Mobile, and Code", () => {
+test("Bad AI slop TSX fixture triggers all 25 rule IDs and deterministic auto-fixer cleans safe defects", () => {
   const badPath = path.join(REPO_ROOT, "test", "fixtures", "bad-ai-slop.tsx");
   const report = runAudit([badPath]);
   assert.equal(report.grade, "F");
 
   const rulesTriggered = new Set(report.findings.map((f) => f.ruleId));
-  const allTwentyRules = [
+  const allTwentyFiveRules = [
     "SLOP-COL-001",
     "SLOP-COL-002",
     "SLOP-COL-003",
@@ -168,19 +169,48 @@ test("Bad AI slop TSX fixture triggers all 20 rule IDs across UI, Copy, A11y, Mo
     "SLOP-CPY-002",
     "SLOP-CPY-003",
     "SLOP-CPY-004",
+    "SLOP-CPY-005",
+    "SLOP-CPY-006",
     "SLOP-A11Y-001",
     "SLOP-A11Y-002",
     "SLOP-A11Y-003",
     "SLOP-VIT-001",
     "SLOP-MOB-001",
+    "SLOP-MOB-002",
     "SLOP-COD-001",
     "SLOP-COD-002",
     "SLOP-SVG-001",
     "SLOP-SVG-002"
   ];
 
-  for (const expectedRule of allTwentyRules) {
+  for (const expectedRule of allTwentyFiveRules) {
     assert.ok(rulesTriggered.has(expectedRule), `Expected rule ${expectedRule} to trigger`);
+  }
+
+  const rawSource = fs.readFileSync(badPath, "utf8");
+  const fixedRes = fixFileContent(badPath, rawSource);
+  assert.equal(fixedRes.changed, true);
+  assert.ok(fixedRes.changesCount >= 6);
+  const postFixFindings = auditFileContent(badPath, fixedRes.output);
+  const postFixRuleIds = new Set(postFixFindings.map((f) => f.ruleId));
+  assert.ok(!postFixRuleIds.has("SLOP-COD-001"));
+  assert.ok(!postFixRuleIds.has("SLOP-COD-002"));
+  assert.ok(!postFixRuleIds.has("SLOP-MOT-001"));
+  assert.ok(!postFixRuleIds.has("SLOP-MOT-002"));
+  assert.ok(!postFixRuleIds.has("SLOP-A11Y-001"));
+  assert.ok(!postFixRuleIds.has("SLOP-MOB-002"));
+});
+
+test("Tailwind v4 @theme and shadcn/ui token exporters render valid tokens for all 6 archetypes", () => {
+  for (const key of ["atelier", "ledger", "press", "instrument", "nordic", "brutalist"]) {
+    const tw = renderTokensCssFromPreset(key, { format: "tailwind" });
+    assert.match(tw, /@import "tailwindcss";/);
+    assert.match(tw, /@theme\s*\{/);
+    assert.match(tw, /--color-canvas:\s*#[0-9a-f]{6};/i);
+
+    const shad = renderTokensCssFromPreset(key, { format: "shadcn" });
+    assert.match(shad, /--background:\s*#[0-9a-f]{6};/i);
+    assert.match(shad, /--primary-foreground:\s*#[0-9a-f]{6};/i);
   }
 });
 
@@ -212,8 +242,8 @@ test("Per-element JSX <Sparkles /> and mixed labeled/unlabeled <input> detection
   assert.equal(labelHits[0].line, 10);
 });
 
-test("Zero-dependency Stdio MCP server handles initialize, tools/list, and tools/call over JSON-RPC", () => {
-  assert.equal(MCP_TOOLS.length, 4);
+test("Zero-dependency 5-tool Stdio MCP server handles initialize, tools/list, and tools/call over JSON-RPC", () => {
+  assert.equal(MCP_TOOLS.length, 5);
 
   const initRes = processJsonRpcMessage({
     jsonrpc: "2.0",
@@ -224,7 +254,24 @@ test("Zero-dependency Stdio MCP server handles initialize, tools/list, and tools
   assert.equal(initRes.result.serverInfo.name, "unprompted-mcp");
 
   const listRes = processJsonRpcMessage({ jsonrpc: "2.0", id: 2, method: "tools/list" });
-  assert.equal(listRes.result.tools.length, 4);
+  assert.equal(listRes.result.tools.length, 5);
+
+  const fixRes = processJsonRpcMessage({
+    jsonrpc: "2.0",
+    id: 25,
+    method: "tools/call",
+    params: {
+      name: "unprompted_fix",
+      arguments: {
+        filename: "Card.tsx",
+        code: `<div className="transition-all hover:scale-105 h-screen">🚀 Ready</div>`
+      }
+    }
+  });
+  const parsedFix = JSON.parse(fixRes.result.content[0].text);
+  assert.equal(parsedFix.changed, true);
+  assert.match(parsedFix.output, /transition-colors/);
+  assert.match(parsedFix.output, /min-h-dvh/);
 
   const callRes = processJsonRpcMessage({
     jsonrpc: "2.0",

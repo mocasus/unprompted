@@ -22,7 +22,7 @@ import {
   removeInstallation,
   saveModeSetting
 } from "../scripts/install.mjs";
-import { runAuditCli } from "../skills/unprompted/scripts/slop-audit.mjs";
+import { runAuditCli, runFixCli } from "../skills/unprompted/scripts/slop-audit.mjs";
 import { auditCssTokens, evaluatePair } from "../skills/unprompted-a11y/scripts/contrast-check.mjs";
 import { runDesignSpecCli, validateDesignMd } from "../skills/unprompted-direction/scripts/design-spec.mjs";
 import { startMcpStdioServer } from "../mcp/server.mjs";
@@ -43,14 +43,15 @@ function printHelp() {
   console.log(`
   Subcommands:
     (no args)                      Interactive setup wizard
-    audit [paths...] [--strict]    Run 20-rule slop linter (UI, copy, a11y, mobile, code)
-    init-design [--preset <name>]  Scaffold contrast-verified DESIGN.md (+ --with-tokens)
+    audit [paths...] [--strict]    Run 25-rule slop linter (UI, SVGs, copy, a11y, mobile, code)
+    fix [paths...] [--dry-run]     Deterministically auto-fix safe CSS, a11y & comment slop
+    init-design [--archetype <id>] Scaffold DESIGN.md (+ --with-tokens / --format tailwind|shadcn)
     validate-design [path]         Validate DESIGN.md sections & WCAG 2.2 contrast
     extract-design <file-or-url>   Extract measured DESIGN.md from HTML/CSS or live URL
     contrast --fg <hex> --bg <hex> Check WCAG 2.2 contrast & solve nearest accessible hex
     init-hook [--target <dir>]     Install Git pre-commit hook to block AI slop before commit
     doctor                         Inspect installed agents, session mode & workspace health
-    mcp                            Start zero-dependency Stdio MCP server
+    mcp                            Start zero-dependency 5-tool Stdio MCP server
 
   Install / Manage Flags:
     --global                       Install under home directory (~/.agents, ~/.hermes, ~/.openclaw, etc.)
@@ -145,6 +146,11 @@ export async function runCli(args) {
   // Subcommand routing
   if (sub === "audit") {
     process.exitCode = runAuditCli(args.slice(1));
+    return;
+  }
+
+  if (sub === "fix") {
+    process.exitCode = runFixCli(args.slice(1));
     return;
   }
 

@@ -1,5 +1,6 @@
 {
-  "version": "2.5.0",
+  "version": "3.0.0",
+  "fixEmojis": ["✨", "🚀", "⚡", "🔥", "💡", "🎯", "🎉"],
   "archetypes": {
     "atelier": {
       "key": "atelier",
@@ -305,6 +306,36 @@
       "flags": "i",
       "message": "Unverified fabricated metric or social-proof claim detected.",
       "fix": "Cite measured benchmark figures or remove invented numbers."
+    },
+    {
+      "id": "SLOP-CPY-005",
+      "core": "U-27",
+      "severity": "WARN",
+      "domain": "copy",
+      "pattern": "\\b(?:isn['’]t just a|is not just a|more than just a|in today['’]s fast-paced|whether you['’]re a startup or)\\b",
+      "flags": "i",
+      "message": "LLM rhetorical cadence cliché ('isn't just a...', 'in today's fast-paced...') detected.",
+      "fix": "State what the software does directly in the opening clause."
+    },
+    {
+      "id": "SLOP-CPY-006",
+      "core": "U-26",
+      "severity": "WARN",
+      "domain": "copy",
+      "pattern": "<(?:a|button)\\b[^>]*>\\s*(?:get started(?:\\s+for\\s+free|\\s+free)?|learn more|click here)\\s*<\\/(?:a|button)>",
+      "flags": "i",
+      "message": "Generic vague CTA microcopy ('Get Started' / 'Learn More' / 'Click Here') detected.",
+      "fix": "Use concrete verb-object outcomes ('Provision cluster', 'Read migration guide')."
+    },
+    {
+      "id": "SLOP-MOB-002",
+      "core": "U-24",
+      "severity": "WARN",
+      "domain": "mobile",
+      "pattern": "\\bh-screen\\b|\\bheight:\\s*100vh\\b",
+      "flags": "i",
+      "message": "'100vh' / 'h-screen' clips bottom controls under dynamic mobile browser bars.",
+      "fix": "Prefer 'min-h-dvh' ('100dvh') for full-height mobile shells."
     },
     {
       "id": "SLOP-A11Y-001",
