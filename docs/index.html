@@ -20,6 +20,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary sections">
         <a href="#archetypes">6 Archetypes</a>
+        <a href="#motion-lab">Button &amp; Motion Lab</a>
         <a href="#slop-linter">Live Slop Linter</a>
         <a href="#contrast-solver">WCAG Solver</a>
         <a href="#rules-ledger">40 Rules</a>
@@ -40,7 +41,7 @@
     <section class="masthead" id="top" aria-labelledby="hero-heading">
       <div class="shell masthead-grid">
         <div>
-          <div class="eyebrow-label tabular">Art-Directed Web Design Engine · v3.0.0 · Zero Dependencies</div>
+          <div class="eyebrow-label tabular">Art-Directed Web Design Engine · v3.1.0 · Zero Dependencies</div>
           <h1 class="masthead-title" id="hero-heading">
             Replace statistical AI slop with verifiable design direction.
           </h1>
@@ -99,6 +100,50 @@
             <button type="button" class="btn" id="copy-shadcn-css">shadcn/ui</button>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section class="studio-section" id="motion-lab" aria-labelledby="motion-heading">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow-label">Interactive Tactile Craft Workbench</div>
+            <h2 class="section-title" id="motion-heading">Machined Buttons, Keycaps &amp; Spring Choreography</h2>
+            <p class="section-desc">
+              Click the controls below to feel the difference between lifeless flat rectangles and physics-grounded buttons with 1px inner specular rims, concentric shortcut keycaps, in-place state morphing, and sliding pill tracks.
+            </p>
+          </div>
+          <button type="button" class="btn" id="copy-button-css">Copy Tactile Button CSS</button>
+        </div>
+
+        <div class="workbench-matrix">
+          <div class="workbench-pane">
+            <div class="eyebrow-label" style="margin-bottom: 0.75rem;">1. Specular Bevel + 1px Active Press + State Morph</div>
+            <div class="preset-row" style="align-items: center; margin-bottom: 1.35rem;">
+              <button type="button" class="btn btn-primary tabular" id="demo-morph-btn">
+                <span id="demo-morph-label">Publish release</span>
+                <kbd class="keycap-hint" id="demo-morph-kbd">⌘↵</kbd>
+              </button>
+              <button type="button" class="btn tabular" id="demo-ceramic-btn">Copy SHA · 8f4c2a9</button>
+            </div>
+            <p class="section-desc" style="font-size: 0.85rem;">
+              Top inner specular highlight (<code>inset 0 1px 0 rgba(255,255,255,0.22)</code>), outer <code>1px</code> bezel, <code>translateY(1px) scale(0.985)</code> compression, and zero-layout-shift async confirmation.
+            </p>
+          </div>
+
+          <div class="workbench-pane">
+            <div class="eyebrow-label" style="margin-bottom: 0.75rem;">2. Recessed Track + Spring-Gliding Ceramic Thumb</div>
+            <div class="seg-track-live" role="tablist" aria-label="Deployment environment">
+              <div class="seg-thumb-live" id="demo-seg-thumb"></div>
+              <button type="button" role="tab" class="seg-btn-live" data-seg-idx="0" aria-selected="true">Production</button>
+              <button type="button" role="tab" class="seg-btn-live" data-seg-idx="1" aria-selected="false">Preview</button>
+              <button type="button" role="tab" class="seg-btn-live" data-seg-idx="2" aria-selected="false">Audit Log</button>
+            </div>
+            <p class="section-desc tabular" id="demo-seg-readout" style="font-size: 0.85rem; margin-top: 1rem;">
+              Active target: production-ap-se3 · curve: cubic-bezier(0.16, 1, 0.3, 1)
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -273,7 +318,7 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <span><strong>/unprompted</strong> v3.0.0 · Built on stock Node.js 20+ with zero external dependencies.</span>
+      <span><strong>/unprompted</strong> v3.1.0 · Built on stock Node.js 20+ with zero external dependencies.</span>
       <span>
         MIT License · <a class="prose-link" href="https://github.com/mocasus/unprompted">github.com/mocasus/unprompted</a>
       </span>

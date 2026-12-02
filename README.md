@@ -41,41 +41,47 @@ Left unguided, almost every AI coding agent converges on the same statistical av
 
 ## Before and after
 
-Every pair below runs the exact same real-world product brief twice so the structural difference is visible side by side. Click any image to inspect full Retina resolution.
+Every pair below runs the exact same product brief twice—with **live 24fps motion captures** on UI, buttons, keyboard focus, and mobile touch so you can see both static surface hierarchy and real interaction physics.
 
-### UI
+### UI (live 24fps interaction)
 
-With `unprompted-ui` + `unprompted-direction`. Brief: *Managed NVMe PostgreSQL infrastructure service (`nusadb`)*.
+With `unprompted-ui` + `unprompted-direction`. Brief: *Single-origin coffee roastery storefront & batch selector (`Kaldera Roasters`)*.
 
-| **Before: without unprompted** | **After: `/unprompted` + `DESIGN.md` (`ledger`)** |
+| **Before: without unprompted** | **After: `/unprompted` + `DESIGN.md` (`atelier`)** |
 |:--|:--|
-| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Before: dark slate SaaS hero with purple-pink neon blur orbs, rainbow gradient heading, vague CTAs, and three fake 0.0001ms / 10,000% ROI stat cards" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="After: mineral-paper asymmetric split with synchronous failover headline, CLI provisioning bar, shared-hairline RPO metrics, monochrome IOPS bar, and replica RTT table" width="100%"></a> |
-| Unguided LLM output: neon purple gradients, glow orbs, rhetorical filler, vague buttons, and three invented stat cards. | Slop cleared by `/unprompted`; Swiss mineral polarity, asymmetric `7fr/5fr` topology sheet, and `tabular-nums` hierarchy supplied by `DESIGN.md`. |
+| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Animated Before: throbbing purple-pink neon blur orbs, rainbow gradient heading, rubbery scale-115 jello CTA button, and three fake 10,000% stat cards" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="Animated After: warm alabaster storefront with editorial serif type, studio pour-over photography, spring-gliding V60 grind pill, machined espresso button with 1px active press, and floating bag toast" width="100%"></a> |
+| Unguided LLM output: throbbing neon blobs, rainbow clipped text, rubbery `scale(1.13)` jello buttons, and invented `50,000+` cards. | Slop cleared by `/unprompted`; warm alabaster surface, `Newsreader` serif, spring-gliding grind selector, machined keycap button, and studio photography supplied by `DESIGN.md`. |
 
 The two intermediate states show why filtering and visual direction each need the other:
 
 | **Partial: filter alone (no `DESIGN.md` or archetype)** | **Partial: `DESIGN.md` alone (no filter)** |
 |:--|:--|
-| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Partial: unprompted filter without DESIGN.md, clean neutral dark architectural baseline with regional replication table and zero fake metrics" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Partial: DESIGN.md mineral palette and font applied without unprompted filter, still leaking Supercharge slogans and 10,000% ROI shadow cards" width="100%"></a> |
-| Every cliché and fake number is gone, leaving an honest architectural baseline (`DRAFT · NO DESIGN.MD`). | The mineral palette and font are present, yet without the filter the agent still outputs *Supercharge* headlines and `10,000% ROI` cards. |
+| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Partial: unprompted filter without DESIGN.md, clean neutral dark baseline with honest lot specs and machined button" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Partial: DESIGN.md alabaster palette, serif font, and photo applied without unprompted filter, still leaking Supercharge slogans and 10,000% cards" width="100%"></a> |
+| Every cliché and fake number is gone, leaving a calm neutral baseline (`DRAFT · NO DESIGN.MD`). | The alabaster palette, serif font, and photograph are present, yet without the filter the agent still pastes *Supercharge* slogans and `10,000%` cards. |
+
+### Tactile buttons, keycaps & spring motion (live 24fps)
+
+With `unprompted-ui` (`U-19`, `U-20`, `U-30`, `U-32`). Replaces flat neon gradient pills and `transition-all hover:scale-110` jello bounce with machined `1px` specular bevels, concentric `<kbd>` keycaps, `1px` `:active` compression, in-place state morphing, and recessed spring-gliding segmented tracks:
+
+<a href="assets/compare/motion/before-after.webp"><img src="assets/compare/motion/before-after.webp" alt="Animated Button and Motion Lab comparing rubbery neon gradient jello buttons and abrupt tab snaps against machined anodized buttons with 1px specular rim, shortcut keycap, spinner-to-check morph, and spring-gliding segmented control" width="100%"></a>
 
 ### Copywriting
 
 With `unprompted-copywriting`. Brief: *`kestrel v3.4.0` release notes*.
 
-<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Before: release announcement packed with rocket/sparkle emojis, 'isn't just a queue' antithesis, and 'Learn More' pill; After: mechanism-first release summary citing 2ms fsync batching reducing p99 latency from 18.4ms to 3.1ms" width="100%"></a>
+<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Before: release announcement packed with rocket/sparkle emojis, 'isn't just a broker' antithesis, and 'Learn More' pill; After: mechanism-first release card citing 2ms fsync batching reducing p99 latency from 18.4ms to 3.1ms" width="100%"></a>
 
-### Accessibility
+### Accessibility & keyboard focus choreography (live 24fps)
 
-With `unprompted-a11y`. Brief: *Production webhook registration form*.
+With `unprompted-a11y`. Stepping through a webhook dialog with `Tab ⇥`, `Space`, and `Enter ↵`:
 
-<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Before: placeholder-only inputs with 2.1:1 contrast, red-border-only error, outline:none, and lone radio circle; After: explicit 15.8:1 labels, 2px offset focus-visible ring, inline TLS error text, proper checkbox, and underlined spec link" width="100%"></a>
+<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Animated Accessibility comparison: pressing Tab on the left shows zero focus indicator due to outline:none and 2.1:1 washed-out labels; pressing Tab on the right steps a crisp concentric 2px focus-visible ring across high-contrast fields" width="100%"></a>
 
-### Mobile layout & data-viz restraint
+### Mobile layout & touch ergonomics (live 24fps)
 
-With `unprompted-mobile` + `U-38`. Brief: *Monthly cloud spend view at `375px` viewport width*.
+With `unprompted-mobile` + `U-38`. Monthly cloud spend view at `375px` viewport width:
 
-<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Before: clipped heading, 4-hue neon donut ring, tiny 22px buttons, and overflowing 5-column desktop table; After: fluid Rp 18.444.000 header, monochrome luminance allocation bar, stacked ledger rows, and 46px invoice download button" width="100%"></a>
+<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Animated Mobile comparison: spinning 4-color rainbow donut and horizontally overflowing 5-column table on the left vs fluid Rp 18.444.000 ledger, monochrome allocation bar, and 48px tactile download button on the right" width="100%"></a>
 
 ### Source code
 
@@ -199,7 +205,7 @@ npx github:mocasus/unprompted doctor
 ### GitHub Action (`action.yml`) & 5-Tool Stdio MCP Server
 
 ```yaml
-- uses: mocasus/unprompted@v3.0.0
+- uses: mocasus/unprompted@v3.1.0
   with:
     path: ./src
     strict: "true"

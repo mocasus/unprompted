@@ -62,32 +62,49 @@ When presenting multiple capabilities, releases, or specifications, use a real d
 
 ---
 
-## 3. Tactile Controls & Motion Discipline
+## 3. Machined Tactile Buttons, Keycaps & Spring Choreography
 
-1. **Easing**: Fast-out, gentle-settle (`cubic-bezier(0.22, 1, 0.36, 1)`).
-2. **Durations**: `120ms–180ms` for hover/press feedback; `200ms–250ms` for drawers/dialogs.
-3. **Explicit Properties**: Never write `transition: all` or `transition-all`.
+1. **Bevel & Rim Lighting**: Replace lifeless single-hex button rectangles with subtle top specular highlights (`inset 0 1px 0 rgba(255,255,255,0.22)`), crisp `1px` outer bezels, and tight contact shadows.
+2. **Concentric Keycaps (`R_outer = R_inner + padding`)**: Nest `<kbd>` shortcut hints cleanly inside action buttons.
+3. **Spring & Settle Curves**: `cubic-bezier(0.22, 1, 0.36, 1)` (`140ms–180ms`) for press/hover; `cubic-bezier(0.16, 1, 0.3, 1)` (`220ms–280ms`) for sliding pill indicators and status toasts. Never write `transition: all`.
 
 ```css
-.btn-primary {
+.btn-machined {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.15rem;
-  border-radius: 6px;
-  background-color: var(--fg-primary);
-  color: var(--bg-canvas);
-  font-weight: 500;
+  gap: 0.55rem;
+  padding: 0.55rem 0.65rem 0.55rem 0.95rem;
+  border-radius: 9px;
+  border: 0;
+  background: linear-gradient(180deg, #2b2927 0%, #161514 100%);
+  color: #fcfbf8;
+  font-weight: 600;
+  box-shadow: var(--shadow-btn-primary);
   transition:
-    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 120ms var(--ease-out-quart),
+    box-shadow 140ms var(--ease-out-quart),
+    filter 140ms var(--ease-out-quart);
 }
 
-.btn-primary:active {
-  transform: translateY(1px);
+.btn-machined:hover {
+  filter: brightness(1.06);
 }
 
-.btn-primary:focus-visible {
+.btn-machined:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn-machined kbd {
+  padding: 0.15rem 0.42rem;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 1px rgba(0, 0, 0, 0.28);
+}
+
+.btn-Machined:focus-visible,
+.btn-machined:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

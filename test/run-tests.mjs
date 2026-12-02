@@ -384,6 +384,7 @@ test("PNG brand marks and all 10 Retina WebP comparison/showcase assets exist wi
   const webpGalleryAssets = [
     "assets/showcase/xray-anatomy.webp",
     "assets/showcase/multi-brand-worlds.webp",
+    "assets/compare/motion/before-after.webp",
     "assets/compare/ui/without.webp",
     "assets/compare/ui/with-all.webp",
     "assets/compare/ui/filter-only.webp",
@@ -399,6 +400,18 @@ test("PNG brand marks and all 10 Retina WebP comparison/showcase assets exist wi
     const buf = fs.readFileSync(imgPath);
     assert.equal(buf.subarray(0, 4).toString("ascii"), "RIFF");
     assert.equal(buf.subarray(8, 12).toString("ascii"), "WEBP");
+  }
+
+  const animatedWebps = [
+    "assets/compare/motion/before-after.webp",
+    "assets/compare/ui/without.webp",
+    "assets/compare/ui/with-all.webp",
+    "assets/compare/a11y/before-after.webp",
+    "assets/compare/mobile/before-after.webp"
+  ];
+  for (const rel of animatedWebps) {
+    const buf = fs.readFileSync(path.join(REPO_ROOT, rel));
+    assert.ok(buf.includes(Buffer.from("ANIM", "ascii")), `Expected animated WebP ANIM chunk in ${rel}`);
   }
 });
 

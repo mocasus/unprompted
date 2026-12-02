@@ -54,8 +54,23 @@
   --radius-md: 6px;
   --radius-lg: 12px;
 
-  /* 8. Motion Curves */
+  /* 8. Tactile Bevels, Layered Shadows & Spring Motion Curves */
+  --shadow-btn-primary:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24),
+    0 0 0 1px rgba(24, 22, 20, 0.92),
+    0 2px 5px rgba(24, 22, 20, 0.18);
+  --shadow-btn-ceramic:
+    inset 0 1px 0 #ffffff,
+    0 0 0 1px rgba(24, 22, 20, 0.11),
+    0 1px 2px rgba(24, 22, 20, 0.06);
+  --shadow-surface-elevated:
+    0 1px 1px rgba(24, 22, 20, 0.04),
+    0 8px 24px -4px rgba(24, 22, 20, 0.08),
+    0 0 0 1px rgba(24, 22, 20, 0.08);
+
   --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 150ms;
   --duration-base: 220ms;
 }

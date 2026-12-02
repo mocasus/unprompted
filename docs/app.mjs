@@ -679,6 +679,68 @@ async function initStudio() {
 
   renderRulesLedger();
   renderInstallMatrix();
+
+  // Interactive Button & Spring Motion Lab wiring
+  const morphBtn = document.getElementById("demo-morph-btn");
+  const morphLabel = document.getElementById("demo-morph-label");
+  const morphKbd = document.getElementById("demo-morph-kbd");
+  let morphBusy = false;
+  morphBtn.addEventListener("click", () => {
+    if (morphBusy) return;
+    morphBusy = true;
+    morphLabel.textContent = "Signing bundle…";
+    morphKbd.style.display = "none";
+    setTimeout(() => {
+      morphLabel.textContent = "Published · 128ms";
+      setTimeout(() => {
+        morphLabel.textContent = "Publish release";
+        morphKbd.style.display = "inline-flex";
+        morphBusy = false;
+      }, 1600);
+    }, 650);
+  });
+
+  const ceramicBtn = document.getElementById("demo-ceramic-btn");
+  ceramicBtn.addEventListener("click", () => {
+    ceramicBtn.textContent = "Copied · 8f4c2a9";
+    setTimeout(() => {
+      ceramicBtn.textContent = "Copy SHA · 8f4c2a9";
+    }, 1400);
+  });
+
+  const segThumb = document.getElementById("demo-seg-thumb");
+  const segReadout = document.getElementById("demo-seg-readout");
+  const segTargets = ["production-ap-se3", "preview-pr-418", "audit-trail-immutable"];
+  for (const tab of document.querySelectorAll("[data-seg-idx]")) {
+    tab.addEventListener("click", () => {
+      const idx = Number(tab.dataset.segIdx);
+      segThumb.style.transform = `translateX(${idx * 100}%)`;
+      for (const peer of document.querySelectorAll("[data-seg-idx]")) {
+        peer.setAttribute("aria-selected", peer === tab ? "true" : "false");
+      }
+      segReadout.textContent = `Active target: ${segTargets[idx]} · curve: cubic-bezier(0.16, 1, 0.3, 1)`;
+    });
+  }
+
+  document.getElementById("copy-button-css").addEventListener("click", () => {
+    const cssSnippet = [
+      ".btn-machined {",
+      "  display: inline-flex;",
+      "  align-items: center;",
+      "  gap: 0.55rem;",
+      "  padding: 0.55rem 0.65rem 0.55rem 0.95rem;",
+      "  border-radius: 9px;",
+      "  border: 0;",
+      "  background: linear-gradient(180deg, #2e2c29 0%, #151413 100%);",
+      "  color: #fcfbf8;",
+      "  font-weight: 600;",
+      "  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 0 0 1px #0e0d0c, 0 2px 5px rgba(0,0,0,0.18);",
+      "  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), filter 140ms cubic-bezier(0.22, 1, 0.36, 1);",
+      "}",
+      ".btn-machined:active { transform: translateY(1px) scale(0.985); }"
+    ].join("\n");
+    copyText(cssSnippet, "tactile button CSS");
+  });
 }
 
 initStudio();

@@ -1,6 +1,6 @@
 ---
 name: unprompted-ui
-version: 3.0.0
+version: 3.1.0
 license: MIT
 description: >-
   Visual composition, surface hierarchy, spatial rhythm, typography calibration,
@@ -65,10 +65,17 @@ Extends core rules `U-01`–`U-04`, `U-12`–`U-21`, and `U-29`–`U-34`. Do not
 
 ---
 
-## 5. Motion & Core Web Vitals (`U-19`–`U-21`, `U-32`, `U-34`)
+## 5. Tactile Controls, Spring Motion & Core Web Vitals (`U-19`–`U-21`, `U-30`, `U-32`, `U-34`)
 
-- **Compositor-Friendly Motion**: Animate `transform` and `opacity` (and crisp `120ms–180ms` color/border shifts on controls). Use fast-out settling curves (`cubic-bezier(0.22, 1, 0.36, 1)`).
-- **Tactile Feedback (`U-32`)**: Buttons and clickable rows need distinct `:hover`, `:active` (`transform: translateY(1px)`), `:focus-visible`, and `:disabled` states.
+- **Machined Button Depth (Never Ship Dead Flat Rectangles)**:
+  - Avoid lifeless single-hex `<button style="background:#333">` blocks unless `DESIGN.md` explicitly mandates stark brutalism (`brutalist`).
+  - **Anodized Primary Buttons**: Combine a subtle vertical luminance step (`linear-gradient(180deg, ...)`), a `1px` top inner specular highlight (`inset 0 1px 0 rgba(255,255,255,0.2)`), a crisp `1px` outer bezel, and a tight contact shadow (`0 2px 4px rgba(0,0,0,0.16)`).
+  - **Ceramic Secondary / Ghost Keycaps**: Use a subtle light-catching surface (`#FFFFFF` -> `var(--bg-subtle)`), `inset 0 1px 0 #FFFFFF`, and a `1px` hairline ring (`0 0 0 1px var(--border-hairline), 0 1px 2px rgba(0,0,0,0.06)`).
+  - **Concentric `<kbd>` Keycaps (`U-30`)**: Nest keyboard hints (`⌘K`, `↵`) inside buttons with concentric radii (`R_kbd = R_btn - padding`) and subtle keycap lip depth.
+- **Physics-Grounded Micro-Interactions**:
+  - Animate compositor-safe properties (`transform`, `opacity`) plus crisp `140ms` surface/border transitions on `cubic-bezier(0.22, 1, 0.36, 1)` or spring curves (`cubic-bezier(0.16, 1, 0.3, 1)`).
+  - **Tactile Press & State Morph (`U-32`)**: Buttons compress on `:active` (`transform: translateY(1px) scale(0.985)`). Async actions morph smoothly in-place (`Idle` -> `1.5px` monochrome spinner -> `Confirmed` icon crossfade from `scale(0.85) blur(2px)` to `scale(1) blur(0)`) instead of flashing jarring full-screen spinners.
+  - **Sliding Segmented Pills**: Give tab/view switchers a recessed track (`inset 0 1px 2px rgba(0,0,0,0.06)`) and an elevated thumb gliding smoothly via `transform: translateX(...)`.
 - **Performance Baseline**:
   - **`LCP`**: Never hide above-the-fold hero copy or primary imagery behind `opacity: 0` entrance animations or client-only JS hydration delays; preload or prioritize the hero image (`fetchpriority="high"`), lazy-load offscreen media (`loading="lazy"`).
   - **`CLS` (`U-34`)**: Reserve exact aspect-ratio boxes for every image, icon, font fallback, and async skeleton.

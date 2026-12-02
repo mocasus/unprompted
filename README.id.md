@@ -41,41 +41,47 @@ Tanpa arahan yang tegas, hampir semua AI coding agent jatuh ke pola rata-rata st
 
 ## Sebelum dan sesudah
 
-Setiap pasang perbandingan di bawah menjalankan *brief* produk dunia nyata yang sama persis dua kali agar perbedaan strukturnya langsung terlihat berdampingan. Klik gambar untuk resolusi Retina penuh.
+Setiap pasang perbandingan di bawah menjalankan *brief* produk yang sama persis dua kali—dilengkapi **rekaman animasi 24fps** pada UI, tombol, navigasi keyboard, dan sentuhan mobile sehingga kualitas permukaan sekaligus fisika interaksinya langsung terlihat hidup.
 
-### UI
+### UI (interaksi animasi 24fps)
 
-Dengan `unprompted-ui` + `unprompted-direction`. Brief: *Layanan database Managed NVMe PostgreSQL (`nusadb`)*.
+Dengan `unprompted-ui` + `unprompted-direction`. Brief: *Toko kopi single-origin & pemilih gilingan (`Kaldera Roasters`)*.
 
-| **Sebelum: tanpa unprompted** | **Sesudah: `/unprompted` + `DESIGN.md` (`ledger`)** |
+| **Sebelum: tanpa unprompted** | **Sesudah: `/unprompted` + `DESIGN.md` (`atelier`)** |
 |:--|:--|
-| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Sebelum: halaman SaaS gelap dengan bola blur ungu-pink neon, judul gradasi pelangi, tombol generik, dan tiga kartu statistik karangan 0.0001ms / 10,000% ROI" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="Sesudah: layout asimetris kertas mineral dengan headline failover sinkron, bilah perintah CLI, metrik RPO hairline, bar IOPS monokrom, dan tabel RTT replika" width="100%"></a> |
-| Keluaran AI tanpa panduan: gradasi ungu-pink neon, bola cahaya blur, kalimat bombastis, dan tiga kotak statistik karangan. | *Slop* dibersihkan oleh `/unprompted`; nuansa kertas mineral, panel topologi asimetris `7fr/5fr`, dan hierarki `tabular-nums` dipandu oleh `DESIGN.md`. |
+| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Animasi Sebelum: bola blur ungu-pink berdenyut, judul gradasi pelangi, tombol membal jello scale-115, dan tiga kartu klaim palsu 10,000%" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="Animasi Sesudah: permukaan alabaster hangat dengan serif editorial, fotografi V60 studio, kapsul gilingan pegas, tombol taktil ber-keycap, dan notifikasi tas belanja" width="100%"></a> |
+| Keluaran AI tanpa panduan: bola neon berdenyut, teks pelangi, tombol membal `scale(1.13)`, dan tiga kartu karangan. | *Slop* dibersihkan oleh `/unprompted`; permukaan alabaster hangat, tipografi `Newsreader`, pemilih gilingan pegas, tombol taktil *machined*, dan fotografi disuplai oleh `DESIGN.md`. |
 
 Dua kondisi parsial berikut memperlihatkan mengapa filter dan arah desain saling membutuhkan:
 
 | **Parsial: filter saja (tanpa `DESIGN.md` / archetype)** | **Parsial: `DESIGN.md` saja (tanpa filter)** |
 |:--|:--|
-| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Parsial: filter unprompted tanpa DESIGN.md menghasilkan baseline gelap arsitektural jujur dengan tabel replikasi regional tanpa angka palsu" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Parsial: palet mineral dan font DESIGN.md diterapkan tanpa filter unprompted, masih bocor slogan Supercharge dan kartu 10,000% ROI" width="100%"></a> |
-| Semua klise dan angka palsu hilang, menyisakan tata letak netral jujur (`DRAFT · NO DESIGN.MD`). | Palet mineral dan font sudah masuk, tetapi tanpa filter AI tetap menempelkan judul *Supercharge* dan kotak `10,000% ROI`. |
+| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Parsial: filter unprompted tanpa DESIGN.md menghasilkan baseline gelap bersih dengan spesifikasi jujur dan tombol taktil" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Parsial: palet alabaster, font serif, dan foto DESIGN.md diterapkan tanpa filter, masih bocor slogan Supercharge dan kartu 10,000%" width="100%"></a> |
+| Semua klise dan angka palsu hilang, menyisakan baseline netral jujur (`DRAFT · NO DESIGN.MD`). | Palet alabaster, font serif, dan foto masuk, tetapi tanpa filter AI tetap menempelkan slogan *Supercharge* dan kartu `10,000%`. |
+
+### Tombol taktil, keycap & mikro-interaksi pegas (animasi 24fps)
+
+Dengan `unprompted-ui` (`U-19`, `U-20`, `U-30`, `U-32`). Mengganti kapsul gradasi neon datar dan pantulan `transition-all hover:scale-110` dengan *machined button* ber-bevel cahaya dalam `1px`, `<kbd>` keycap konsentris, kompresi tekan `:active`, perubahan status *in-place*, serta *segmented control* pegas:
+
+<a href="assets/compare/motion/before-after.webp"><img src="assets/compare/motion/before-after.webp" alt="Animasi Button dan Motion Lab membandingkan tombol neon membal dan tab kaku melawan tombol anodized taktil ber-rim cahaya 1px, keycap pintasan, animasi spinner-ke-centang, dan segmented control pegas" width="100%"></a>
 
 ### Copywriting
 
 Dengan `unprompted-copywriting`. Brief: *Catatan rilis `kestrel v3.4.0`*.
 
-<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Sebelum: pengumuman rilis penuh emoji roket/kilau, klise 'isn't just a queue', dan tombol 'Learn More'; Sesudah: ringkasan teknis lugas menyebutkan batching fsync 2ms yang memangkas latensi p99 dari 18.4ms ke 3.1ms" width="100%"></a>
+<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Sebelum: pengumuman rilis penuh emoji roket/kilau, klise 'isn't just a broker', dan tombol 'Learn More'; Sesudah: kartu rilis lugas menyebutkan batching fsync 2ms yang memangkas latensi p99 dari 18.4ms ke 3.1ms" width="100%"></a>
 
-### Aksesibilitas
+### Aksesibilitas & koreografi fokus keyboard (animasi 24fps)
 
-Dengan `unprompted-a11y`. Brief: *Formulir pendaftaran endpoint webhook produksi*.
+Dengan `unprompted-a11y`. Menelusuri formulir webhook menggunakan tombol `Tab ⇥`, `Space`, dan `Enter ↵`:
 
-<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Sebelum: input tanpa label hanya mengandalkan placeholder kontras 2.1:1, border merah tanpa teks error, outline:none, dan tombol radio tunggal; Sesudah: label tajam 15.8:1, focus-visible ring 2px, pesan error TLS eksplisit, checkbox, dan tautan bergaris bawah" width="100%"></a>
+<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Animasi Aksesibilitas: menekan Tab di kiri tidak memunculkan indikator fokus sama sekali karena outline:none; menekan Tab di kanan memindahkan focus-visible ring konsentris 2px secara jelas antar elemen" width="100%"></a>
 
-### Layout mobile & disiplin visualisasi data
+### Layout mobile & ergonomi sentuh (animasi 24fps)
 
-Dengan `unprompted-mobile` + `U-38`. Brief: *Pemantau tagihan bulanan cloud pada layar ponsel `375px`*.
+Dengan `unprompted-mobile` + `U-38`. Pemantau tagihan bulanan cloud pada layar ponsel `375px`:
 
-<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Sebelum: judul terpotong, cincin donat neon 4 warna, tombol sempit 22px, dan tabel desktop 5 kolom meluber; Sesudah: ringkasan Rp 18.444.000 proporsional, batang alokasi monokrom, baris ledger bertumpuk, dan tombol unduh faktur 46px" width="100%"></a>
+<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Animasi Mobile: donat pelangi berputar dan tabel 5 kolom meluber ke samping di kiri vs ledger Rp 18.444.000 proporsional, batang alokasi monokrom, dan tombol sentuh taktil 48px di kanan" width="100%"></a>
 
 ### Kode sumber
 
@@ -174,7 +180,7 @@ npx github:mocasus/unprompted doctor
 ```
 
 ```yaml
-- uses: mocasus/unprompted@v3.0.0
+- uses: mocasus/unprompted@v3.1.0
   with:
     path: ./src
     strict: "true"

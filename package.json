@@ -1,6 +1,6 @@
 {
   "name": "unprompted-ai",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Art-directed web design engine for AI coding agents: 6 WCAG-verified archetypes, Tailwind v4 & shadcn exporters, 40 anti-slop rules, 25-rule CLI gate + auto-fixer, and 5-tool MCP server.",
   "type": "module",
   "license": "MIT",
