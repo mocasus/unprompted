@@ -1,7 +1,7 @@
 {
   "name": "unprompted",
   "displayName": "unprompted",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Anti-Slop Rules, DESIGN.md Direction & Automated Verification for AI Coding Agents.",
   "author": {
     "name": "mocasus"

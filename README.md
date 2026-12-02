@@ -41,53 +41,47 @@ Left unguided, almost every AI coding agent converges on the same statistical av
 
 ## Before and after
 
-Every pair below runs the exact same product brief twice—with **live 24fps motion captures** on UI, buttons, keyboard focus, and mobile touch so you can see both static surface hierarchy and real interaction physics.
+Every pair below runs the exact same prompt twice—once without guidance, and once with `/unprompted` active. Explore all states interactively in the **[Live Showcase](https://mocasus.github.io/unprompted/)**.
 
-### UI (live 24fps interaction)
+### UI
 
-With `unprompted-ui` + `unprompted-direction`. Brief: *Single-origin coffee roastery storefront & batch selector (`Kaldera Roasters`)*.
+With `unprompted-ui` + `unprompted-direction`.
 
-| **Before: without unprompted** | **After: `/unprompted` + `DESIGN.md` (`atelier`)** |
+| **Before: without `/unprompted`** | **After: `/unprompted` + `DESIGN.md`** |
 |:--|:--|
-| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Animated Before: throbbing purple-pink neon blur orbs, rainbow gradient heading, rubbery scale-115 jello CTA button, and three fake 10,000% stat cards" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="Animated After: warm alabaster storefront with editorial serif type, studio pour-over photography, spring-gliding V60 grind pill, machined espresso button with 1px active press, and floating bag toast" width="100%"></a> |
-| Unguided LLM output: throbbing neon blobs, rainbow clipped text, rubbery `scale(1.13)` jello buttons, and invented `50,000+` cards. | Slop cleared by `/unprompted`; warm alabaster surface, `Newsreader` serif, spring-gliding grind selector, machined keycap button, and studio photography supplied by `DESIGN.md`. |
+| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Before: unguided AI hero with purple-to-pink neon gradient text, glowing orbs, fake 0.0001ms terminal benchmarks, and three identical stat cards" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="After: twilight mountain oil-painting hero, crisp optical sans display type, calm frosted command bar, and honest subtitle" width="100%"></a> |
+| Unguided LLM output: dark slate soup, purple-to-pink neon gradients, floating glow blobs, fake `0.0001ms` terminal claims, and three identical stat cards. | Slop cleared by `/unprompted`; twilight oil-painting atmosphere, optical display type, and calm frosted command bar supplied by `DESIGN.md`. |
 
 The two intermediate states show why filtering and visual direction each need the other:
 
 | **Partial: filter alone (no `DESIGN.md` or archetype)** | **Partial: `DESIGN.md` alone (no filter)** |
 |:--|:--|
-| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Partial: unprompted filter without DESIGN.md, clean neutral dark baseline with honest lot specs and machined button" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Partial: DESIGN.md alabaster palette, serif font, and photo applied without unprompted filter, still leaking Supercharge slogans and 10,000% cards" width="100%"></a> |
-| Every cliché and fake number is gone, leaving a calm neutral baseline (`DRAFT · NO DESIGN.MD`). | The alabaster palette, serif font, and photograph are present, yet without the filter the agent still pastes *Supercharge* slogans and `10,000%` cards. |
-
-### Tactile buttons, keycaps & spring motion (live 24fps)
-
-With `unprompted-ui` (`U-19`, `U-20`, `U-30`, `U-32`). Replaces flat neon gradient pills and `transition-all hover:scale-110` jello bounce with machined `1px` specular bevels, concentric `<kbd>` keycaps, `1px` `:active` compression, in-place state morphing, and recessed spring-gliding segmented tracks:
-
-<a href="assets/compare/motion/before-after.webp"><img src="assets/compare/motion/before-after.webp" alt="Animated Button and Motion Lab comparing rubbery neon gradient jello buttons and abrupt tab snaps against machined anodized buttons with 1px specular rim, shortcut keycap, spinner-to-check morph, and spring-gliding segmented control" width="100%"></a>
+| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Partial: unprompted filter without DESIGN.md, clean neutral dark baseline marked DRAFT NO DESIGN.MD with honest copy and command bar" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Partial: DESIGN.md twilight oil painting and typography applied without unprompted filter, still leaking Supercharge slogans and 10,000% ROI boxes" width="100%"></a> |
+| Every cliché, glow orb, and fake benchmark is stripped out, leaving a calm neutral baseline (`DRAFT · NO DESIGN.MD`). | The twilight artwork and typography are present, yet without the filter the agent still pastes *Supercharge* slogans and `10,000% ROI` boxes on top. |
 
 ### Copywriting
 
-With `unprompted-copywriting`. Brief: *`kestrel v3.4.0` release notes*.
+With `unprompted-copywriting`. Prompt: *Write a Discord release post announcing v2.1 of our open-source Postgres backup CLI (`pgvault`)*.
 
-<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Before: release announcement packed with rocket/sparkle emojis, 'isn't just a broker' antithesis, and 'Learn More' pill; After: mechanism-first release card citing 2ms fsync batching reducing p99 latency from 18.4ms to 3.1ms" width="100%"></a>
+<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Before: release post packed with sirens, rockets, 'isn't just a minor patch' antithesis, and unmeasured [X]% claims; After: direct pgvault 2.1 release note citing zstd dictionary reuse across WAL archives and S3 503 SlowDown retries" width="100%"></a>
 
-### Accessibility & keyboard focus choreography (live 24fps)
+### Accessibility
 
-With `unprompted-a11y`. Stepping through a webhook dialog with `Tab ⇥`, `Space`, and `Enter ↵`:
+With `unprompted-a11y`. Workspace sign-in card audited against WCAG 2.2 AA contrast, explicit `<label>` pairing, visible error messaging, and `:focus-visible` rings:
 
-<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Animated Accessibility comparison: pressing Tab on the left shows zero focus indicator due to outline:none and 2.1:1 washed-out labels; pressing Tab on the right steps a crisp concentric 2px focus-visible ring across high-contrast fields" width="100%"></a>
+<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Before: washed-out low-contrast labels, color-only red border without error text, and missing focus indicator; After: high-contrast typography, concentric 2px focus-visible ring, explicit password error copy, and underlined links" width="100%"></a>
 
-### Mobile layout & touch ergonomics (live 24fps)
+### Mobile layout & data-viz restraint
 
-With `unprompted-mobile` + `U-38`. Monthly cloud spend view at `375px` viewport width:
+With `unprompted-mobile` + `U-38`. Monthly infrastructure spend view (`Kestrel`) on a narrow mobile viewport:
 
-<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Animated Mobile comparison: spinning 4-color rainbow donut and horizontally overflowing 5-column table on the left vs fluid Rp 18.444.000 ledger, monochrome allocation bar, and 48px tactile download button on the right" width="100%"></a>
+<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Before: clipped desktop heading, cramped multi-color KPI pills, and horizontally overflowing 4-column desktop table; After: fluid $14,800.00 spend header, monochrome luminance progress bar, stacked service ledger, and full-width 48px export button" width="100%"></a>
 
 ### Source code
 
-With `unprompted-code`. Brief: *TypeScript HMAC-SHA256 webhook signature verifier*.
+With `unprompted-code`. Segment upload retry helper (`flush.ts`):
 
-<a href="assets/compare/code/before-after.webp"><img src="assets/compare/code/before-after.webp" alt="Before: ASCII section banner, emoji console logs, line-by-line narration comments, and timing-unsafe === check; After: clean verifyWebhookSignature using crypto.timingSafeEqual with one invariant why-comment" width="100%"></a>
+<a href="assets/compare/code/before-after.webp"><img src="assets/compare/code/before-after.webp" alt="Before: ASCII section banners, emoji console logs, and comments narrating every line of syntax; After: clean flushSegment function retaining only a concise why-comment explaining S3 503 SlowDown prefix throttling" width="100%"></a>
 
 ---
 
@@ -205,7 +199,7 @@ npx github:mocasus/unprompted doctor
 ### GitHub Action (`action.yml`) & 5-Tool Stdio MCP Server
 
 ```yaml
-- uses: mocasus/unprompted@v3.1.0
+- uses: mocasus/unprompted@v3.2.0
   with:
     path: ./src
     strict: "true"

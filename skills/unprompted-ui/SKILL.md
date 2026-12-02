@@ -1,6 +1,6 @@
 ---
 name: unprompted-ui
-version: 3.1.0
+version: 3.2.0
 license: MIT
 description: >-
   Visual composition, surface hierarchy, spatial rhythm, typography calibration,

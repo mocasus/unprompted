@@ -1,10 +1,28 @@
 const state = {
   data: null,
-  activeArchetype: "atelier",
-  activeTier: "all",
-  ruleQuery: "",
-  lastGateText: ""
+  uiIdx: 0,
+  beyondIdx: 0,
+  fileIdx: 0,
+  stageMode: "craft",
+  archetype: "atelier",
+  installGroup: "cli",
+  lastGate: ""
 };
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("visible");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("visible"), 2000);
+}
+
+async function copyText(text, label) {
+  await navigator.clipboard.writeText(text);
+  showToast(`Copied ${label}`);
+}
 
 function parseHex(hex) {
   const clean = String(hex || "").trim().replace(/^#/, "");
@@ -19,36 +37,26 @@ function parseHex(hex) {
 
 function rgbToHex(r, g, b) {
   const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
-  return (
-    "#" +
-    [clamp(r), clamp(g), clamp(b)]
-      .map((n) => n.toString(16).padStart(2, "0"))
-      .join("")
-  );
+  return "#" + [clamp(r), clamp(g), clamp(b)].map((n) => n.toString(16).padStart(2, "0")).join("");
 }
 
 function relativeLuminance({ r, g, b }) {
-  const toLinear = (c) => {
+  const lin = (c) => {
     const s = c / 255;
     return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
   };
-  return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 }
 
-function contrastRatio(rgbA, rgbB) {
-  const l1 = relativeLuminance(rgbA);
-  const l2 = relativeLuminance(rgbB);
-  const lighter = Math.max(l1, l2);
-  const darker = Math.min(l1, l2);
-  return (lighter + 0.05) / (darker + 0.05);
+function contrastRatio(a, b) {
+  const l1 = relativeLuminance(a);
+  const l2 = relativeLuminance(b);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
 function rgbToHsl({ r, g, b }) {
-  const rn = r / 255;
-  const gn = g / 255;
-  const bn = b / 255;
-  const max = Math.max(rn, gn, bn);
-  const min = Math.min(rn, gn, bn);
+  const rn = r / 255, gn = g / 255, bn = b / 255;
+  const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
   const l = (max + min) / 2;
   if (max === min) return { h: 0, s: 0, l };
   const d = max - min;
@@ -83,57 +91,213 @@ function hslToRgb({ h, s, l }) {
   };
 }
 
-// Binary-search lightness while preserving original hue & saturation so brand tint stays intact
 function solveAccessibleHex(fgRgb, bgRgb, targetRatio) {
-  if (contrastRatio(fgRgb, bgRgb) >= targetRatio) {
-    return rgbToHex(fgRgb.r, fgRgb.g, fgRgb.b);
-  }
+  if (contrastRatio(fgRgb, bgRgb) >= targetRatio) return rgbToHex(fgRgb.r, fgRgb.g, fgRgb.b);
   const hsl = rgbToHsl(fgRgb);
-  const bgLum = relativeLuminance(bgRgb);
-  const tryDirection = (darken) => {
+  const preferDarken = relativeLuminance(bgRgb) > 0.35;
+  const search = (darken) => {
     let low = darken ? 0 : hsl.l;
     let high = darken ? hsl.l : 1;
     let best = null;
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 26; i++) {
       const mid = (low + high) / 2;
       const cand = hslToRgb({ h: hsl.h, s: hsl.s, l: mid });
       if (contrastRatio(cand, bgRgb) >= targetRatio) {
         best = cand;
         if (darken) low = mid;
         else high = mid;
-      } else if (darken) {
-        high = mid;
-      } else {
-        low = mid;
-      }
+      } else if (darken) high = mid;
+      else low = mid;
     }
     return best;
   };
-
-  const preferDarken = bgLum > 0.35;
-  const primary = tryDirection(preferDarken) || tryDirection(!preferDarken);
-  return primary ? rgbToHex(primary.r, primary.g, primary.b) : preferDarken ? "#000000" : "#ffffff";
+  const hit = search(preferDarken) || search(!preferDarken);
+  return hit ? rgbToHex(hit.r, hit.g, hit.b) : preferDarken ? "#000000" : "#ffffff";
 }
 
-let toastTimer = null;
-function announceCopy(message) {
-  const el = document.getElementById("copy-toast");
-  if (!el) return;
-  el.textContent = message;
-  el.classList.add("visible");
-  if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("visible"), 2200);
+/* Section 01: 4-State UI Showcase Switcher */
+function setUiShowcaseState(idx) {
+  state.uiIdx = idx;
+  const item = state.data.uiStates[idx];
+  const thumb = document.getElementById("ui-dock-thumb");
+  thumb.style.transform = `translateX(${idx * 100}%)`;
+
+  for (const btn of document.querySelectorAll("[data-ui-idx]")) {
+    btn.setAttribute("aria-selected", Number(btn.dataset.uiIdx) === idx ? "true" : "false");
+  }
+
+  const img = document.getElementById("ui-stage-img");
+  img.classList.add("switching");
+  setTimeout(() => {
+    img.src = item.img;
+    document.getElementById("ui-stage-badge").textContent = item.badge;
+    document.getElementById("ui-stage-title").textContent = item.title;
+    document.getElementById("ui-stage-desc").textContent = item.desc;
+    img.onload = () => img.classList.remove("switching");
+    setTimeout(() => img.classList.remove("switching"), 90);
+  }, 110);
 }
 
-async function copyText(text, label) {
-  await navigator.clipboard.writeText(text);
-  announceCopy(`Copied ${label}`);
+/* Section 02: Beyond the UI Switcher */
+function setBeyondSkill(idx) {
+  state.beyondIdx = idx;
+  const sk = state.data.beyondSkills[idx];
+  for (const btn of document.querySelectorAll("[data-beyond-idx]")) {
+    btn.setAttribute("aria-selected", Number(btn.dataset.beyondIdx) === idx ? "true" : "false");
+  }
+  const img = document.getElementById("beyond-stage-img");
+  img.classList.add("switching");
+  setTimeout(() => {
+    img.src = sk.img;
+    document.getElementById("beyond-rules").textContent = sk.rules;
+    document.getElementById("beyond-title").textContent = sk.name;
+    document.getElementById("beyond-desc").textContent = sk.summary;
+    img.onload = () => img.classList.remove("switching");
+    setTimeout(() => img.classList.remove("switching"), 90);
+  }, 110);
 }
 
-function buildDesignMdForArchetype(arch) {
-  const fgRgb = parseHex(arch.tokens["--fg-primary"]);
-  const bgRgb = parseHex(arch.tokens["--bg-canvas"]);
-  const ratio = contrastRatio(fgRgb, bgRgb).toFixed(2);
+/* Section 03: Interactive Workspace File Tree */
+function renderWorkspaceTree() {
+  const tree = document.getElementById("ide-tree");
+  tree.innerHTML = "";
+  let currentGroup = "";
+  state.data.workspaceFiles.forEach((file, idx) => {
+    if (file.group !== currentGroup) {
+      currentGroup = file.group;
+      const g = document.createElement("div");
+      g.className = "ide-group-title";
+      g.textContent = currentGroup;
+      tree.appendChild(g);
+    }
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.role = "tab";
+    btn.className = "tree-btn";
+    btn.setAttribute("aria-selected", idx === state.fileIdx ? "true" : "false");
+    btn.textContent = file.label;
+    btn.addEventListener("click", () => {
+      state.fileIdx = idx;
+      renderWorkspaceTree();
+      renderWorkspaceEditor();
+    });
+    tree.appendChild(btn);
+  });
+}
+
+function renderWorkspaceEditor() {
+  const file = state.data.workspaceFiles[state.fileIdx];
+  document.getElementById("ide-active-path").textContent = `project / ${file.path}`;
+  const editor = document.getElementById("ide-code");
+  editor.innerHTML = file.lines
+    .map(
+      (ln, i) =>
+        `<div class="code-line"><span class="line-num">${i + 1}</span><span>${ln
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")}</span></div>`
+    )
+    .join("");
+}
+
+/* Section 04: Live 3-Stage + 6-Archetype Transformer */
+function renderLiveStageCard() {
+  const container = document.getElementById("live-stage-card");
+  const arch = state.data.archetypes[state.archetype];
+  const archBar = document.getElementById("arch-pills");
+  archBar.style.opacity = state.stageMode === "craft" ? "1" : "0.4";
+
+  document.getElementById("export-cli-line").textContent =
+    `npx github:mocasus/unprompted init-design --archetype ${arch.key} --format shadcn`;
+
+  if (state.stageMode === "slop") {
+    const s = state.data.stageDemo.slop;
+    container.style.background = "#090d1a";
+    container.style.color = "#f8fafc";
+    container.innerHTML = `
+      <div style="padding:36px 40px;text-align:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.86rem;">
+          <strong>${s.brand}</strong>
+          <span style="color:#94a3b8;">${s.nav.join(" · ")}</span>
+        </div>
+        <span style="display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(139,92,246,0.2);color:#ddd6fe;font-size:0.75rem;font-weight:600;">${s.badge}</span>
+        <h3 style="font-size:clamp(1.8rem,3vw,2.6rem);margin:14px auto 10px;max-width:640px;">${s.headline}</h3>
+        <p style="color:#94a3b8;max-width:54ch;margin:0 auto 22px;font-size:0.95rem;">${s.body}</p>
+        <span style="display:inline-block;padding:10px 24px;border-radius:999px;background:#7c3aed;color:#fff;font-weight:600;font-size:0.88rem;margin-bottom:28px;">${s.cta}</span>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;text-align:left;">
+          ${s.cards
+            .map(
+              (c) => `<div style="padding:18px;border-radius:16px;background:rgba(30,41,59,0.7);border:1px solid rgba(139,92,246,0.3);">
+                <strong style="display:block;margin-bottom:4px;">${c.title}</strong>
+                <span style="font-size:0.84rem;color:#94a3b8;">${c.desc}</span>
+              </div>`
+            )
+            .join("")}
+        </div>
+      </div>`;
+    return;
+  }
+
+  if (state.stageMode === "filtered") {
+    const f = state.data.stageDemo.filtered;
+    container.style.background = "#111215";
+    container.style.color = "#f4f4f5";
+    container.innerHTML = `
+      <div style="padding:36px 40px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;margin-bottom:28px;border-bottom:1px solid #27272a;font-size:0.86rem;">
+          <strong>${f.brand}</strong>
+          <span style="font-family:var(--font-mono);font-size:0.74rem;color:#a1a1aa;border:1px solid #27272a;padding:4px 10px;border-radius:6px;">${f.badge}</span>
+        </div>
+        <h3 style="font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-0.03em;margin:0 0 12px;max-width:580px;">${f.headline}</h3>
+        <p style="color:#a1a1aa;max-width:56ch;margin:0 0 24px;font-size:0.96rem;">${f.body}</p>
+        <span style="display:inline-block;padding:10px 20px;border-radius:8px;background:#f4f4f5;color:#111215;font-weight:600;font-size:0.86rem;margin-bottom:28px;">${f.cta}</span>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding-top:20px;border-top:1px solid #27272a;">
+          ${f.notes
+            .map(
+              (n) => `<div><strong style="display:block;font-size:0.9rem;margin-bottom:4px;">${n.title}</strong><span style="font-size:0.84rem;color:#a1a1aa;">${n.desc}</span></div>`
+            )
+            .join("")}
+        </div>
+      </div>`;
+    return;
+  }
+
+  const c = state.data.stageDemo.craft;
+  const t = arch.tokens;
+  container.style.background = t["--bg-canvas"];
+  container.style.color = t["--fg-primary"];
+  container.innerHTML = `
+    <div style="padding:38px 42px;font-family:${arch.fonts.sans};">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:18px;margin-bottom:30px;border-bottom:1px solid ${t["--border-hairline"]};">
+        <strong style="font-family:${arch.fonts.display};font-size:1.35rem;letter-spacing:-0.02em;">${c.brand}</strong>
+        <div style="display:flex;gap:20px;font-size:0.85rem;color:${t["--fg-secondary"]};">
+          ${c.nav.map((n) => `<span>${n}</span>`).join("")}
+        </div>
+        <span style="font-family:${arch.fonts.mono};font-size:0.73rem;color:${t["--fg-muted"]};">${arch.name} · ${arch.polarity}</span>
+      </div>
+
+      <div style="font-family:${arch.fonts.mono};font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:${t["--fg-muted"]};margin-bottom:10px;">
+        ${c.eyebrow}
+      </div>
+      <h3 style="font-family:${arch.fonts.display};font-size:clamp(2rem,3.4vw,3rem);font-weight:600;letter-spacing:-0.03em;line-height:1.06;margin:0 0 14px;max-width:640px;">
+        ${c.headline}
+      </h3>
+      <p style="color:${t["--fg-secondary"]};max-width:56ch;margin:0 0 26px;font-size:0.98rem;line-height:1.62;">
+        ${c.body}
+      </p>
+      <span style="display:inline-block;padding:11px 22px;border-radius:${arch.radii.sm};background:${t["--accent"]};color:${t["--accent-fg"]};font-weight:600;font-size:0.88rem;margin-bottom:32px;">
+        ${c.cta}
+      </span>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;padding-top:18px;border-top:1px solid ${t["--border-hairline"]};font-family:${arch.fonts.mono};font-size:0.78rem;color:${t["--fg-secondary"]};">
+        ${c.meta.map((m) => `<div>${m}</div>`).join("")}
+      </div>
+    </div>`;
+}
+
+function buildDesignMd(arch) {
+  const t = arch.tokens;
+  const ratio = contrastRatio(parseHex(t["--fg-primary"]), parseHex(t["--bg-canvas"])).toFixed(2);
   return [
     `# DESIGN.md — ${arch.name} Project`,
     "",
@@ -143,39 +307,38 @@ function buildDesignMdForArchetype(arch) {
     `- **Surface Polarity**: ${arch.polarity}`,
     "",
     "## 2. Color Tokens (90% Neutral / 10% Accent)",
-    `- \`--bg-canvas\`: \`${arch.tokens["--bg-canvas"]}\``,
-    `- \`--bg-surface\`: \`${arch.tokens["--bg-surface"]}\``,
-    `- \`--bg-subtle\`: \`${arch.tokens["--bg-subtle"]}\``,
-    `- \`--fg-primary\`: \`${arch.tokens["--fg-primary"]}\` (${ratio}:1 on canvas)`,
-    `- \`--fg-secondary\`: \`${arch.tokens["--fg-secondary"]}\``,
-    `- \`--fg-muted\`: \`${arch.tokens["--fg-muted"]}\``,
-    `- \`--border-hairline\`: \`${arch.tokens["--border-hairline"]}\``,
-    `- \`--accent\`: \`${arch.tokens["--accent"]}\``,
-    `- \`--accent-fg\`: \`${arch.tokens["--accent-fg"]}\``,
+    `- \`--bg-canvas\`: \`${t["--bg-canvas"]}\``,
+    `- \`--bg-surface\`: \`${t["--bg-surface"]}\``,
+    `- \`--bg-subtle\`: \`${t["--bg-subtle"]}\``,
+    `- \`--fg-primary\`: \`${t["--fg-primary"]}\` (${ratio}:1 on canvas)`,
+    `- \`--fg-secondary\`: \`${t["--fg-secondary"]}\``,
+    `- \`--fg-muted\`: \`${t["--fg-muted"]}\``,
+    `- \`--border-hairline\`: \`${t["--border-hairline"]}\``,
+    `- \`--accent\`: \`${t["--accent"]}\``,
+    `- \`--accent-fg\`: \`${t["--accent-fg"]}\``,
     "",
     "## 3. Typography & Optical Rules",
-    `- **Display Font**: \`${arch.fonts.display}\` — tight leading, optical negative tracking`,
-    `- **Body / UI Font**: \`${arch.fonts.sans}\` — 62ch max reading measure`,
-    `- **Monospace Font**: \`${arch.fonts.mono}\` — \`tabular-nums\` on all metrics and tables`,
+    `- **Display**: \`${arch.fonts.display}\``,
+    `- **Sans**: \`${arch.fonts.sans}\``,
+    `- **Mono**: \`${arch.fonts.mono}\` (\`tabular-nums\`)`,
     "",
     "## 4. Spatial Grid & Geometry",
-    `- **Primary Layout Motif**: ${arch.motif}`,
-    `- **Corner Radius Scale**: \`${arch.radii.sm}\` controls, \`${arch.radii.md}\` containers`,
-    "- **Responsive Reflow**: 320px–1920px+ with zero horizontal scroll and 44px minimum touch targets.",
+    `- **Motif**: ${arch.motif}`,
+    `- **Radii**: \`${arch.radii.sm}\` controls, \`${arch.radii.md}\` containers`,
     "",
     "## 5. Motion & Affordances",
-    "- Explicit compositor/color transitions only (never `transition-all`), `translateY(1px)` active press, `2px` `:focus-visible` ring, and `prefers-reduced-motion: reduce`.",
+    "- Explicit compositor/color transitions, `1px` active press, `2px` `:focus-visible` ring, and `prefers-reduced-motion`.",
     "",
-    "## 6. Anti-Patterns Specific to This Brand",
-    "- Enforce /unprompted rules U-01 through U-40 (zero neon purple gradients, zero sparkle SVGs, zero emoji crutches, zero invented metrics)."
+    "## 6. Anti-Patterns",
+    "- Enforce /unprompted rules U-01 through U-40."
   ].join("\n");
 }
 
-function buildTokensCssForArchetype(arch, format = "css") {
+function buildThemeExport(arch, format) {
   const t = arch.tokens;
   if (format === "tailwind") {
     return [
-      `/* Generated by /unprompted (${arch.name} · Tailwind CSS v4) */`,
+      `/* /unprompted · ${arch.name} · Tailwind CSS v4 */`,
       `@import "tailwindcss";`,
       "",
       "@theme {",
@@ -185,194 +348,57 @@ function buildTokensCssForArchetype(arch, format = "css") {
       `  --color-ink: ${t["--fg-primary"]};`,
       `  --color-ink-secondary: ${t["--fg-secondary"]};`,
       `  --color-ink-muted: ${t["--fg-muted"]};`,
-      `  --color-hairline: ${t["--border-hairline"]};`,
       `  --color-accent: ${t["--accent"]};`,
       `  --color-accent-fg: ${t["--accent-fg"]};`,
       `  --font-display: ${arch.fonts.display};`,
       `  --font-sans: ${arch.fonts.sans};`,
       `  --font-mono: ${arch.fonts.mono};`,
-      `  --radius-sm: ${arch.radii.sm};`,
-      `  --radius-md: ${arch.radii.md};`,
       "}"
     ].join("\n");
   }
-
   if (format === "shadcn") {
     return [
-      `/* Generated by /unprompted (${arch.name} · shadcn/ui WCAG 2.2 Theme) */`,
+      `/* /unprompted · ${arch.name} · shadcn/ui WCAG 2.2 Theme */`,
       ":root {",
       `  --background: ${t["--bg-canvas"]};`,
       `  --foreground: ${t["--fg-primary"]};`,
       `  --card: ${t["--bg-surface"]};`,
       `  --card-foreground: ${t["--fg-primary"]};`,
-      `  --popover: ${t["--bg-surface"]};`,
-      `  --popover-foreground: ${t["--fg-primary"]};`,
       `  --primary: ${t["--accent"]};`,
       `  --primary-foreground: ${t["--accent-fg"]};`,
-      `  --secondary: ${t["--bg-subtle"]};`,
-      `  --secondary-foreground: ${t["--fg-primary"]};`,
       `  --muted: ${t["--bg-subtle"]};`,
       `  --muted-foreground: ${t["--fg-muted"]};`,
-      `  --accent: ${t["--bg-subtle"]};`,
-      `  --accent-foreground: ${t["--fg-primary"]};`,
       `  --border: ${t["--border-hairline"]};`,
-      `  --input: ${t["--border-hairline"]};`,
       `  --ring: ${t["--accent"]};`,
       `  --radius: ${arch.radii.md};`,
       "}"
     ].join("\n");
   }
-
-  const lines = [":root {"];
-  for (const [k, v] of Object.entries(t)) {
-    lines.push(`  ${k}: ${v};`);
-  }
-  lines.push(`  --font-display: ${arch.fonts.display};`);
-  lines.push(`  --font-sans: ${arch.fonts.sans};`);
-  lines.push(`  --font-mono: ${arch.fonts.mono};`);
-  lines.push(`  --radius-sm: ${arch.radii.sm};`);
-  lines.push(`  --radius-md: ${arch.radii.md};`);
-  lines.push("}");
-  return lines.join("\n");
+  return [
+    ":root {",
+    ...Object.entries(t).map(([k, v]) => `  ${k}: ${v};`),
+    `  --font-display: ${arch.fonts.display};`,
+    `  --font-sans: ${arch.fonts.sans};`,
+    `  --font-mono: ${arch.fonts.mono};`,
+    "}"
+  ].join("\n");
 }
 
-function autoFixSourceInBrowser(sourceText) {
-  const hasFocus = /focus-visible:|focus:ring|:focus-visible/.test(sourceText);
-  const lines = sourceText.split(/\r?\n/);
-  const out = [];
-  let fixes = 0;
-
-  for (let i = 0; i < lines.length; i++) {
-    let line = lines[i];
-    if (/^\s*\/\/\s*[=*-]{10,}\s*$/.test(line)) {
-      const mid = lines[i + 1] || "";
-      const bot = lines[i + 2] || "";
-      if (/^\s*\/\//.test(mid) && /^\s*\/\/\s*[=*-]{10,}\s*$/.test(bot)) {
-        fixes++;
-        i += 2;
-        continue;
-      }
-      fixes++;
-      continue;
-    }
-
-    const before = line;
-    if (Array.isArray(state.data.fixEmojis)) {
-      for (const em of state.data.fixEmojis) {
-        if (line.includes(em)) {
-          line = line.split(em).join("").replace(/\s{2,}/g, " ");
-        }
-      }
-    }
-    if (/\btransition-all\b/.test(line)) {
-      line = line.replace(/\btransition-all\b/g, "transition-colors");
-    }
-    if (/\bhover:scale-(?:105|110)\b/.test(line)) {
-      line = line.replace(/\s*\bhover:scale-(?:105|110)\b/g, "");
-    }
-    if (!hasFocus && /\boutline-none\b/.test(line) && !/focus-visible:/.test(line)) {
-      line = line.replace(/\boutline-none\b/g, "outline-none focus-visible:outline-2 focus-visible:outline-offset-2");
-    }
-    if (/(?<![a-z]:)\bh-screen\b/.test(line)) {
-      line = line.replace(/(?<![a-z]:)\bh-screen\b/g, "min-h-dvh");
-    }
-    if (line !== before) fixes++;
-    out.push(line);
-  }
-  return { output: out.join("\n"), fixes };
-}
-
-function applyArchetype(key) {
-  const arch = state.data.archetypes[key];
-  if (!arch) return;
-  state.activeArchetype = key;
-
-  const root = document.documentElement;
-  for (const [prop, val] of Object.entries(arch.tokens)) {
-    root.style.setProperty(prop, val);
-  }
-  root.style.setProperty("--font-display", arch.fonts.display);
-  root.style.setProperty("--font-sans", arch.fonts.sans);
-  root.style.setProperty("--font-mono", arch.fonts.mono);
-  root.style.setProperty("--radius-sm", arch.radii.sm);
-  root.style.setProperty("--radius-md", arch.radii.md);
-
-  for (const btn of document.querySelectorAll("[data-archetype]")) {
-    btn.setAttribute("aria-pressed", btn.dataset.archetype === key ? "true" : "false");
-  }
-
-  document.getElementById("spec-name").textContent = `${arch.name} — ${arch.subtitle}`;
-  document.getElementById("spec-polarity").textContent = arch.polarity;
-  document.getElementById("spec-fonts").textContent = arch.fonts.displayLabel;
-  document.getElementById("spec-radii").textContent = `${arch.radii.sm} controls · ${arch.radii.md} panels`;
-  document.getElementById("spec-bestfor").textContent = arch.bestFor;
-  document.getElementById("spec-cli-cmd").textContent = `npx github:mocasus/unprompted init-design --archetype ${arch.key} --with-tokens`;
-
-  const bgRgb = parseHex(arch.tokens["--bg-canvas"]);
-  const fgRgb = parseHex(arch.tokens["--fg-primary"]);
-  const mutedRgb = parseHex(arch.tokens["--fg-muted"]);
-  const accRgb = parseHex(arch.tokens["--accent"]);
-  const accFgRgb = parseHex(arch.tokens["--accent-fg"]);
-
-  const chips = [
-    {
-      bg: arch.tokens["--bg-canvas"],
-      fg: arch.tokens["--fg-primary"],
-      label: "Canvas",
-      hex: arch.tokens["--bg-canvas"],
-      ratio: `${contrastRatio(fgRgb, bgRgb).toFixed(1)}:1`
-    },
-    {
-      bg: arch.tokens["--bg-surface"],
-      fg: arch.tokens["--fg-primary"],
-      label: "Ink",
-      hex: arch.tokens["--fg-primary"],
-      ratio: `${contrastRatio(fgRgb, parseHex(arch.tokens["--bg-surface"])).toFixed(1)}:1`
-    },
-    {
-      bg: arch.tokens["--bg-canvas"],
-      fg: arch.tokens["--fg-muted"],
-      label: "Muted",
-      hex: arch.tokens["--fg-muted"],
-      ratio: `${contrastRatio(mutedRgb, bgRgb).toFixed(1)}:1`
-    },
-    {
-      bg: arch.tokens["--accent"],
-      fg: arch.tokens["--accent-fg"],
-      label: "Accent",
-      hex: arch.tokens["--accent"],
-      ratio: `${contrastRatio(accFgRgb, accRgb).toFixed(1)}:1`
-    }
-  ];
-
-  const strip = document.getElementById("token-strip");
-  strip.innerHTML = "";
-  for (const ch of chips) {
-    const div = document.createElement("div");
-    div.className = "token-chip tabular";
-    div.style.backgroundColor = ch.bg;
-    div.style.color = ch.fg;
-    div.innerHTML = `<strong>${ch.label}</strong><br>${ch.hex}<br>${ch.ratio}`;
-    strip.appendChild(div);
-  }
-}
-
-function runBrowserLinter(sourceText) {
+/* Section 05: Browser Linter + Auto-Fix & Contrast Solver */
+function runLinter(sourceText) {
   const lines = sourceText.split(/\r?\n/);
   const findings = [];
   const labeledIds = new Set();
   for (const m of sourceText.matchAll(/<label\b[^>]*\b(?:for|htmlFor)\s*=\s*["']([^"']+)["']/gi)) {
     labeledIds.add(m[1]);
   }
-
-  const isLineInputLabeled = (idx) => {
+  const isLabeled = (idx) => {
     const cur = lines[idx];
     if (/\baria-label(?:ledby)?\s*=/.test(cur)) return true;
-    const idMatch = cur.match(/\bid\s*=\s*["']([^"']+)["']/i);
-    if (idMatch && labeledIds.has(idMatch[1])) return true;
-    if (/<label\b(?![^>]*\b(?:for|htmlFor)\s*=)/i.test(cur)) return true;
-    for (let k = idx - 1; k >= Math.max(0, idx - 4); k--) {
-      if (/<\/label>|<input\b/i.test(lines[k])) break;
+    const idm = cur.match(/\bid\s*=\s*["']([^"']+)["']/i);
+    if (idm && labeledIds.has(idm[1])) return true;
+    for (let k = idx; k >= Math.max(0, idx - 4); k--) {
+      if (k < idx && /<\/label>|<input\b/i.test(lines[k])) break;
       if (/<label\b(?![^>]*\b(?:for|htmlFor)\s*=)/i.test(lines[k])) return true;
     }
     return false;
@@ -386,361 +412,323 @@ function runBrowserLinter(sourceText) {
     ) {
       continue;
     }
-    const regex = new RegExp(rule.pattern, rule.flags || "");
+    const re = new RegExp(rule.pattern, rule.flags || "");
     for (let i = 0; i < lines.length; i++) {
-      if (regex.test(lines[i])) {
-        if (rule.id === "SLOP-A11Y-002" && isLineInputLabeled(i)) continue;
-        findings.push({
-          id: rule.id,
-          core: rule.core,
-          severity: rule.severity,
-          line: i + 1,
-          message: rule.message,
-          fix: rule.fix
-        });
+      if (re.test(lines[i])) {
+        if (rule.id === "SLOP-A11Y-002" && isLabeled(i)) continue;
+        findings.push({ ...rule, line: i + 1 });
       }
     }
   }
 
-  let penalty = 0;
-  let errors = 0;
-  let warnings = 0;
-  const tier1Failed = new Set();
-  const tier2Failed = new Set();
-
+  let errors = 0, warnings = 0;
+  const t1 = new Set(), t2 = new Set();
   for (const f of findings) {
-    if (f.severity === "ERROR") {
-      penalty += 15;
-      errors++;
-      tier1Failed.add(f.core);
-    } else {
-      penalty += 6;
-      warnings++;
-      tier2Failed.add(f.core);
-    }
+    if (f.severity === "ERROR") { errors++; t1.add(f.core); }
+    else { warnings++; t2.add(f.core); }
   }
-
-  const score = Math.max(0, 100 - penalty);
-  const grade =
-    score >= 95 ? "A" : score >= 85 ? "B" : score >= 72 ? "C" : score >= 55 ? "D" : "F";
-  const verdict = errors === 0 && warnings === 0 ? "PASS" : "FAIL";
+  const score = Math.max(0, 100 - errors * 14 - warnings * 5);
+  const grade = score >= 95 ? "A" : score >= 85 ? "B" : score >= 70 ? "C" : score >= 55 ? "D" : "F";
+  const verdict = findings.length === 0 ? "PASS" : "FAIL";
 
   const gate = [
     "UNPROMPTED DELIVERY GATE",
-    `- Direction : DESIGN.md applied (${state.activeArchetype})`,
-    `- Tier 1    : ${tier1Failed.size === 0 ? "PASS" : `FAIL (${[...tier1Failed].join(", ")})`}`,
-    `- Tier 2    : ${tier2Failed.size === 0 ? "PASS" : `FAIL (${[...tier2Failed].join(", ")})`}`,
+    `- Direction : DESIGN.md applied (${state.archetype})`,
+    `- Tier 1    : ${t1.size === 0 ? "PASS" : `FAIL (${[...t1].join(", ")})`}`,
+    `- Tier 2    : ${t2.size === 0 ? "PASS" : `FAIL (${[...t2].join(", ")})`}`,
     `- Audit CLI : ${score}/100 Grade ${grade} (${errors} errors, ${warnings} warnings)`,
     `- Verdict   : ${verdict}`
   ].join("\n");
+  state.lastGate = gate;
 
-  state.lastGateText = gate;
+  document.getElementById("wb-score").textContent = `${score}/100 · Grade ${grade}`;
+  document.getElementById("wb-verdict").textContent = verdict === "PASS" ? "PASS · SHIP READY" : `FAIL · ${findings.length} ISSUE(S)`;
+  document.getElementById("wb-gate-out").textContent = gate;
 
-  document.getElementById("audit-score").textContent = `${score}/100 · Grade ${grade}`;
-  const verdictEl = document.getElementById("audit-verdict");
-  verdictEl.textContent = verdict === "PASS" ? "PASS · SHIP READY" : `FAIL · ${findings.length} ISSUE(S)`;
-  verdictEl.className = `verdict-tag ${verdict === "PASS" ? "verdict-pass" : "verdict-fail"}`;
-  document.getElementById("audit-bar").style.width = `${score}%`;
-  document.getElementById("audit-gate").textContent = gate;
-
-  const list = document.getElementById("audit-findings");
-  list.innerHTML = "";
-  if (findings.length === 0) {
-    const li = document.createElement("li");
-    li.textContent = "Zero anti-slop violations detected across 25 UI, SVG, copywriting, accessibility, mobile, and code checks.";
-    list.appendChild(li);
-  } else {
-    for (const f of findings) {
-      const li = document.createElement("li");
-      li.innerHTML = `<div><span class="finding-code tabular">[${f.id} · ${f.core}] Line ${f.line}</span> — ${f.message}</div><div class="finding-fix">${f.fix}</div>`;
-      list.appendChild(li);
-    }
-  }
+  const list = document.getElementById("wb-findings");
+  list.innerHTML = findings.length === 0
+    ? `<li style="padding:10px 0;color:#86efac;">Zero anti-slop violations detected across 25 checks.</li>`
+    : findings
+        .map(
+          (f) =>
+            `<li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+              <strong style="font-family:var(--font-mono);color:#fca5a5;">[${f.id} · ${f.core}] L${f.line}</strong> — ${f.message}
+            </li>`
+        )
+        .join("");
 }
 
-function updateContrastWorkbench() {
-  const fgInput = document.getElementById("fg-hex");
-  const bgInput = document.getElementById("bg-hex");
-  const fgPicker = document.getElementById("fg-picker");
-  const bgPicker = document.getElementById("bg-picker");
+function autoFixInBrowser(sourceText) {
+  const hasFocus = /focus-visible:|focus:ring|:focus-visible/.test(sourceText);
+  const lines = sourceText.split(/\r?\n/);
+  const out = [];
+  let count = 0;
+  for (let i = 0; i < lines.length; i++) {
+    let ln = lines[i];
+    if (/^\s*\/\/\s*[=*-]{10,}\s*$/.test(ln)) {
+      if (/^\s*\/\//.test(lines[i + 1] || "") && /^\s*\/\/\s*[=*-]{10,}\s*$/.test(lines[i + 2] || "")) {
+        count++; i += 2; continue;
+      }
+      count++; continue;
+    }
+    const before = ln;
+    for (const em of state.data.fixEmojis) {
+      if (ln.includes(em)) ln = ln.split(em).join("").replace(/\s{2,}/g, " ");
+    }
+    ln = ln.replace(/\btransition-all\b/g, "transition-colors");
+    ln = ln.replace(/\s*\bhover:scale-(?:105|110)\b/g, "");
+    if (!hasFocus && /\boutline-none\b/.test(ln) && !/focus-visible:/.test(ln)) {
+      ln = ln.replace(/\boutline-none\b/g, "outline-none focus-visible:outline-2 focus-visible:outline-offset-2");
+    }
+    ln = ln.replace(/(?<![a-z]:)\bh-screen\b/g, "min-h-dvh");
+    if (ln !== before) count++;
+    out.push(ln);
+  }
+  return { output: out.join("\n"), count };
+}
 
-  const fgRgb = parseHex(fgInput.value);
-  const bgRgb = parseHex(bgInput.value);
-  if (!fgRgb || !bgRgb) return;
+function updateContrast() {
+  const fgEl = document.getElementById("c-fg");
+  const bgEl = document.getElementById("c-bg");
+  const fg = parseHex(fgEl.value);
+  const bg = parseHex(bgEl.value);
+  if (!fg || !bg) return;
 
-  const normFg = rgbToHex(fgRgb.r, fgRgb.g, fgRgb.b);
-  const normBg = rgbToHex(bgRgb.r, bgRgb.g, bgRgb.b);
-  fgPicker.value = normFg;
-  bgPicker.value = normBg;
+  const ratio = contrastRatio(fg, bg);
+  const prev = document.getElementById("c-preview");
+  prev.style.color = rgbToHex(fg.r, fg.g, fg.b);
+  prev.style.background = rgbToHex(bg.r, bg.g, bg.b);
 
-  const ratio = contrastRatio(fgRgb, bgRgb);
-  const aaBody = ratio >= 4.5;
-  const aaaBody = ratio >= 7.0;
-  const aaLarge = ratio >= 3.0;
+  document.getElementById("c-ratio").textContent = `${ratio.toFixed(2)} : 1`;
+  document.getElementById("c-badges").innerHTML = `
+    <span>AA Body: <strong>${ratio >= 4.5 ? "PASS" : "FAIL"}</strong></span>
+    <span>AAA Body: <strong>${ratio >= 7.0 ? "PASS" : "FAIL"}</strong></span>
+    <span>Large / UI: <strong>${ratio >= 3.0 ? "PASS" : "FAIL"}</strong></span>
+  `;
 
-  const specimen = document.getElementById("contrast-specimen");
-  specimen.style.backgroundColor = normBg;
-  specimen.style.color = normFg;
-
-  document.getElementById("contrast-ratio").textContent = `${ratio.toFixed(2)} : 1`;
-  document.getElementById("wcag-aa").textContent = aaBody ? "PASS (>= 4.5)" : "FAIL (< 4.5)";
-  document.getElementById("wcag-aaa").textContent = aaaBody ? "PASS (>= 7.0)" : "FAIL (< 7.0)";
-  document.getElementById("wcag-large").textContent = aaLarge ? "PASS (>= 3.0)" : "FAIL (< 3.0)";
-
-  const solverBox = document.getElementById("solver-box");
-  if (aaaBody) {
-    solverBox.innerHTML = "<strong>WCAG 2.2 AAA Verified.</strong> Foreground and background exceed 7.0:1 for continuous prose.";
+  const solver = document.getElementById("c-solver");
+  if (ratio >= 7.0) {
+    solver.textContent = "WCAG 2.2 AAA verified (>= 7.0:1). Ready for continuous reading prose.";
   } else {
-    const aaFix = solveAccessibleHex(fgRgb, bgRgb, 4.52);
-    const aaaFix = solveAccessibleHex(fgRgb, bgRgb, 7.05);
-    const aaFixRatio = contrastRatio(parseHex(aaFix), bgRgb).toFixed(2);
-    const aaaFixRatio = contrastRatio(parseHex(aaaFix), bgRgb).toFixed(2);
-
-    solverBox.innerHTML = `
-      <div><strong>Hue-Preserving Auto-Solver:</strong> Nearest accessible foreground tokens keeping your original hue:</div>
-      <div class="solver-actions">
-        ${!aaBody ? `<button type="button" class="btn tabular" data-apply-fg="${aaFix}">Apply AA ${aaFix} (${aaFixRatio}:1)</button>` : ""}
-        <button type="button" class="btn tabular" data-apply-fg="${aaaFix}">Apply AAA ${aaaFix} (${aaaFixRatio}:1)</button>
+    const aaHex = solveAccessibleHex(fg, bg, 4.52);
+    const aaaHex = solveAccessibleHex(fg, bg, 7.05);
+    solver.innerHTML = `
+      <div style="margin-bottom:10px;color:rgba(255,255,255,0.78);">Nearest hue-preserving accessible foreground tokens:</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${ratio < 4.5 ? `<button type="button" class="nav-cta-pill tabular" style="cursor:pointer;" data-fix-hex="${aaHex}">Apply AA ${aaHex}</button>` : ""}
+        <button type="button" class="nav-cta-pill tabular" style="cursor:pointer;" data-fix-hex="${aaaHex}">Apply AAA ${aaaHex}</button>
       </div>
     `;
-    for (const b of solverBox.querySelectorAll("[data-apply-fg]")) {
+    for (const b of solver.querySelectorAll("[data-fix-hex]")) {
       b.addEventListener("click", () => {
-        fgInput.value = b.dataset.applyFg;
-        updateContrastWorkbench();
+        fgEl.value = b.dataset.fixHex;
+        updateContrast();
       });
     }
   }
 }
 
-function renderRulesLedger() {
-  const tbody = document.getElementById("rules-tbody");
-  const q = state.ruleQuery.trim().toLowerCase();
-  const filtered = state.data.rulesCatalog.filter((r) => {
-    const tierOk = state.activeTier === "all" || String(r.tier) === state.activeTier;
-    const queryOk =
-      !q ||
-      r.id.toLowerCase().includes(q) ||
-      r.domain.toLowerCase().includes(q) ||
-      r.title.toLowerCase().includes(q) ||
-      r.summary.toLowerCase().includes(q);
-    return tierOk && queryOk;
-  });
-
-  document.getElementById("rules-count").textContent = `Showing ${filtered.length} of 40 rules`;
-  tbody.innerHTML = "";
-  for (const r of filtered) {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td class="rule-id tabular">${r.id}</td>
-      <td><span class="tier-badge tabular">Tier ${r.tier}</span></td>
-      <td>${r.domain}</td>
-      <td><strong>${r.title}</strong> — ${r.summary}</td>
-    `;
-    tbody.appendChild(tr);
-  }
-}
-
-function renderInstallMatrix() {
-  const container = document.getElementById("install-list");
-  container.innerHTML = "";
-  for (const item of state.data.installCommands) {
-    const card = document.createElement("div");
-    card.className = "install-item";
-    card.innerHTML = `
-      <div class="install-agent">${item.agent}</div>
-      <div class="install-cmd-row">
+/* Section 06: Install Cards */
+function renderInstallCards() {
+  const wrap = document.getElementById("install-cards");
+  const items = state.data.installCommands.filter((x) => x.group === state.installGroup);
+  wrap.innerHTML = "";
+  for (const item of items) {
+    const div = document.createElement("div");
+    div.className = "install-card";
+    div.innerHTML = `
+      <div class="install-card-title">${item.agent}</div>
+      <div class="install-cmd-box">
         <code>${item.cmd}</code>
-        <button type="button" class="btn">Copy</button>
+        <button type="button" class="tactile-btn" style="min-height:32px;padding:0 12px;">Copy</button>
       </div>
     `;
-    card.querySelector("button").addEventListener("click", () => copyText(item.cmd, item.agent));
-    container.appendChild(card);
+    div.querySelector("button").addEventListener("click", () => copyText(item.cmd, item.agent));
+    wrap.appendChild(div);
   }
 }
 
-async function initStudio() {
+async function init() {
   const res = await fetch("./data.json");
   state.data = await res.json();
 
-  const pillContainer = document.getElementById("archetype-pills");
-  for (const arch of Object.values(state.data.archetypes)) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "pill-btn";
-    btn.dataset.archetype = arch.key;
-    btn.setAttribute("aria-pressed", arch.key === state.activeArchetype ? "true" : "false");
-    btn.innerHTML = `<span class="swatch-dot" style="background:${arch.tokens["--accent"]}"></span>${arch.name}`;
-    btn.addEventListener("click", () => applyArchetype(arch.key));
-    pillContainer.appendChild(btn);
-  }
-
-  applyArchetype("atelier");
-
-  document.getElementById("copy-hero-cli").addEventListener("click", () =>
-    copyText("npx github:mocasus/unprompted", "install command")
-  );
-  document.getElementById("copy-design-md").addEventListener("click", () => {
-    const arch = state.data.archetypes[state.activeArchetype];
-    copyText(buildDesignMdForArchetype(arch), `${arch.key} DESIGN.md`);
-  });
-  document.getElementById("copy-tokens-css").addEventListener("click", () => {
-    const arch = state.data.archetypes[state.activeArchetype];
-    copyText(buildTokensCssForArchetype(arch, "css"), `${arch.key} tokens.css`);
-  });
-  document.getElementById("copy-tailwind-css").addEventListener("click", () => {
-    const arch = state.data.archetypes[state.activeArchetype];
-    copyText(buildTokensCssForArchetype(arch, "tailwind"), `${arch.key} Tailwind v4 @theme`);
-  });
-  document.getElementById("copy-shadcn-css").addEventListener("click", () => {
-    const arch = state.data.archetypes[state.activeArchetype];
-    copyText(buildTokensCssForArchetype(arch, "shadcn"), `${arch.key} shadcn/ui theme`);
-  });
-  document.getElementById("copy-gate-btn").addEventListener("click", () =>
-    copyText(state.lastGateText, "Delivery Gate report")
-  );
-
-  const editor = document.getElementById("linter-input");
-  document.getElementById("auto-fix-btn").addEventListener("click", () => {
-    const { output, fixes } = autoFixSourceInBrowser(editor.value);
-    editor.value = output;
-    runBrowserLinter(editor.value);
-    announceCopy(fixes > 0 ? `Auto-fixed ${fixes} safe slop pattern(s)` : "No auto-fixable patterns remaining");
-  });
-  const sampleContainer = document.getElementById("audit-presets");
-  for (const [sampleKey, sample] of Object.entries(state.data.auditSamples)) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn";
-    btn.textContent = sample.label;
+  // Dropdown accessibility
+  for (const navItem of document.querySelectorAll(".nav-item")) {
+    const btn = navItem.querySelector(".nav-trigger");
     btn.addEventListener("click", () => {
-      editor.value = sample.code;
-      runBrowserLinter(editor.value);
+      const open = navItem.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      for (const other of document.querySelectorAll(".nav-item")) {
+        if (other !== navItem) {
+          other.classList.remove("open");
+          other.querySelector(".nav-trigger").setAttribute("aria-expanded", "false");
+        }
+      }
     });
-    sampleContainer.appendChild(btn);
-    if (sampleKey === "rawSlop") {
-      editor.value = sample.code;
+  }
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".nav-item")) {
+      for (const it of document.querySelectorAll(".nav-item")) {
+        it.classList.remove("open");
+        it.querySelector(".nav-trigger").setAttribute("aria-expanded", "false");
+      }
     }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      for (const it of document.querySelectorAll(".nav-item")) {
+        it.classList.remove("open");
+        it.querySelector(".nav-trigger").setAttribute("aria-expanded", "false");
+      }
+    }
+  });
+
+  document.getElementById("hero-copy-btn").addEventListener("click", () =>
+    copyText("npx github:mocasus/unprompted", "npx command")
+  );
+
+  // Section 01: UI 4-State Dock
+  for (const btn of document.querySelectorAll("[data-ui-idx]")) {
+    btn.addEventListener("click", () => setUiShowcaseState(Number(btn.dataset.uiIdx)));
   }
 
-  let debounceId = null;
-  editor.addEventListener("input", () => {
-    if (debounceId) clearTimeout(debounceId);
-    debounceId = setTimeout(() => runBrowserLinter(editor.value), 90);
+  // Section 02: Beyond the UI Tabs
+  const beyondTabs = document.getElementById("beyond-tabs");
+  state.data.beyondSkills.forEach((sk, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.role = "tab";
+    btn.className = "skill-card-btn";
+    btn.dataset.beyondIdx = String(idx);
+    btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+    btn.innerHTML = `<span class="skill-card-name">${sk.name}</span><span class="skill-card-tag">${sk.tagline}</span>`;
+    btn.addEventListener("click", () => setBeyondSkill(idx));
+    beyondTabs.appendChild(btn);
   });
-  runBrowserLinter(editor.value);
+  document.getElementById("beyond-desc").textContent = state.data.beyondSkills[0].summary;
 
-  const fgHex = document.getElementById("fg-hex");
-  const bgHex = document.getElementById("bg-hex");
-  const fgPicker = document.getElementById("fg-picker");
-  const bgPicker = document.getElementById("bg-picker");
+  // Section 03: Workspace Explorer
+  renderWorkspaceTree();
+  renderWorkspaceEditor();
+  document.getElementById("ide-copy-btn").addEventListener("click", () => {
+    const f = state.data.workspaceFiles[state.fileIdx];
+    copyText(f.lines.join("\n"), f.path);
+  });
 
-  fgHex.addEventListener("input", updateContrastWorkbench);
-  bgHex.addEventListener("input", updateContrastWorkbench);
-  fgPicker.addEventListener("input", () => {
-    fgHex.value = fgPicker.value;
-    updateContrastWorkbench();
-  });
-  bgPicker.addEventListener("input", () => {
-    bgHex.value = bgPicker.value;
-    updateContrastWorkbench();
-  });
-  document.getElementById("swap-colors").addEventListener("click", () => {
-    const tmp = fgHex.value;
-    fgHex.value = bgHex.value;
-    bgHex.value = tmp;
-    updateContrastWorkbench();
-  });
-  document.getElementById("test-low-contrast").addEventListener("click", () => {
-    fgHex.value = "#8e96a4";
-    bgHex.value = "#f6f3ec";
-    updateContrastWorkbench();
-  });
-  document.getElementById("test-active-archetype").addEventListener("click", () => {
-    const arch = state.data.archetypes[state.activeArchetype];
-    fgHex.value = arch.tokens["--fg-primary"];
-    bgHex.value = arch.tokens["--bg-canvas"];
-    updateContrastWorkbench();
-  });
-  updateContrastWorkbench();
-
-  for (const btn of document.querySelectorAll("[data-tier]")) {
+  // Section 04: 3-Stage + 6 Archetypes
+  for (const btn of document.querySelectorAll("[data-stage]")) {
     btn.addEventListener("click", () => {
-      state.activeTier = btn.dataset.tier;
-      for (const peer of document.querySelectorAll("[data-tier]")) {
-        peer.setAttribute("aria-pressed", peer === btn ? "true" : "false");
+      state.stageMode = btn.dataset.stage;
+      for (const p of document.querySelectorAll("[data-stage]")) {
+        p.setAttribute("aria-selected", p === btn ? "true" : "false");
       }
-      renderRulesLedger();
+      renderLiveStageCard();
     });
   }
-  document.getElementById("rule-search").addEventListener("input", (e) => {
-    state.ruleQuery = e.target.value;
-    renderRulesLedger();
-  });
-
-  renderRulesLedger();
-  renderInstallMatrix();
-
-  // Interactive Button & Spring Motion Lab wiring
-  const morphBtn = document.getElementById("demo-morph-btn");
-  const morphLabel = document.getElementById("demo-morph-label");
-  const morphKbd = document.getElementById("demo-morph-kbd");
-  let morphBusy = false;
-  morphBtn.addEventListener("click", () => {
-    if (morphBusy) return;
-    morphBusy = true;
-    morphLabel.textContent = "Signing bundle…";
-    morphKbd.style.display = "none";
-    setTimeout(() => {
-      morphLabel.textContent = "Published · 128ms";
-      setTimeout(() => {
-        morphLabel.textContent = "Publish release";
-        morphKbd.style.display = "inline-flex";
-        morphBusy = false;
-      }, 1600);
-    }, 650);
-  });
-
-  const ceramicBtn = document.getElementById("demo-ceramic-btn");
-  ceramicBtn.addEventListener("click", () => {
-    ceramicBtn.textContent = "Copied · 8f4c2a9";
-    setTimeout(() => {
-      ceramicBtn.textContent = "Copy SHA · 8f4c2a9";
-    }, 1400);
-  });
-
-  const segThumb = document.getElementById("demo-seg-thumb");
-  const segReadout = document.getElementById("demo-seg-readout");
-  const segTargets = ["production-ap-se3", "preview-pr-418", "audit-trail-immutable"];
-  for (const tab of document.querySelectorAll("[data-seg-idx]")) {
-    tab.addEventListener("click", () => {
-      const idx = Number(tab.dataset.segIdx);
-      segThumb.style.transform = `translateX(${idx * 100}%)`;
-      for (const peer of document.querySelectorAll("[data-seg-idx]")) {
-        peer.setAttribute("aria-selected", peer === tab ? "true" : "false");
+  const archWrap = document.getElementById("arch-pills");
+  for (const arch of Object.values(state.data.archetypes)) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "arch-pill";
+    b.setAttribute("aria-pressed", arch.key === state.archetype ? "true" : "false");
+    b.innerHTML = `<span class="swatch-dot" style="background:${arch.tokens["--accent"]}"></span>${arch.name}`;
+    b.addEventListener("click", () => {
+      state.archetype = arch.key;
+      state.stageMode = "craft";
+      for (const p of document.querySelectorAll("[data-stage]")) {
+        p.setAttribute("aria-selected", p.dataset.stage === "craft" ? "true" : "false");
       }
-      segReadout.textContent = `Active target: ${segTargets[idx]} · curve: cubic-bezier(0.16, 1, 0.3, 1)`;
+      for (const peer of archWrap.querySelectorAll(".arch-pill")) {
+        peer.setAttribute("aria-pressed", peer === b ? "true" : "false");
+      }
+      renderLiveStageCard();
     });
+    archWrap.appendChild(b);
+  }
+  renderLiveStageCard();
+
+  document.getElementById("exp-design-md").addEventListener("click", () =>
+    copyText(buildDesignMd(state.data.archetypes[state.archetype]), "DESIGN.md")
+  );
+  document.getElementById("exp-css").addEventListener("click", () =>
+    copyText(buildThemeExport(state.data.archetypes[state.archetype], "css"), "tokens.css")
+  );
+  document.getElementById("exp-tailwind").addEventListener("click", () =>
+    copyText(buildThemeExport(state.data.archetypes[state.archetype], "tailwind"), "Tailwind v4 @theme")
+  );
+  document.getElementById("exp-shadcn").addEventListener("click", () =>
+    copyText(buildThemeExport(state.data.archetypes[state.archetype], "shadcn"), "shadcn/ui theme")
+  );
+
+  // Section 05: Workbench Tabs
+  const switchWb = (mode) => {
+    document.getElementById("wb-panel-linter").hidden = mode !== "linter";
+    document.getElementById("wb-panel-contrast").hidden = mode !== "contrast";
+    for (const b of document.querySelectorAll("[data-wb]")) {
+      b.setAttribute("aria-selected", b.dataset.wb === mode ? "true" : "false");
+    }
+  };
+  for (const b of document.querySelectorAll("[data-wb]")) {
+    b.addEventListener("click", () => switchWb(b.dataset.wb));
+  }
+  for (const link of document.querySelectorAll("[data-wb-tab]")) {
+    link.addEventListener("click", () => switchWb(link.dataset.wbTab));
   }
 
-  document.getElementById("copy-button-css").addEventListener("click", () => {
-    const cssSnippet = [
-      ".btn-machined {",
-      "  display: inline-flex;",
-      "  align-items: center;",
-      "  gap: 0.55rem;",
-      "  padding: 0.55rem 0.65rem 0.55rem 0.95rem;",
-      "  border-radius: 9px;",
-      "  border: 0;",
-      "  background: linear-gradient(180deg, #2e2c29 0%, #151413 100%);",
-      "  color: #fcfbf8;",
-      "  font-weight: 600;",
-      "  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 0 0 1px #0e0d0c, 0 2px 5px rgba(0,0,0,0.18);",
-      "  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), filter 140ms cubic-bezier(0.22, 1, 0.36, 1);",
-      "}",
-      ".btn-machined:active { transform: translateY(1px) scale(0.985); }"
-    ].join("\n");
-    copyText(cssSnippet, "tactile button CSS");
+  const editor = document.getElementById("wb-code-input");
+  const sampleWrap = document.getElementById("wb-sample-btns");
+  Object.entries(state.data.auditSamples).forEach(([k, s]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "nav-trigger";
+    b.style.border = "1px solid rgba(255,255,255,0.14)";
+    b.textContent = s.label;
+    b.addEventListener("click", () => {
+      editor.value = s.code;
+      runLinter(editor.value);
+    });
+    sampleWrap.appendChild(b);
+    if (k === "rawSlop") editor.value = s.code;
   });
+  editor.addEventListener("input", () => runLinter(editor.value));
+  runLinter(editor.value);
+
+  document.getElementById("wb-autofix-btn").addEventListener("click", () => {
+    const { output, count } = autoFixInBrowser(editor.value);
+    editor.value = output;
+    runLinter(editor.value);
+    showToast(count > 0 ? `Auto-fixed ${count} safe slop defect(s)` : "No safe auto-fixes needed");
+  });
+  document.getElementById("wb-copy-gate").addEventListener("click", () =>
+    copyText(state.lastGate, "Delivery Gate")
+  );
+
+  document.getElementById("c-fg").addEventListener("input", updateContrast);
+  document.getElementById("c-bg").addEventListener("input", updateContrast);
+  updateContrast();
+
+  // Section 06: Agents & Install Tabs
+  const cloud = document.getElementById("agent-cloud");
+  for (const name of state.data.agents) {
+    const span = document.createElement("span");
+    span.className = "agent-chip";
+    span.textContent = name;
+    cloud.appendChild(span);
+  }
+  const setInstGroup = (grp) => {
+    state.installGroup = grp;
+    for (const b of document.querySelectorAll("[data-inst]")) {
+      b.setAttribute("aria-selected", b.dataset.inst === grp ? "true" : "false");
+    }
+    renderInstallCards();
+  };
+  for (const b of document.querySelectorAll("[data-inst]")) {
+    b.addEventListener("click", () => setInstGroup(b.dataset.inst));
+  }
+  for (const link of document.querySelectorAll("[data-install-tab]")) {
+    link.addEventListener("click", () => setInstGroup(link.dataset.installTab));
+  }
+  renderInstallCards();
 }
 
-initStudio();
+init();

@@ -41,53 +41,47 @@ Tanpa arahan yang tegas, hampir semua AI coding agent jatuh ke pola rata-rata st
 
 ## Sebelum dan sesudah
 
-Setiap pasang perbandingan di bawah menjalankan *brief* produk yang sama persis dua kali—dilengkapi **rekaman animasi 24fps** pada UI, tombol, navigasi keyboard, dan sentuhan mobile sehingga kualitas permukaan sekaligus fisika interaksinya langsung terlihat hidup.
+Setiap pasang perbandingan di bawah menjalankan *prompt* yang sama persis dua kali—sekali tanpa panduan, dan sekali dengan `/unprompted` aktif. Jelajahi seluruh kondisi secara interaktif di **[Live Showcase](https://mocasus.github.io/unprompted/)**.
 
-### UI (interaksi animasi 24fps)
+### UI
 
-Dengan `unprompted-ui` + `unprompted-direction`. Brief: *Toko kopi single-origin & pemilih gilingan (`Kaldera Roasters`)*.
+Dengan `unprompted-ui` + `unprompted-direction`.
 
-| **Sebelum: tanpa unprompted** | **Sesudah: `/unprompted` + `DESIGN.md` (`atelier`)** |
+| **Sebelum: tanpa `/unprompted`** | **Sesudah: `/unprompted` + `DESIGN.md`** |
 |:--|:--|
-| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Animasi Sebelum: bola blur ungu-pink berdenyut, judul gradasi pelangi, tombol membal jello scale-115, dan tiga kartu klaim palsu 10,000%" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="Animasi Sesudah: permukaan alabaster hangat dengan serif editorial, fotografi V60 studio, kapsul gilingan pegas, tombol taktil ber-keycap, dan notifikasi tas belanja" width="100%"></a> |
-| Keluaran AI tanpa panduan: bola neon berdenyut, teks pelangi, tombol membal `scale(1.13)`, dan tiga kartu karangan. | *Slop* dibersihkan oleh `/unprompted`; permukaan alabaster hangat, tipografi `Newsreader`, pemilih gilingan pegas, tombol taktil *machined*, dan fotografi disuplai oleh `DESIGN.md`. |
+| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Sebelum: tampilan hero AI tanpa panduan dengan teks gradasi neon ungu-pink, bola cahaya blur, klaim benchmark 0.0001ms palsu, dan tiga kartu statistik identik" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="Sesudah: latar lukisan minyak pegunungan senja, tipografi display tajam, bilah perintah kaca tenang, dan subjudul faktual" width="100%"></a> |
+| Keluaran AI tanpa panduan: latar gelap bising, gradasi neon ungu-ke-pink, bola blur bercahaya, klaim terminal `0.0001ms` palsu, dan tiga kartu seragam. | *Slop* dibersihkan oleh `/unprompted`; atmosfer lukisan senja, tipografi *display* terukur, dan bilah perintah kaca tenang disuplai oleh `DESIGN.md`. |
 
 Dua kondisi parsial berikut memperlihatkan mengapa filter dan arah desain saling membutuhkan:
 
 | **Parsial: filter saja (tanpa `DESIGN.md` / archetype)** | **Parsial: `DESIGN.md` saja (tanpa filter)** |
 |:--|:--|
-| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Parsial: filter unprompted tanpa DESIGN.md menghasilkan baseline gelap bersih dengan spesifikasi jujur dan tombol taktil" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Parsial: palet alabaster, font serif, dan foto DESIGN.md diterapkan tanpa filter, masih bocor slogan Supercharge dan kartu 10,000%" width="100%"></a> |
-| Semua klise dan angka palsu hilang, menyisakan baseline netral jujur (`DRAFT · NO DESIGN.MD`). | Palet alabaster, font serif, dan foto masuk, tetapi tanpa filter AI tetap menempelkan slogan *Supercharge* dan kartu `10,000%`. |
-
-### Tombol taktil, keycap & mikro-interaksi pegas (animasi 24fps)
-
-Dengan `unprompted-ui` (`U-19`, `U-20`, `U-30`, `U-32`). Mengganti kapsul gradasi neon datar dan pantulan `transition-all hover:scale-110` dengan *machined button* ber-bevel cahaya dalam `1px`, `<kbd>` keycap konsentris, kompresi tekan `:active`, perubahan status *in-place*, serta *segmented control* pegas:
-
-<a href="assets/compare/motion/before-after.webp"><img src="assets/compare/motion/before-after.webp" alt="Animasi Button dan Motion Lab membandingkan tombol neon membal dan tab kaku melawan tombol anodized taktil ber-rim cahaya 1px, keycap pintasan, animasi spinner-ke-centang, dan segmented control pegas" width="100%"></a>
+| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Parsial: filter unprompted tanpa DESIGN.md menghasilkan baseline gelap bersih bertanda DRAFT NO DESIGN.MD dengan teks jujur" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Parsial: lukisan senja dan tipografi DESIGN.md diterapkan tanpa filter, namun masih bocor slogan Supercharge dan kotak 10,000% ROI" width="100%"></a> |
+| Semua klise, bola cahaya, dan angka palsu hilang, menyisakan baseline netral jujur (`DRAFT · NO DESIGN.MD`). | Lukisan senja dan tipografi masuk, tetapi tanpa filter AI tetap menempelkan slogan *Supercharge* dan kotak `10,000% ROI` di atasnya. |
 
 ### Copywriting
 
-Dengan `unprompted-copywriting`. Brief: *Catatan rilis `kestrel v3.4.0`*.
+Dengan `unprompted-copywriting`. Prompt: *Tulis pengumuman rilis Discord untuk v2.1 CLI backup Postgres open-source (`pgvault`)*.
 
-<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Sebelum: pengumuman rilis penuh emoji roket/kilau, klise 'isn't just a broker', dan tombol 'Learn More'; Sesudah: kartu rilis lugas menyebutkan batching fsync 2ms yang memangkas latensi p99 dari 18.4ms ke 3.1ms" width="100%"></a>
+<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Sebelum: pengumuman rilis penuh sirine, roket, klise 'isn't just a minor patch', dan angka [X]% kosong; Sesudah: catatan rilis lugas pgvault 2.1 menyebutkan reuse kamus zstd pada arsip WAL dan retry S3 503 SlowDown" width="100%"></a>
 
-### Aksesibilitas & koreografi fokus keyboard (animasi 24fps)
+### Aksesibilitas
 
-Dengan `unprompted-a11y`. Menelusuri formulir webhook menggunakan tombol `Tab ⇥`, `Space`, dan `Enter ↵`:
+Dengan `unprompted-a11y`. Kartu *sign-in* workspace yang diaudit terhadap kontras WCAG 2.2 AA, pemasangan `<label>` eksplisit, pesan galat teks yang jelas, dan cincin `:focus-visible`:
 
-<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Animasi Aksesibilitas: menekan Tab di kiri tidak memunculkan indikator fokus sama sekali karena outline:none; menekan Tab di kanan memindahkan focus-visible ring konsentris 2px secara jelas antar elemen" width="100%"></a>
+<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Sebelum: label abu pucat rendah kontras, border merah tanpa pesan teks, dan tanpa indikator fokus; Sesudah: tipografi kontras tinggi, cincin fokus konsentris 2px, pesan error password eksplisit, dan tautan bergaris bawah" width="100%"></a>
 
-### Layout mobile & ergonomi sentuh (animasi 24fps)
+### Layout mobile & disiplin visualisasi data
 
-Dengan `unprompted-mobile` + `U-38`. Pemantau tagihan bulanan cloud pada layar ponsel `375px`:
+Dengan `unprompted-mobile` + `U-38`. Pemantau tagihan infrastruktur bulanan (`Kestrel`) pada layar ponsel sempit:
 
-<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Animasi Mobile: donat pelangi berputar dan tabel 5 kolom meluber ke samping di kiri vs ledger Rp 18.444.000 proporsional, batang alokasi monokrom, dan tombol sentuh taktil 48px di kanan" width="100%"></a>
+<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Sebelum: judul desktop terpotong, kartu KPI warna-warni sempit, dan tabel 4 kolom meluber ke samping; Sesudah: header tagihan $14,800.00 proporsional, batang progres monokrom, daftar layanan bertumpuk rapi, dan tombol ekspor penuh 48px" width="100%"></a>
 
 ### Kode sumber
 
-Dengan `unprompted-code`. Brief: *Verifikator signature webhook HMAC-SHA256 di TypeScript*.
+Dengan `unprompted-code`. Fungsi bantu *retry* unggahan segmen (`flush.ts`):
 
-<a href="assets/compare/code/before-after.webp"><img src="assets/compare/code/before-after.webp" alt="Sebelum: komentar pembatas ASCII, log penuh emoji, komentar pengulang baris kode, dan perbandingan === tidak aman; Sesudah: fungsi verifyWebhookSignature bersih memakai crypto.timingSafeEqual dengan satu komentar invariant" width="100%"></a>
+<a href="assets/compare/code/before-after.webp"><img src="assets/compare/code/before-after.webp" alt="Sebelum: komentar pembatas ASCII, console.log penuh emoji, dan komentar pengulang baris kode; Sesudah: fungsi flushSegment bersih yang hanya menyisakan komentar alasan throttling S3 503 SlowDown per prefix" width="100%"></a>
 
 ---
 
@@ -180,7 +174,7 @@ npx github:mocasus/unprompted doctor
 ```
 
 ```yaml
-- uses: mocasus/unprompted@v3.1.0
+- uses: mocasus/unprompted@v3.2.0
   with:
     path: ./src
     strict: "true"

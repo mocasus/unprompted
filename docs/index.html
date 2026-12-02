@@ -3,329 +3,459 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>/unprompted — Art-Directed Web Design &amp; Anti-Slop Studio for AI Agents</title>
-  <meta name="description" content="Interactive studio for /unprompted: preview 6 WCAG-verified industry design archetypes, run the 22-rule browser slop linter, solve contrast pairs, and install across 19 AI coding agents." />
+  <title>/unprompted | Rules &amp; Art Direction for AI Coding Agents</title>
+  <meta name="description" content="Open-source rule system &amp; art-direction engine for AI coding agents. 40 mandatory rules, six WCAG-verified archetypes, 25-rule CLI gate + auto-fixer, and 5-tool MCP server." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to interactive studio</a>
+  <a class="skip-link" href="#main-content">Skip to showcase</a>
 
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand-mark" href="#top" aria-label="/unprompted home">
-        <span class="brand-slash">/</span>unprompted
-      </a>
-      <nav class="nav-links" aria-label="Primary sections">
-        <a href="#archetypes">6 Archetypes</a>
-        <a href="#motion-lab">Button &amp; Motion Lab</a>
-        <a href="#slop-linter">Live Slop Linter</a>
-        <a href="#contrast-solver">WCAG Solver</a>
-        <a href="#rules-ledger">40 Rules</a>
-        <a href="#install">Install</a>
-        <a href="https://github.com/mocasus/unprompted" target="_blank" rel="noopener">GitHub</a>
+  <!-- Sticky Glass Top Navigation with Dropdowns -->
+  <header class="top-nav glass-surface">
+    <div class="container nav-inner">
+      <a class="wordmark" href="#top" aria-label="/unprompted home"><span>/</span>unprompted</a>
+
+      <nav class="nav-menu" aria-label="Primary navigation">
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false">
+            Install
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-panel">
+            <a class="drop-link" href="#install-hub">
+              <strong>CLI &amp; skills.sh Installer</strong>
+              <span>npx github:mocasus/unprompted across 19 agents</span>
+            </a>
+            <a class="drop-link" href="#install-hub" data-install-tab="plugins">
+              <strong>Native Plugin Marketplaces</strong>
+              <span>Antigravity, Claude Code, Codex, Cursor, Gemini CLI</span>
+            </a>
+            <a class="drop-link" href="#install-hub" data-install-tab="ci">
+              <strong>CI Gate, Auto-Fix &amp; MCP Server</strong>
+              <span>25-rule linter, GitHub Action &amp; 5-tool Stdio MCP</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false">
+            Skills
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-panel">
+            <a class="drop-link" href="#workspace-sec">
+              <strong>unprompted (Core)</strong>
+              <span>40 rules across 3 tiers &amp; mandatory Delivery Gate</span>
+            </a>
+            <a class="drop-link" href="#craft-sec">
+              <strong>unprompted-direction</strong>
+              <span>6 WCAG archetypes + Tailwind v4 &amp; shadcn exporters</span>
+            </a>
+            <a class="drop-link" href="#beyond-ui">
+              <strong>UI, Copy, A11y, Mobile &amp; Code</strong>
+              <span>Five specialized domain skills loaded on demand</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false">
+            Showcase
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-panel">
+            <a class="drop-link" href="#ui-showcase">
+              <strong>Section 01 • UI Design</strong>
+              <span>Four-state filter &amp; DESIGN.md comparison</span>
+            </a>
+            <a class="drop-link" href="#beyond-ui">
+              <strong>Section 02 • Beyond the UI</strong>
+              <span>Copywriting, source code, mobile reflow &amp; a11y</span>
+            </a>
+            <a class="drop-link" href="#craft-sec">
+              <strong>Section 03 • From Slop to Craft</strong>
+              <span>Live 3-stage + 6-archetype interactive preview</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false">
+            Playground
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-panel">
+            <a class="drop-link" href="#workbench-sec">
+              <strong>Live 25-Rule Slop Linter</strong>
+              <span>Audit JSX/HTML/CSS in-browser + 1-click Auto-Fix</span>
+            </a>
+            <a class="drop-link" href="#workbench-sec" data-wb-tab="contrast">
+              <strong>WCAG 2.2 Contrast Solver</strong>
+              <span>Hue-preserving accessible hex auto-solver</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false">
+            Docs
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-panel">
+            <a class="drop-link" href="https://github.com/mocasus/unprompted/blob/main/GUIDE.md" target="_blank" rel="noopener">
+              <strong>Setup &amp; Usage Guide</strong>
+              <span>During vs. After modes, hooks &amp; self-update</span>
+            </a>
+            <a class="drop-link" href="https://github.com/mocasus/unprompted/blob/main/skills/unprompted/SKILL.md" target="_blank" rel="noopener">
+              <strong>Core 40 Rules Spec</strong>
+              <span>Full U-01 through U-40 reference</span>
+            </a>
+            <a class="drop-link" href="https://github.com/mocasus/unprompted/releases" target="_blank" rel="noopener">
+              <strong>Releases &amp; Changelog</strong>
+              <span>v3.1.0 latest release notes</span>
+            </a>
+          </div>
+        </div>
       </nav>
+
+      <div class="nav-right">
+        <a class="gh-link" href="https://github.com/mocasus/unprompted" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.38-3.88-1.38-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="nav-cta-pill" href="#install-hub">Install /unprompted</a>
+      </div>
     </div>
   </header>
 
-  <div class="archetype-bar" id="archetypes" role="region" aria-label="Live Design Archetype Switcher">
-    <div class="shell archetype-bar-inner">
-      <span class="eyebrow-label">Live Studio Archetype</span>
-      <div class="archetype-pills" id="archetype-pills"></div>
-    </div>
-  </div>
-
   <main id="main-content">
-    <section class="masthead" id="top" aria-labelledby="hero-heading">
-      <div class="shell masthead-grid">
-        <div>
-          <div class="eyebrow-label tabular">Art-Directed Web Design Engine · v3.1.0 · Zero Dependencies</div>
-          <h1 class="masthead-title" id="hero-heading">
-            Replace statistical AI slop with verifiable design direction.
-          </h1>
-          <p class="masthead-lead">
-            Left unguided, coding agents converge on neon purple gradients, three identical shadow cards, low-contrast forms, and narrated comments. <strong>/unprompted</strong> pairs 40 craft rules and six WCAG-verified archetypes with a 25-rule CLI gate, deterministic auto-fixer, Tailwind v4 &amp; shadcn exporters, and a 5-tool MCP server.
+    <!-- SECTION 00: Full-Bleed Atmospheric Hero -->
+    <section class="hero-stage" id="top" aria-labelledby="hero-h1">
+      <div class="hero-bg" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <h1 class="hero-h1" id="hero-h1">Rules for AI coding agents</h1>
+        <p class="hero-sub">
+          A session filter and direction engine across UI, copywriting, accessibility, mobile, and code.
+          40 mandatory rules, six WCAG archetypes, and zero generic slop.
+        </p>
+
+        <div class="hero-cmd-pill">
+          <code>npx github:mocasus/unprompted</code>
+          <button type="button" class="icon-copy-btn" id="hero-copy-btn" aria-label="Copy npx install command">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+
+        <div class="hero-sub-pill-wrap">
+          <a class="hero-sub-pill" href="#install-hub">
+            Need native plugins or 19+ agent doors? <strong>Install /unprompted ›</strong>
+          </a>
+        </div>
+      </div>
+
+      <p class="hero-footnote">
+        /unprompted is a deterministic filter, not a cookie-cutter template. Visual soul belongs in your DESIGN.md—or six built-in archetypes.
+      </p>
+    </section>
+
+    <!-- SECTION 01: 4-State UI Design Interactive Showcase -->
+    <section class="showcase-light" id="ui-showcase" aria-labelledby="sec1-title">
+      <div class="container center-head">
+        <div class="floating-pill-dock" role="tablist" aria-label="Compare four UI generation states">
+          <div class="dock-thumb" id="ui-dock-thumb"></div>
+          <button type="button" role="tab" class="dock-btn" data-ui-idx="0" aria-selected="true">Default AI</button>
+          <button type="button" role="tab" class="dock-btn" data-ui-idx="1" aria-selected="false">/unprompted Only</button>
+          <button type="button" role="tab" class="dock-btn" data-ui-idx="2" aria-selected="false">DESIGN.md Only</button>
+          <button type="button" role="tab" class="dock-btn" data-ui-idx="3" aria-selected="false">/unprompted + DESIGN.md</button>
+        </div>
+
+        <div class="sec-kicker">Section 01 • User Interface</div>
+        <h2 class="sec-display" id="sec1-title">
+          Before &amp; After: <span class="ink-highlight">UI Design.</span>
+        </h2>
+        <p class="sec-lead">
+          The same brief, the same page, generated four times over.<br />
+          <strong>/unprompted</strong> clears the noise; <strong>DESIGN.md</strong> supplies direction.
+        </p>
+
+        <div class="stage-frame">
+          <img
+            id="ui-stage-img"
+            class="stage-img"
+            src="./assets/ui/without.webp"
+            width="2560"
+            height="1440"
+            alt="UI state preview"
+          />
+        </div>
+
+        <div class="stage-caption-bar" aria-live="polite">
+          <span class="stage-badge" id="ui-stage-badge">State 01 · Raw AI Generation</span>
+          <h3 id="ui-stage-title">Unguided LLM Output</h3>
+          <p id="ui-stage-desc">
+            Without rules or visual direction, the agent defaults to dark slate soup, purple-to-pink neon gradients, floating glow blobs, invented sub-millisecond benchmarks, and three identical stat cards.
           </p>
+        </div>
+      </div>
+    </section>
 
-          <div class="cli-bar">
-            <code>npx github:mocasus/unprompted</code>
-            <button type="button" class="btn btn-primary" id="copy-hero-cli">Copy command</button>
+    <!-- SECTION 02: Beyond the UI (Copywriting, Code, Mobile, A11y) -->
+    <section class="showcase-light" id="beyond-ui" aria-labelledby="sec2-title" style="background: #f5f4f0;">
+      <div class="container">
+        <div class="center-head">
+          <div class="sec-kicker">Section 02 • Domain Skills</div>
+          <h2 class="sec-display" id="sec2-title">
+            Before &amp; after, <span class="ink-highlight">beyond the UI.</span>
+          </h2>
+          <p class="sec-lead">
+            See what coding agents output by default versus what they ship under <strong>/unprompted</strong>. Select any domain skill below to compare side by side.
+          </p>
+        </div>
+
+        <div class="skill-selector-grid" role="tablist" aria-label="Domain skill comparisons" id="beyond-tabs"></div>
+
+        <div class="stage-frame">
+          <img
+            id="beyond-stage-img"
+            class="stage-img"
+            src="./assets/copywriting.webp"
+            width="2560"
+            height="1400"
+            alt="Domain skill before and after comparison"
+          />
+        </div>
+
+        <div class="stage-caption-bar" aria-live="polite">
+          <span class="stage-badge tabular" id="beyond-rules">U-05 · U-06 · U-07 · U-26 · U-27</span>
+          <h3 id="beyond-title">unprompted-copywriting</h3>
+          <p id="beyond-desc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: Kinetic Manifesto + Interactive Workspace Explorer -->
+    <section class="studio-dark" id="workspace-sec" aria-labelledby="manifesto-title">
+      <div class="container">
+        <div class="manifesto-split">
+          <div>
+            <div class="sec-kicker" style="color: rgba(255,255,255,0.5);">Section 03 • Separation of Concerns</div>
+            <h2 class="manifesto-h2" id="manifesto-title">
+              /unprompted clears the noise.<br />
+              <span>DESIGN.md sets the style.</span>
+            </h2>
           </div>
 
-          <div class="masthead-meta tabular">
-            <span>7 modular skills</span>
-            <span>25-rule gate + auto-fix</span>
-            <span>Tailwind v4 &amp; shadcn</span>
-            <a class="prose-link" href="https://github.com/mocasus/unprompted" target="_blank" rel="noopener">Read source &amp; docs on GitHub</a>
+          <div class="role-pair">
+            <div class="role-box">
+              <strong>What /unprompted does</strong>
+              <p>Purges statistical AI clichés across UI, SVGs, prose, accessibility, mobile reflow, and code comments—verified deterministically by a 25-rule CLI &amp; MCP gate.</p>
+            </div>
+            <div class="role-box">
+              <strong>What DESIGN.md does</strong>
+              <p>Defines your brand palette, typography, surface polarity, and spatial rhythm in plain Markdown—either written by you, extracted from a reference page, or scaffolded from six built-in archetypes.</p>
+            </div>
           </div>
         </div>
 
-        <aside class="spec-sheet" aria-label="Active archetype specification">
-          <div class="spec-header">
-            <h2 class="spec-name" id="spec-name">Atelier — Warm Craft &amp; Storefront</h2>
-            <span class="eyebrow-label">WCAG 2.2 AA/AAA</span>
+        <div class="ide-shell" aria-label="Interactive project workspace explorer">
+          <div class="ide-titlebar">
+            <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span id="ide-active-path">project / skills/unprompted/SKILL.md</span>
+            <button type="button" class="nav-trigger" id="ide-copy-btn" style="height:28px;font-size:0.75rem;">Copy file</button>
           </div>
 
-          <div class="token-strip" id="token-strip"></div>
+          <div class="ide-body">
+            <div class="ide-sidebar" role="tablist" aria-label="Workspace files" id="ide-tree"></div>
+            <div class="ide-editor tabular" id="ide-code" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <ul class="spec-rows">
-            <li>
-              <span class="spec-key">Polarity</span>
-              <span class="spec-val" id="spec-polarity">Warm Alabaster Light</span>
-            </li>
-            <li>
-              <span class="spec-key">Type Pairing</span>
-              <span class="spec-val" id="spec-fonts">Newsreader + Plus Jakarta Sans</span>
-            </li>
-            <li>
-              <span class="spec-key">Radii</span>
-              <span class="spec-val tabular" id="spec-radii">4px controls · 8px panels</span>
-            </li>
-            <li>
-              <span class="spec-key">Built For</span>
-              <span class="spec-val" id="spec-bestfor">E-commerce, studios, hospitality</span>
-            </li>
-          </ul>
+    <!-- SECTION 04: From Slop to Craft + 6 Live Industry Archetypes -->
+    <section class="showcase-light" id="craft-sec" aria-labelledby="craft-title">
+      <div class="container">
+        <div class="center-head">
+          <div class="sec-kicker">Section 04 • Live Transformation &amp; Six Archetypes</div>
+          <h2 class="sec-display" id="craft-title">
+            From slop <span class="ink-highlight">to craft.</span>
+          </h2>
+          <p class="sec-lead">
+            Step from raw LLM output to a filtered structure—then switch live across all <strong>six WCAG-verified /unprompted archetypes</strong> and export ready-to-paste tokens.
+          </p>
+        </div>
 
-          <code class="spec-cli-line" id="spec-cli-cmd">
-            npx github:mocasus/unprompted init-design --archetype atelier --with-tokens
+        <div class="transform-toolbar">
+          <div class="stage-three-dock" role="tablist" aria-label="Transformation stage">
+            <button type="button" role="tab" class="stage-step-btn" data-stage="slop" aria-selected="false">01 · Slop AI</button>
+            <button type="button" role="tab" class="stage-step-btn" data-stage="filtered" aria-selected="false">02 · Filtered</button>
+            <button type="button" role="tab" class="stage-step-btn" data-stage="craft" aria-selected="true">03 · Craft + Archetype</button>
+          </div>
+
+          <div class="arch-pills" id="arch-pills" aria-label="Choose active design archetype"></div>
+        </div>
+
+        <div class="stage-transform-card" id="live-stage-card" aria-live="polite"></div>
+
+        <div class="export-bar">
+          <code style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--fg-secondary);" id="export-cli-line">
+            npx github:mocasus/unprompted init-design --archetype atelier --format shadcn
           </code>
-
-          <div class="spec-actions">
-            <button type="button" class="btn btn-primary" id="copy-design-md">Copy DESIGN.md</button>
-            <button type="button" class="btn" id="copy-tokens-css">CSS Tokens</button>
-            <button type="button" class="btn" id="copy-tailwind-css">Tailwind v4</button>
-            <button type="button" class="btn" id="copy-shadcn-css">shadcn/ui</button>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="studio-section" id="motion-lab" aria-labelledby="motion-heading">
-      <div class="shell">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow-label">Interactive Tactile Craft Workbench</div>
-            <h2 class="section-title" id="motion-heading">Machined Buttons, Keycaps &amp; Spring Choreography</h2>
-            <p class="section-desc">
-              Click the controls below to feel the difference between lifeless flat rectangles and physics-grounded buttons with 1px inner specular rims, concentric shortcut keycaps, in-place state morphing, and sliding pill tracks.
-            </p>
-          </div>
-          <button type="button" class="btn" id="copy-button-css">Copy Tactile Button CSS</button>
-        </div>
-
-        <div class="workbench-matrix">
-          <div class="workbench-pane">
-            <div class="eyebrow-label" style="margin-bottom: 0.75rem;">1. Specular Bevel + 1px Active Press + State Morph</div>
-            <div class="preset-row" style="align-items: center; margin-bottom: 1.35rem;">
-              <button type="button" class="btn btn-primary tabular" id="demo-morph-btn">
-                <span id="demo-morph-label">Publish release</span>
-                <kbd class="keycap-hint" id="demo-morph-kbd">⌘↵</kbd>
-              </button>
-              <button type="button" class="btn tabular" id="demo-ceramic-btn">Copy SHA · 8f4c2a9</button>
-            </div>
-            <p class="section-desc" style="font-size: 0.85rem;">
-              Top inner specular highlight (<code>inset 0 1px 0 rgba(255,255,255,0.22)</code>), outer <code>1px</code> bezel, <code>translateY(1px) scale(0.985)</code> compression, and zero-layout-shift async confirmation.
-            </p>
-          </div>
-
-          <div class="workbench-pane">
-            <div class="eyebrow-label" style="margin-bottom: 0.75rem;">2. Recessed Track + Spring-Gliding Ceramic Thumb</div>
-            <div class="seg-track-live" role="tablist" aria-label="Deployment environment">
-              <div class="seg-thumb-live" id="demo-seg-thumb"></div>
-              <button type="button" role="tab" class="seg-btn-live" data-seg-idx="0" aria-selected="true">Production</button>
-              <button type="button" role="tab" class="seg-btn-live" data-seg-idx="1" aria-selected="false">Preview</button>
-              <button type="button" role="tab" class="seg-btn-live" data-seg-idx="2" aria-selected="false">Audit Log</button>
-            </div>
-            <p class="section-desc tabular" id="demo-seg-readout" style="font-size: 0.85rem; margin-top: 1rem;">
-              Active target: production-ap-se3 · curve: cubic-bezier(0.16, 1, 0.3, 1)
-            </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="tactile-btn tactile-btn-dark" id="exp-design-md">Copy DESIGN.md</button>
+            <button type="button" class="tactile-btn" id="exp-css">tokens.css</button>
+            <button type="button" class="tactile-btn" id="exp-tailwind">Tailwind v4</button>
+            <button type="button" class="tactile-btn" id="exp-shadcn">shadcn/ui</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="studio-section" id="slop-linter" aria-labelledby="linter-heading">
-      <div class="shell">
-        <div class="section-head">
+    <!-- SECTION 05: Live Browser Slop Linter + Auto-Fix & WCAG Solver -->
+    <section class="studio-dark" id="workbench-sec" aria-labelledby="wb-title">
+      <div class="container">
+        <div class="transform-toolbar" style="margin-bottom: 2rem;">
           <div>
-            <div class="eyebrow-label">Deterministic Verification Workbench 01</div>
-            <h2 class="section-title" id="linter-heading">Live Browser Slop Linter</h2>
-            <p class="section-desc">
-              Paste JSX, TSX, HTML, Vue, Svelte, or CSS below, or switch between raw LLM output and art-directed code to inspect real-time rule diagnostics and the Delivery Gate block.
-            </p>
+            <div class="sec-kicker" style="color: rgba(255,255,255,0.5);">Section 05 • Deterministic Verification Engine</div>
+            <h2 class="manifesto-h2" id="wb-title" style="font-size: clamp(1.85rem, 3vw, 2.75rem);">
+              Audit &amp; solve right in the browser.
+            </h2>
+          </div>
+
+          <div class="stage-three-dock" style="background: #1a1b22;" role="tablist" aria-label="Verification tool">
+            <button type="button" role="tab" class="stage-step-btn" data-wb="linter" aria-selected="true">25-Rule Slop Linter</button>
+            <button type="button" role="tab" class="stage-step-btn" data-wb="contrast" aria-selected="false">WCAG 2.2 Contrast Solver</button>
           </div>
         </div>
 
-        <div class="workbench-matrix">
-          <div class="workbench-pane">
-            <div class="preset-row" id="audit-presets" aria-label="Sample code presets"></div>
-            <div class="score-header" style="margin-bottom: 0.45rem;">
-              <label class="field-label" for="linter-input" style="margin-bottom: 0;">Component or stylesheet source</label>
-              <button type="button" class="btn btn-primary" id="auto-fix-btn">Auto-fix safe slop</button>
+        <!-- Tab 1: Linter -->
+        <div id="wb-panel-linter" class="workbench-grid">
+          <div class="wb-pane">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;gap:8px;" id="wb-sample-btns"></div>
+              <button type="button" class="nav-cta-pill" id="wb-autofix-btn" style="cursor:pointer;">Auto-fix safe slop</button>
             </div>
-            <textarea id="linter-input" class="code-editor" spellcheck="false"></textarea>
+            <label class="wb-label" for="wb-code-input">Paste JSX, TSX, HTML, Vue, Svelte, or CSS</label>
+            <textarea id="wb-code-input" class="wb-textarea" spellcheck="false"></textarea>
           </div>
 
-          <div class="workbench-pane">
-            <div class="score-header">
-              <span class="score-big tabular" id="audit-score">100/100 · Grade A</span>
-              <span class="verdict-tag verdict-pass" id="audit-verdict">PASS</span>
+          <div class="wb-pane">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
+              <span class="tabular" style="font-family:var(--font-mono);font-size:1.75rem;font-weight:700;" id="wb-score">0/100 · Grade F</span>
+              <span class="stage-badge" id="wb-verdict" style="background:rgba(255,255,255,0.1);color:#fff;border:0;">FAIL</span>
             </div>
-            <div class="luminance-track" aria-hidden="true">
-              <div class="luminance-fill" id="audit-bar" style="width: 100%;"></div>
+            <ul id="wb-findings" style="list-style:none;padding:0;margin:0 0 14px;max-height:175px;overflow-y:auto;font-size:0.82rem;border-top:1px solid rgba(255,255,255,0.08);"></ul>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-family:var(--font-mono);font-size:0.74rem;color:rgba(255,255,255,0.55);">UNPROMPTED DELIVERY GATE</span>
+              <button type="button" class="nav-trigger" id="wb-copy-gate" style="height:28px;font-size:0.75rem;">Copy Gate</button>
             </div>
-
-            <div class="eyebrow-label" style="margin-bottom: 0.4rem;">Diagnostics</div>
-            <ul class="findings-list" id="audit-findings" aria-live="polite"></ul>
-
-            <div class="score-header" style="margin-bottom: 0.45rem;">
-              <span class="eyebrow-label">Mandatory Delivery Gate Output</span>
-              <button type="button" class="btn" id="copy-gate-btn">Copy Gate</button>
-            </div>
-            <pre class="gate-pre" id="audit-gate"></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="studio-section" id="contrast-solver" aria-labelledby="contrast-heading">
-      <div class="shell">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow-label">Deterministic Verification Workbench 02</div>
-            <h2 class="section-title" id="contrast-heading">WCAG 2.2 Contrast Verifier &amp; Hex Auto-Solver</h2>
-            <p class="section-desc">
-              Never eyeball muted text on tinted paper or dark surfaces. Test any foreground/background pair—when contrast falls short, the hue-preserving binary-search solver computes the nearest passing AA and AAA hex values.
-            </p>
+            <pre class="wb-gate" id="wb-gate-out"></pre>
           </div>
         </div>
 
-        <div class="workbench-matrix">
-          <div class="workbench-pane">
-            <div class="preset-row">
-              <button type="button" class="btn" id="test-low-contrast">Test failing muted grey (#8e96a4)</button>
-              <button type="button" class="btn" id="test-active-archetype">Load active archetype pair</button>
-              <button type="button" class="btn" id="swap-colors">Swap foreground / background</button>
-            </div>
-
-            <div class="color-pair-grid">
+        <!-- Tab 2: Contrast Solver -->
+        <div id="wb-panel-contrast" class="workbench-grid" hidden>
+          <div class="wb-pane">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
               <div>
-                <label class="field-label" for="fg-hex">Foreground hex</label>
-                <div class="hex-control">
-                  <input type="color" id="fg-picker" class="color-swatch-input" value="#8e96a4" aria-label="Foreground color picker" />
-                  <input type="text" id="fg-hex" class="text-input tabular" value="#8e96a4" maxlength="7" />
-                </div>
+                <label class="wb-label" for="c-fg">Foreground Hex</label>
+                <input id="c-fg" type="text" class="wb-input tabular" value="#8e96a4" maxlength="7" />
               </div>
               <div>
-                <label class="field-label" for="bg-hex">Background hex</label>
-                <div class="hex-control">
-                  <input type="color" id="bg-picker" class="color-swatch-input" value="#f6f3ec" aria-label="Background color picker" />
-                  <input type="text" id="bg-hex" class="text-input tabular" value="#f6f3ec" maxlength="7" />
-                </div>
+                <label class="wb-label" for="c-bg">Background Hex</label>
+                <input id="c-bg" type="text" class="wb-input tabular" value="#f6f3ec" maxlength="7" />
               </div>
             </div>
-
-            <div class="contrast-specimen" id="contrast-specimen">
-              <h3>Quarterly settlement reconciliation</h3>
-              <p>
-                Body prose below 24px requires at least 4.5:1 luminance contrast against its rendered surface so secondary metadata remains effortless to read.
-              </p>
-              <span class="contrast-specimen-chip">Interactive boundary &gt;= 3.0:1</span>
+            <div id="c-preview" style="padding:22px;border-radius:14px;background:#f6f3ec;color:#8e96a4;">
+              <div style="font-family:var(--font-serif);font-size:1.5rem;font-weight:600;margin-bottom:6px;">Editorial contrast specimen</div>
+              <p style="margin:0;font-size:0.92rem;">Normal body text below 24px requires at least 4.5:1 luminance contrast against its surface.</p>
             </div>
           </div>
 
-          <div class="workbench-pane">
-            <div class="eyebrow-label">Measured Luminance Ratio</div>
-            <div class="score-big tabular" id="contrast-ratio" style="margin: 0.35rem 0 1rem;">2.75 : 1</div>
-
-            <div class="wcag-grid tabular">
-              <div class="wcag-cell">
-                AA Body (4.5:1)
-                <strong id="wcag-aa">FAIL</strong>
-              </div>
-              <div class="wcag-cell">
-                AAA Body (7.0:1)
-                <strong id="wcag-aaa">FAIL</strong>
-              </div>
-              <div class="wcag-cell">
-                Large / UI (3.0:1)
-                <strong id="wcag-large">FAIL</strong>
-              </div>
-            </div>
-
-            <div class="solver-box" id="solver-box" aria-live="polite"></div>
+          <div class="wb-pane">
+            <div style="font-family:var(--font-mono);font-size:0.75rem;color:rgba(255,255,255,0.55);">MEASURED RATIO</div>
+            <div class="tabular" id="c-ratio" style="font-family:var(--font-mono);font-size:2.2rem;font-weight:700;margin:4px 0 14px;">2.75 : 1</div>
+            <div class=" tabular" id="c-badges" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;font-family:var(--font-mono);font-size:0.8rem;"></div>
+            <div id="c-solver" style="padding:14px;border-radius:12px;background:rgba(255,255,255,0.06);font-size:0.85rem;"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="studio-section" id="rules-ledger" aria-labelledby="rules-heading">
-      <div class="shell">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow-label">Complete Specification Index</div>
-            <h2 class="section-title" id="rules-heading">The 40 Anti-Slop &amp; Craft Rules</h2>
-          </div>
-          <span class="eyebrow-label tabular" id="rules-count">Showing 40 of 40 rules</span>
+    <!-- SECTION 06: 19+ Supported Agents & Install Hub -->
+    <section class="showcase-light" id="install-hub" aria-labelledby="install-title">
+      <div class="container">
+        <div class="center-head">
+          <div class="sec-kicker">Section 06 • Universal Ecosystem</div>
+          <h2 class="sec-display" id="install-title">
+            Supports <span class="ink-highlight">19+ agents.</span>
+          </h2>
+          <p class="sec-lead">
+            One interactive installer, native plugin marketplaces, composite GitHub Action, and a zero-dependency Stdio MCP server.
+          </p>
         </div>
 
-        <div class="filter-toolbar">
-          <div class="archetype-pills" role="group" aria-label="Filter rules by severity tier">
-            <button type="button" class="pill-btn" data-tier="all" aria-pressed="true">All 40</button>
-            <button type="button" class="pill-btn" data-tier="1" aria-pressed="false">Tier 1 · Hard Blockers (12)</button>
-            <button type="button" class="pill-btn" data-tier="2" aria-pressed="false">Tier 2 · Craft Defects (16)</button>
-            <button type="button" class="pill-btn" data-tier="3" aria-pressed="false">Tier 3 · Liveliness &amp; SVG Restraint (12)</button>
-          </div>
-          <div class="search-wrap">
-            <label class="field-label" for="rule-search">Filter by rule ID, domain, or keyword</label>
-            <input type="search" id="rule-search" class="text-input" placeholder="Search U-37, SVG, contrast, mobile..." />
-          </div>
-        </div>
+        <div class="agent-cloud" id="agent-cloud"></div>
 
-        <table class="ledger-table">
-          <thead>
-            <tr>
-              <th scope="col">ID</th>
-              <th scope="col">Tier</th>
-              <th scope="col">Domain</th>
-              <th scope="col">Rule &amp; Engineering Requirement</th>
-            </tr>
-          </thead>
-          <tbody id="rules-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="studio-section" id="install" aria-labelledby="install-heading">
-      <div class="shell">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow-label">Multi-Provider Distribution</div>
-            <h2 class="section-title" id="install-heading">Install Across 19 Agent Environments</h2>
-            <p class="section-desc">
-              Ship the seven progressive skills, CLI verifiers, and zero-dependency Stdio MCP server into your preferred coding agent in one command.
-            </p>
+        <div class="center-head" style="margin-bottom: 1.75rem;">
+          <div class="stage-three-dock" role="tablist" aria-label="Install method">
+            <button type="button" role="tab" class="stage-step-btn" data-inst="cli" aria-selected="true">CLI &amp; skills.sh</button>
+            <button type="button" role="tab" class="stage-step-btn" data-inst="plugins" aria-selected="false">Native Plugin Doors</button>
+            <button type="button" role="tab" class="stage-step-btn" data-inst="ci" aria-selected="false">CI, Exporters &amp; MCP</button>
           </div>
         </div>
 
-        <div class="install-list" id="install-list"></div>
+        <div class="install-cards" id="install-cards"></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span><strong>/unprompted</strong> v3.1.0 · Built on stock Node.js 20+ with zero external dependencies.</span>
-      <span>
-        MIT License · <a class="prose-link" href="https://github.com/mocasus/unprompted">github.com/mocasus/unprompted</a>
-      </span>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="wordmark" style="margin-bottom: 0.75rem;"><span>/</span>unprompted</div>
+          <p style="font-size: 0.85rem; line-height: 1.6; max-width: 34ch; margin: 0;">
+            Art-directed web design engine &amp; anti-slop filter for AI coding agents. 40 rules, six WCAG archetypes, and deterministic CLI &amp; MCP gates.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Showcase</h4>
+          <a href="#ui-showcase">UI Design (4 States)</a>
+          <a href="#beyond-ui">Beyond the UI</a>
+          <a href="#workspace-sec">Workspace Explorer</a>
+          <a href="#craft-sec">6 Design Archetypes</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Verification</h4>
+          <a href="#workbench-sec">25-Rule Slop Linter</a>
+          <a href="#workbench-sec" data-wb-tab="contrast">WCAG Contrast Solver</a>
+          <a href="#install-hub">Install Across 19 Agents</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Project</h4>
+          <a href="https://github.com/mocasus/unprompted" target="_blank" rel="noopener">GitHub Repository</a>
+          <a href="https://github.com/mocasus/unprompted/blob/main/GUIDE.md" target="_blank" rel="noopener">Documentation Guide</a>
+          <a href="https://github.com/mocasus/unprompted/blob/main/README.id.md" target="_blank" rel="noopener">Bahasa Indonesia</a>
+          <a href="https://github.com/mocasus/unprompted/releases" target="_blank" rel="noopener">Releases (v3.2.0)</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>v3.2.0 · MIT License · Created by mocasus</span>
+        <a href="#top" style="color: rgba(255,255,255,0.75); text-decoration: none;">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 
-  <div class="sr-status" id="copy-toast" role="status" aria-live="polite"></div>
+  <div class="toast-pill" id="toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="./app.mjs"></script>
 </body>
