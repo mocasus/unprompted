@@ -200,7 +200,7 @@ npx github:mocasus/unprompted doctor
 ### GitHub Action (`action.yml`) & 5-Tool Stdio MCP Server
 
 ```yaml
-- uses: mocasus/unprompted@v3.2.0
+- uses: mocasus/unprompted@v4.0.0
   with:
     path: ./src
     strict: "true"

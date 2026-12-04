@@ -1,6 +1,6 @@
 {
   "name": "unprompted",
-  "version": "3.3.0",
+  "version": "4.0.0",
   "description": "Unprompted: Anti-Slop Rules, DESIGN.md Direction & Automated Verification for AI Coding Agents. Loads as seven modular skills.",
   "author": {
     "name": "mocasus"

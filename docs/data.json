@@ -1,5 +1,5 @@
 {
-  "version": "3.3.0",
+  "version": "4.0.0",
   "fixEmojis": ["✨", "🚀", "⚡", "🔥", "💡", "🎯", "🎉"],
   "uiStates": [
     {
@@ -78,7 +78,7 @@
       "lines": [
         "---",
         "name: unprompted",
-        "version: 3.3.0",
+        "version: 4.0.0",
         "description: Core 67-check Direction Protocol & Evidence Gate",
         "---",
         "",
@@ -99,7 +99,7 @@
       "lines": [
         "---",
         "name: unprompted-direction",
-        "version: 3.3.0",
+        "version: 4.0.0",
         "---",
         "",
         "## Seven Built-In WCAG 2.2 Archetypes",
@@ -120,7 +120,7 @@
       "lines": [
         "---",
         "name: unprompted-ui",
-        "version: 3.3.0",
+        "version: 4.0.0",
         "---",
         "",
         "## Spatial Rhythm, SVGs & Tactile Controls",
@@ -139,7 +139,7 @@
       "lines": [
         "---",
         "name: unprompted-copywriting",
-        "version: 3.3.0",
+        "version: 4.0.0",
         "---",
         "",
         "## Direct Human Prose Cadence",
@@ -157,7 +157,7 @@
       "lines": [
         "---",
         "name: unprompted-a11y",
-        "version: 3.3.0",
+        "version: 4.0.0",
         "---",
         "",
         "## Contrast Auto-Solver & Keyboard Semantics",
@@ -175,7 +175,7 @@
       "lines": [
         "---",
         "name: unprompted-mobile",
-        "version: 3.3.0",
+        "version: 4.0.0",
         "---",
         "",
         "## 320px+ Fluid Reflow & Touch Ergonomics",
@@ -193,7 +193,7 @@
       "lines": [
         "---",
         "name: unprompted-code",
-        "version: 3.3.0",
+        "version: 4.0.0",
         "---",
         "",
         "## Human-Written Source Hygiene",
@@ -681,6 +681,6 @@
     { "group": "ci", "iconId": "amp", "agent": "25-Check Direction Audit + Auto-Fix", "cmd": "npx github:mocasus/unprompted audit ./src --strict && npx github:mocasus/unprompted fix ./src --dry-run" },
     { "group": "ci", "iconId": "cursor", "agent": "Tailwind v4 / shadcn Exporter", "cmd": "npx github:mocasus/unprompted init-design --archetype brutalist --format shadcn" },
     { "group": "ci", "iconId": "claude", "agent": "5-Tool Stdio MCP Server", "cmd": "npx --yes github:mocasus/unprompted mcp" },
-    { "group": "ci", "iconId": "copilot", "agent": "GitHub Action Gate", "cmd": "uses: mocasus/unprompted@v3.3.0" }
+    { "group": "ci", "iconId": "copilot", "agent": "GitHub Action Gate", "cmd": "uses: mocasus/unprompted@v4.0.0" }
   ]
 }

@@ -175,7 +175,7 @@ npx github:mocasus/unprompted doctor
 ```
 
 ```yaml
-- uses: mocasus/unprompted@v3.2.0
+- uses: mocasus/unprompted@v4.0.0
   with:
     path: ./src
     strict: "true"

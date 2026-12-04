@@ -8,7 +8,7 @@
     {
       "name": "unprompted",
       "source": "./",
-      "version": "3.3.0",
+      "version": "4.0.0",
       "description": "Stops generic AI slop across UI, copywriting, accessibility, mobile layout, and code. Ships as seven modular skills plus automated CLI verifiers."
     }
   ]
