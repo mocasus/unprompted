@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * unprompted-direction — Art-Directed Archetype Engine, Validator & Extractor
- * Ships 6 contrast-verified web design archetypes (`atelier`, `ledger`, `press`,
- * `instrument`, `nordic`, `brutalist`), plus DESIGN.md validation & extraction.
+ * Ships 7 contrast-verified web design archetypes (`atelier`, `ledger`, `press`,
+ * `instrument`, `nordic`, `brutalist`, `glass`), plus DESIGN.md validation & extraction.
  * Repository: https://github.com/mocasus/unprompted
  */
 
@@ -163,6 +163,31 @@ export const DESIGN_ARCHETYPES = {
     },
     motif: "Visible 1px full-bleed structural grid lines, oversized typographic scale, zero drop shadows",
     radii: "0px sharp corners across all surfaces and buttons"
+  },
+  glass: {
+    label: "Glassmorph — Spatial Translucent Depth",
+    bestFor: "Spatial web apps, creative media suites, AI desktop overlays, modern macOS/visionOS interfaces",
+    referenceWorld: "Smoked architectural glass, 1px specular top-edge catchlights & deep twilight horizon",
+    polarity: "Atmospheric Smoked Glass Dark",
+    density: "Layered Spatial",
+    tokens: {
+      "--bg-canvas": "#0b0f17",
+      "--bg-surface": "#131926",
+      "--bg-subtle": "#1c2436",
+      "--fg-primary": "#f8fafc",
+      "--fg-secondary": "#cbd5e1",
+      "--fg-muted": "#94a3b8",
+      "--border-hairline": "rgba(248, 250, 252, 0.16)",
+      "--accent": "#7dd3fc",
+      "--accent-fg": "#081018"
+    },
+    fonts: {
+      display: '"Outfit", "Plus Jakarta Sans", system-ui, sans-serif',
+      sans: '"Inter", system-ui, sans-serif',
+      mono: '"JetBrains Mono", ui-monospace, monospace'
+    },
+    motif: "Translucent smoked-glass planes with 1px inner specular highlight rims over calm atmospheric photography (max 2 blur layers)",
+    radii: "14px controls, 20px concentric spatial panes"
   }
 };
 
@@ -170,7 +195,10 @@ const PRESET_ALIASES = {
   "editorial-paper": "atelier",
   "obsidian-terminal": "instrument",
   "swiss-mineral": "ledger",
-  "industrial-cobalt": "nordic"
+  "industrial-cobalt": "nordic",
+  "minimalist": "nordic",
+  "glassmorph": "glass",
+  "spatial": "glass"
 };
 
 // Backwards-compatible export for MCP server & tests

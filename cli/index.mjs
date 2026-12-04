@@ -43,7 +43,7 @@ function printHelp() {
   console.log(`
   Subcommands:
     (no args)                      Interactive setup wizard
-    audit [paths...] [--strict]    Run 25-rule slop linter (UI, SVGs, copy, a11y, mobile, code)
+    audit [paths...] [--strict]    Run 25 automated + 42 evidence checks across 6 contracts
     fix [paths...] [--dry-run]     Deterministically auto-fix safe CSS, a11y & comment slop
     init-design [--archetype <id>] Scaffold DESIGN.md (+ --with-tokens / --format tailwind|shadcn)
     validate-design [path]         Validate DESIGN.md sections & WCAG 2.2 contrast

@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { auditFileContent, fixFileContent, formatDeliveryGate, runAudit } from "../skills/unprompted/scripts/slop-audit.mjs";
+import { EVIDENCE_CHECKS, auditFileContent, fixFileContent, formatDeliveryGate, runAudit } from "../skills/unprompted/scripts/slop-audit.mjs";
 import { auditCssTokens, evaluatePair } from "../skills/unprompted-a11y/scripts/contrast-check.mjs";
 import {
   DESIGN_PRESETS,
@@ -64,9 +64,11 @@ test("All 7 modular skills contain valid agentskills.io frontmatter and standalo
   }
 
   const singleFile = fs.readFileSync(path.join(REPO_ROOT, "unprompted.md"), "utf8");
-  assert.match(singleFile, /UNPROMPTED DELIVERY GATE/);
-  assert.match(singleFile, /`U-01`/);
-  assert.match(singleFile, /`U-40`/);
+  assert.match(singleFile, /UNPROMPTED DIRECTION REPORT/);
+  assert.match(singleFile, /`D-01`/);
+  assert.match(singleFile, /`E-11`/);
+  assert.match(singleFile, /67 checks/);
+  assert.doesNotMatch(singleFile, /`U-\d{2}`/);
 });
 
 test("All native plugin manifests parse cleanly as valid JSON", () => {
@@ -134,7 +136,7 @@ test("DESIGN.md presets pass structural & contrast validation, and reference ext
   assert.ok(extractedCheck.tokensFound >= 6);
 });
 
-test("Reference HTML patterns and clean TSX fixture score 100/100 (Grade A) and emit PASS Delivery Gate", () => {
+test("Reference HTML patterns and clean TSX fixture score 100/100 and expose an honest v4 evidence gate", () => {
   const htmlPath = path.join(REPO_ROOT, "skills", "unprompted", "assets", "reference-patterns.html");
   const cssPath = path.join(REPO_ROOT, "skills", "unprompted", "assets", "tokens.css");
   const cleanPath = path.join(REPO_ROOT, "test", "fixtures", "clean-crafted-ui.tsx");
@@ -146,7 +148,18 @@ test("Reference HTML patterns and clean TSX fixture score 100/100 (Grade A) and 
   assert.equal(report.findings.length, 0);
 
   const gate = formatDeliveryGate(report, REPO_ROOT);
-  assert.match(gate, /Verdict\s*:\s*PASS/);
+  assert.match(gate, /UNPROMPTED DIRECTION REPORT/);
+  assert.match(gate, /Verdict\s*:\s*INCOMPLETE/);
+  assert.match(gate, /Evidence\s*:\s*0\/42 verified/);
+
+  const evidence = {
+    statuses: Object.fromEntries(EVIDENCE_CHECKS.map((id) => [id, { status: "PASS", proof: "test artifact" }]))
+  };
+  const evidencedReport = runAudit([htmlPath, cssPath, cleanPath], { evidence });
+  assert.equal(evidencedReport.verdict, "PASS");
+  const passGate = formatDeliveryGate(evidencedReport, REPO_ROOT);
+  assert.match(passGate, /Verdict\s*:\s*PASS/);
+  assert.match(passGate, /Evidence\s*:\s*42\/42 verified/);
 });
 
 test("Bad AI slop TSX fixture triggers all 25 rule IDs and deterministic auto-fixer cleans safe defects", () => {
@@ -154,7 +167,7 @@ test("Bad AI slop TSX fixture triggers all 25 rule IDs and deterministic auto-fi
   const report = runAudit([badPath]);
   assert.equal(report.grade, "F");
 
-  const rulesTriggered = new Set(report.findings.map((f) => f.ruleId));
+  const rulesTriggered = new Set(report.findings.map((f) => f.scannerId));
   const allTwentyFiveRules = [
     "SLOP-COL-001",
     "SLOP-COL-002",
@@ -192,7 +205,7 @@ test("Bad AI slop TSX fixture triggers all 25 rule IDs and deterministic auto-fi
   assert.equal(fixedRes.changed, true);
   assert.ok(fixedRes.changesCount >= 6);
   const postFixFindings = auditFileContent(badPath, fixedRes.output);
-  const postFixRuleIds = new Set(postFixFindings.map((f) => f.ruleId));
+  const postFixRuleIds = new Set(postFixFindings.map((f) => f.scannerId));
   assert.ok(!postFixRuleIds.has("SLOP-COD-001"));
   assert.ok(!postFixRuleIds.has("SLOP-COD-002"));
   assert.ok(!postFixRuleIds.has("SLOP-MOT-001"));
@@ -201,8 +214,63 @@ test("Bad AI slop TSX fixture triggers all 25 rule IDs and deterministic auto-fi
   assert.ok(!postFixRuleIds.has("SLOP-MOB-002"));
 });
 
-test("Tailwind v4 @theme and shadcn/ui token exporters render valid tokens for all 6 archetypes", () => {
-  for (const key of ["atelier", "ledger", "press", "instrument", "nordic", "brutalist"]) {
+test("v4 automated scanners cover type, spacing, motion, hero, landmarks, names, tables, fonts, media, and links", () => {
+  const sample = `<style>
+@font-face { font-family: X; src: url("x.woff2"); }
+@keyframes spin { to { transform: rotate(1turn); } }
+.x { animation: spin 1s infinite; transition-timing-function: cubic-bezier(.1,.2,.3,.4); }
+.y { transition-timing-function: cubic-bezier(.2,.3,.4,.5); }
+.z { transition-timing-function: cubic-bezier(.3,.4,.5,.6); }
+</style>
+<section className="text-center p-[13px]">
+  <span className="inline-block rounded-full">New</span>
+  <h1 className="text-xs text-sm text-base text-lg text-xl text-2xl text-3xl bg-gradient-to-r bg-clip-text">Hero</h1>
+  <h3>Jump</h3>
+  <div className="grid-cols-3">
+    <button><svg viewBox="0 0 16 16"><path d="M0 0h16v16H0z" /></svg></button>
+    <video src="./missing.mp4"></video>
+    <table><tr><td>1</td></tr></table>
+    <a href="./missing.png">Asset</a>
+  </div>
+</section>`;
+
+  const findings = auditFileContent(path.join(REPO_ROOT, "test", "fixtures", "synthetic-v4.tsx"), sample);
+  const ids = new Set(findings.map((f) => f.ruleId));
+  for (const expected of ["D-03", "D-05", "D-11", "S-02", "A-04", "A-05", "A-09", "A-11", "M-05", "M-07", "E-09"]) {
+    assert.ok(ids.has(expected), `Expected synthetic scanner hit ${expected}; got ${[...ids].join(", ")}`);
+  }
+});
+
+test("Explicit v4 waivers resolve matching findings and strict mode fails them", () => {
+  const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), "unprompted-waiver-"));
+  try {
+    const file = path.join(tmpBase, "Waived.tsx");
+    fs.writeFileSync(
+      file,
+      `// @unprompted-waive W-06 scope:file reason:"brand mark" expires:2099-01-01\nexport function Launch() { return <div>🚀 Launch</div>; }\n`,
+      "utf8"
+    );
+
+    const report = runAudit([file]);
+    const hit = report.findings.find((f) => f.ruleId === "W-06");
+    assert.ok(hit?.waived, "Expected W-06 finding to be waived");
+    assert.equal(report.autoStatuses["W-06"].status, "WAIVED");
+
+    const evidence = {
+      statuses: Object.fromEntries(EVIDENCE_CHECKS.map((id) => [id, { status: "PASS", proof: "test artifact" }]))
+    };
+    const normal = runAudit([file], { evidence });
+    assert.equal(normal.verdict, "PASS WITH WAIVERS");
+
+    const strict = runAudit([file], { evidence, strict: true });
+    assert.equal(strict.verdict, "FAIL");
+  } finally {
+    fs.rmSync(tmpBase, { recursive: true, force: true });
+  }
+});
+
+test("Tailwind v4 @theme and shadcn/ui token exporters render valid tokens for all 7 archetypes", () => {
+  for (const key of ["atelier", "ledger", "press", "instrument", "nordic", "brutalist", "glass"]) {
     const tw = renderTokensCssFromPreset(key, { format: "tailwind" });
     assert.match(tw, /@import "tailwindcss";/);
     assert.match(tw, /@theme\s*\{/);
@@ -233,8 +301,8 @@ test("Per-element JSX <Sparkles /> and mixed labeled/unlabeled <input> detection
   ].join("\n");
 
   const findings = auditFileContent("MixedForm.tsx", jsxSample);
-  const svgHits = findings.filter((f) => f.ruleId === "SLOP-SVG-001");
-  const labelHits = findings.filter((f) => f.ruleId === "SLOP-A11Y-002");
+  const svgHits = findings.filter((f) => f.scannerId === "SLOP-SVG-001");
+  const labelHits = findings.filter((f) => f.scannerId === "SLOP-A11Y-002");
 
   assert.equal(svgHits.length, 1);
   assert.equal(svgHits[0].line, 4);

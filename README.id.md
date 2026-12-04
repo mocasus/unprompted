@@ -12,7 +12,7 @@
 
 <code>npx github:mocasus/unprompted</code>
 
-[Live Studio](https://mocasus.github.io/unprompted/) · [Apa itu /unprompted?](#apa-itu-unprompted) · [Sebelum & Sesudah](#sebelum-dan-sesudah) · [Bedah X-Ray](#bedah-x-ray) · [6 Archetype](#enam-archetype-desain-siap-pakai) · [CLI & MCP Gates](#cli-github-action--mcp-gates) · [Instalasi](#instalasi) · [Panduan](GUIDE.md) · [English](README.md)
+[Live Studio](https://mocasus.github.io/unprompted/) · [Apa itu /unprompted?](#apa-itu-unprompted) · [Sebelum & Sesudah](#sebelum-dan-sesudah) · [Bedah X-Ray](#bedah-x-ray) · [7 Archetype](#tujuh-archetype-desain-siap-pakai) · [CLI & MCP Gates](#cli-github-action--mcp-gates) · [Instalasi](#instalasi) · [Panduan](GUIDE.md) · [English](README.md)
 
 [![Stars](https://img.shields.io/github/stars/mocasus/unprompted?style=flat-square&color=1C1917&label=stars)](https://github.com/mocasus/unprompted/stargazers)
 [![Live Studio](https://img.shields.io/badge/studio-live_playground-A83E1F?style=flat-square)](https://mocasus.github.io/unprompted/)
@@ -33,9 +33,9 @@ Tanpa arahan yang tegas, hampir semua AI coding agent jatuh ke pola rata-rata st
 
 **`/unprompted` menggabungkan filter anti-slop yang ketat dengan mesin pengarah desain web aktif (*Art-Directed Web Design Engine*) untuk AI coding agent.** Terdiri dari tiga lapisan yang saling melengkapi:
 
-1. **40 Aturan Craft Anti-Slop (7 Skill Modular)** — Menyapu klise SaaS ungu generasi pertama maupun klise pseudo-editorial generasi kedua pada UI, *copywriting*, aksesibilitas, *reflow* mobile, ikon SVG/grafik, dan komentar kode, ditutup dengan laporan wajib `UNPROMPTED DELIVERY GATE`.
-2. **Arah Visual Fleksibel (`DESIGN.md` + 6 Archetype + Eksportir Tailwind v4 & shadcn/ui)** — Gunakan `DESIGN.md` milik proyekmu sendiri, ekstrak otomatis dari web referensi, atau langsung scaffold satu dari **enam archetype terverifikasi WCAG** (`atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`) ke format CSS variabel, **Tailwind CSS v4 `@theme`**, atau **shadcn/ui**.
-3. **Gerbang Verifikasi & Auto-Fix Deterministik** — Alat Node.js tanpa dependensi (`slop-audit` 25 aturan, auto-fixer aman `unprompted fix`, penyaran hex kontras otomatis WCAG 2.2 `contrast-check`, Git `pre-commit` hook, GitHub Action, dan Stdio MCP server 5-tool).
+1. **67 Pemeriksaan Arah (7 Skill Modular)** — Menyapu klise SaaS ungu generasi pertama maupun klise pseudo-editorial generasi kedua pada UI, *copywriting*, aksesibilitas, *reflow* mobile, ikon SVG/grafik, dan komentar kode, ditutup dengan laporan wajib `UNPROMPTED DIRECTION REPORT`.
+2. **Arah Visual Fleksibel (`DESIGN.md` + 7 Archetype + Eksportir Tailwind v4 & shadcn/ui)** — Gunakan `DESIGN.md` milik proyekmu sendiri, ekstrak otomatis dari web referensi, atau langsung scaffold satu dari **tujuh archetype terverifikasi WCAG** (`atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`, `glass`) ke format CSS variabel, **Tailwind CSS v4 `@theme`**, atau **shadcn/ui**.
+3. **Gerbang Verifikasi & Auto-Fix Deterministik** — Alat Node.js tanpa dependensi (`slop-audit` 25 otomatis + 42 bukti, auto-fixer aman `unprompted fix`, penyaran hex kontras otomatis WCAG 2.2 `contrast-check`, Git `pre-commit` hook, GitHub Action, dan Stdio MCP server 5-tool).
 
 ---
 
@@ -73,7 +73,7 @@ Dengan `unprompted-a11y`. Kartu *sign-in* workspace yang diaudit terhadap kontra
 
 ### Layout mobile & disiplin visualisasi data
 
-Dengan `unprompted-mobile` + `U-38`. Pemantau tagihan infrastruktur bulanan (`Kestrel`) pada layar ponsel sempit:
+Dengan `unprompted-mobile` + `S-08`. Pemantau tagihan infrastruktur bulanan (`Kestrel`) pada layar ponsel sempit:
 
 <a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Sebelum: judul desktop terpotong, kartu KPI warna-warni sempit, dan tabel 4 kolom meluber ke samping; Sesudah: header tagihan $14,800.00 proporsional, batang progres monokrom, daftar layanan bertumpuk rapi, dan tombol ekspor penuh 48px" width="100%"></a>
 
@@ -95,9 +95,9 @@ Bedah titik-demi-titik bagaimana `slop-audit` menilai layar SaaS mentah buatan L
 
 ---
 
-## Enam Archetype Desain Siap Pakai
+## Tujuh Archetype Desain Siap Pakai
 
-Belum punya `DESIGN.md` khusus? Coba langsung keenamnya di **[Live Interactive Studio](https://mocasus.github.io/unprompted/)**, sebutkan salah satu di prompt kamu, atau inisialisasi file `DESIGN.md` + `tokens.css` secara instan:
+Belum punya `DESIGN.md` khusus? Coba langsung ketujuhnya di **[Live Interactive Studio](https://mocasus.github.io/unprompted/)**, sebutkan salah satu di prompt kamu, atau inisialisasi file `DESIGN.md` + `tokens.css` secara instan:
 
 ```bash
 npx github:mocasus/unprompted init-design --archetype atelier --with-tokens
@@ -118,6 +118,7 @@ npx github:mocasus/unprompted init-design --archetype press --format shadcn
 | **`instrument`** | Karbon Matte `#101012` · Titanium `#F4F4F5` · Amber `#F59E0B` | Sans Geometris + Monospace · Panel belah & histogram telemetri monokrom | DevTools, CLI, observabilitas, antarmuka perangkat keras |
 | **`nordic`** | Batu Kapur `#F4F5F7` · Slate `#11141A` · Kobalt `#1D4ED8` | Sans Bersih + Ruang Negatif Lega · Kanvas fokus tunggal | Aplikasi produktivitas, penjadwalan, kesehatan, kolaborasi |
 | **`brutalist`** | Kapur Tegas `#F2F2EF` · Tinta Murni `#111111` · Oranye `#C2410C` | Grotesque Tebal + Grid Ekspos `1px` · Sudut tajam `0px`, tanpa bayangan | Agensi design-engineering, arsitektur, peluncuran produk |
+| **`glass`** | Kaca Asap `#0B0F17` · Permukaan Frosted `#131926` · Langit `#7DD3FC` | Display Outfit + Sans Inter · Panel transparan dengan rim spekular 1px, maksimal 2 lapis blur | Aplikasi spasial, media kreatif, overlay AI |
 
 ---
 
@@ -153,7 +154,7 @@ npx skills add mocasus/unprompted
 ## CLI, GitHub Action & MCP Gates
 
 ```bash
-# 1. 25 aturan Slop Linter lintas-domain + Deterministic Auto-Fixer:
+# 1. 25 otomatis + 42 bukti pemeriksaan Direction Protocol + Deterministic Auto-Fixer:
 npx github:mocasus/unprompted audit ./src --strict
 npx github:mocasus/unprompted fix ./src --dry-run
 npx github:mocasus/unprompted fix ./src

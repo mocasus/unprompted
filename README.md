@@ -12,7 +12,7 @@
 
 <code>npx github:mocasus/unprompted</code>
 
-[Live Studio](https://mocasus.github.io/unprompted/) · [What is /unprompted?](#what-is-unprompted) · [Before & After](#before-and-after) · [X-Ray Anatomy](#x-ray-anatomy) · [6 Archetypes](#six-built-in-design-archetypes) · [CLI & MCP Gates](#automated-cli-ci--mcp-gates) · [Install](#install) · [Guide](GUIDE.md) · [Bahasa Indonesia](README.id.md)
+[Live Studio](https://mocasus.github.io/unprompted/) · [What is /unprompted?](#what-is-unprompted) · [Before & After](#before-and-after) · [X-Ray Anatomy](#x-ray-anatomy) · [7 Archetypes](#seven-built-in-design-archetypes) · [CLI & MCP Gates](#automated-cli-ci--mcp-gates) · [Install](#install) · [Guide](GUIDE.md) · [Bahasa Indonesia](README.id.md)
 
 [![Stars](https://img.shields.io/github/stars/mocasus/unprompted?style=flat-square&color=1C1917&label=stars)](https://github.com/mocasus/unprompted/stargazers)
 [![Live Studio](https://img.shields.io/badge/studio-live_playground-A83E1F?style=flat-square)](https://mocasus.github.io/unprompted/)
@@ -33,9 +33,9 @@ Left unguided, almost every AI coding agent converges on the same statistical av
 
 **`/unprompted` is both a ruthless anti-slop filter and an active art-directed web design engine for AI coding agents.** It unites three layers that keep AI output unmistakably human-directed:
 
-1. **40 Anti-Slop Craft Rules (7 Progressive Skills)** — Strips out first-generation neon SaaS templates and second-generation LLM clichés across UI, copywriting, accessibility, mobile reflow, SVGs/charts, and source code, closing substantive turns with a mandatory `UNPROMPTED DELIVERY GATE`.
-2. **Flexible Visual Direction (`DESIGN.md` + 6 Archetypes + Tailwind v4 / shadcn Exporters)** — Bring your own project `DESIGN.md`, extract one from an existing webpage, or scaffold any of **six WCAG-verified industry archetypes** (`atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`) directly into CSS custom properties, **Tailwind CSS v4 `@theme`**, or **shadcn/ui** theme tokens.
-3. **Deterministic Verification & Auto-Fix Gates** — Zero-dependency Node.js tools (`slop-audit` 25-rule scanner, deterministic `unprompted fix` auto-fixer, hue-preserving WCAG 2.2 `contrast-check` solver, Git pre-commit hook, composite GitHub Action, and a 5-tool Stdio MCP server).
+1. **67 Direction Checks (7 Progressive Skills)** — Strips out first-generation neon SaaS templates and second-generation LLM clichés across UI, copywriting, accessibility, mobile reflow, SVGs/charts, and source code, closing substantive turns with a mandatory `UNPROMPTED DIRECTION REPORT`.
+2. **Flexible Visual Direction (`DESIGN.md` + 7 Archetypes + Tailwind v4 / shadcn Exporters)** — Bring your own project `DESIGN.md`, extract one from an existing webpage, or scaffold any of **seven WCAG-verified industry archetypes** (`atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`, `glass`) directly into CSS custom properties, **Tailwind CSS v4 `@theme`**, or **shadcn/ui** theme tokens.
+3. **Deterministic Verification & Auto-Fix Gates** — Zero-dependency Node.js tools (`slop-audit` 25 automated + 42 evidence checks, deterministic `unprompted fix` auto-fixer, hue-preserving WCAG 2.2 `contrast-check` solver, Git pre-commit hook, composite GitHub Action, and a 5-tool Stdio MCP server).
 
 ---
 
@@ -73,7 +73,7 @@ With `unprompted-a11y`. Workspace sign-in card audited against WCAG 2.2 AA contr
 
 ### Mobile layout & data-viz restraint
 
-With `unprompted-mobile` + `U-38`. Monthly infrastructure spend view (`Kestrel`) on a narrow mobile viewport:
+With `unprompted-mobile` + `S-08`. Monthly infrastructure spend view (`Kestrel`) on a narrow mobile viewport:
 
 <a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Before: clipped desktop heading, cramped multi-color KPI pills, and horizontally overflowing 4-column desktop table; After: fluid $14,800.00 spend header, monochrome luminance progress bar, stacked service ledger, and full-width 48px export button" width="100%"></a>
 
@@ -95,9 +95,9 @@ Pin-by-pin breakdown of how `slop-audit` scores a raw LLM SaaS screen (`14/100 �
 
 ---
 
-## Six Built-In Design Archetypes
+## Seven Built-In Design Archetypes
 
-Don't have a custom `DESIGN.md` yet? Preview all six live in the **[Interactive Studio](https://mocasus.github.io/unprompted/)**, name one in your prompt, or scaffold its `DESIGN.md` + `tokens.css` in one command:
+Don't have a custom `DESIGN.md` yet? Preview all seven live in the **[Interactive Studio](https://mocasus.github.io/unprompted/)**, name one in your prompt, or scaffold its `DESIGN.md` + `tokens.css` in one command:
 
 ```bash
 npx github:mocasus/unprompted init-design --archetype atelier --with-tokens
@@ -118,6 +118,7 @@ npx github:mocasus/unprompted init-design --archetype press --format shadcn
 | **`instrument`** | Matte Carbon `#101012` · Titanium `#F4F4F5` · Amber `#F59E0B` | Geometric Sans + Monospace · Split panes & monochrome telemetry bars | DevTools, CLIs, observability, creative hardware UIs |
 | **`nordic`** | Limestone `#F4F5F7` · Slate `#11141A` · Cobalt `#1D4ED8` | Clean Sans + Generous Negative Space · Single focal workspace canvas | Productivity apps, scheduling, health, team tools |
 | **`brutalist`** | Stark Chalk `#F2F2EF` · Pure Ink `#111111` · Orange `#C2410C` | Heavy Grotesque + Exposed `1px` Grid · `0px` sharp corners, zero shadows | Design engineering studios, architecture, launches |
+| **`glass`** | Smoked Glass `#0B0F17` · Frosted Surface `#131926` · Sky `#7DD3FC` | Outfit Display + Inter Sans · Translucent panes with 1px specular rims, max 2 blur layers | Spatial apps, creative media, AI overlays |
 
 ---
 
@@ -158,16 +159,16 @@ npx skills add mocasus/unprompted
 
 | Skill | Responsibility |
 | :--- | :--- |
-| `unprompted` | Core 40 rules (`U-01`–`U-40`), 3 severity tiers, `during`/`after` modes, and the Delivery Gate |
-| `unprompted-direction` | Six built-in industry archetypes, `DESIGN.md` validation, and reference token extraction |
+| `unprompted` | Core 67 checks (`D-01`–`E-11`), status + evidence gate, `during`/`after` modes, and waivers |
+| `unprompted-direction` | Seven built-in industry archetypes, `DESIGN.md` validation, and reference token extraction |
 | `unprompted-ui` | Spatial composition, surface contrast, typography scale, SVG/chart restraint, Core Web Vitals |
 | `unprompted-copywriting` | Mechanism-first headlines, specific CTAs, honest metrics, anti-LLM sentence rhythm |
 | `unprompted-a11y` | WCAG 2.2 contrast solver, `:focus-visible` rings, keyboard order, explicit form labels & errors |
 | `unprompted-mobile` | `320px+` fluid reflow, `44px` touch targets, table-to-ledger adaptation, zero horizontal clip |
 | `unprompted-code` | Removes ASCII banner comments, line-by-line narration, emoji console logs, and dead wrappers |
 
-- **`during` mode**: Guides work while it is built and closes substantive responses with the `UNPROMPTED DELIVERY GATE`.
-- **`after` mode**: Audits existing code first (`[U-xx] file:line`), waits for your approval, then applies fixes. Save your default with `npx github:mocasus/unprompted --mode during`.
+- **`during` mode**: Guides work while it is built and closes substantive responses with the `UNPROMPTED DIRECTION REPORT`.
+- **`after` mode**: Audits existing code first (`[D-xx] file:line`), waits for your approval, then applies fixes. Save your default with `npx github:mocasus/unprompted --mode during`.
 
 ---
 
@@ -176,7 +177,7 @@ npx skills add mocasus/unprompted
 Every verifier runs offline on stock Node.js `>= 20` with **zero npm dependencies**:
 
 ```bash
-# 1. 25-rule multi-domain Slop Linter + Deterministic Auto-Fixer:
+# 1. 25 automated + 42 evidence Direction Protocol checks + Deterministic Auto-Fixer:
 npx github:mocasus/unprompted audit ./src --strict
 npx github:mocasus/unprompted fix ./src --dry-run
 npx github:mocasus/unprompted fix ./src

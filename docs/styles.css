@@ -75,7 +75,7 @@ body {
   margin-inline: auto;
 }
 
-/* Shared Glass Utility (Single backdrop-filter declaration for U-15 restraint) */
+/* Shared Glass Utility (Single backdrop-filter declaration for D-06 restraint) */
 .glass-surface {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -128,7 +128,7 @@ body {
 .nav-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   height: 36px;
   padding: 0 13px;
   border: 0;
@@ -206,7 +206,7 @@ body {
 .gh-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   color: rgba(255, 255, 255, 0.86);
   text-decoration: none;
   font-size: 0.86rem;
@@ -275,13 +275,21 @@ body {
 
 .hero-h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.65rem, 2rem + 3.6vw, 4.75rem);
+  font-size: clamp(2.65rem, 2rem + 3.6vw, 4.85rem);
   font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.04;
+  letter-spacing: -0.042em;
+  line-height: 1.03;
   text-wrap: balance;
   margin: 0 0 1.15rem;
   text-shadow: 0 4px 28px rgba(0, 0, 0, 0.38);
+}
+
+.hero-serif-italic {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  font-size: 1.11em;
 }
 
 .hero-sub {
@@ -383,7 +391,7 @@ body {
   position: relative;
   display: inline-grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: 5px;
+  padding: 4px;
   border-radius: 999px;
   background: #141416;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.08);
@@ -652,7 +660,7 @@ body {
 
 .ide-dots {
   display: flex;
-  gap: 7px;
+  gap: 8px;
 }
 
 .ide-dots span {
@@ -731,13 +739,166 @@ body {
   user-select: none;
 }
 
-/* Section 04: From Slop to Craft + 6 Live Archetypes */
+/* Section 04: From Slop to Craft + 7 Live Architectural Themes */
+.type-spec-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 12px 18px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border-hairline);
+  font-size: 0.78rem;
+  color: var(--fg-secondary);
+}
+
+.type-spec-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.type-spec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.type-spec-chip strong {
+  color: var(--fg-primary);
+  font-weight: 600;
+}
+
 .stage-transform-card {
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--border-hairline);
   box-shadow: 0 20px 50px -14px rgba(17, 17, 19, 0.14);
-  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out);
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), border-radius 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+/* True Neo-Brutalism Frame & Controls */
+.stage-transform-card[data-arch="brutalist"] {
+  border-radius: 0px !important;
+  border: 2.5px solid #111111 !important;
+  box-shadow: 7px 7px 0px #111111 !important;
+}
+
+.brutal-grid-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  border-bottom: 2.5px solid #111111;
+  background: #fafaf8;
+}
+
+.brutal-cell {
+  padding: 14px 20px;
+  border-right: 2px solid #111111;
+}
+
+.brutal-cell:last-child {
+  border-right: 0;
+}
+
+.brutal-body-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+}
+
+.brutal-main {
+  padding: 34px 36px;
+  border-right: 2.5px solid #111111;
+}
+
+.brutal-side {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  background: #fafaf8;
+}
+
+.brutal-stat-row {
+  padding: 18px 22px;
+  border-bottom: 2px solid #111111;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brutal-stat-row:last-child {
+  border-bottom: 0;
+}
+
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  background: #ff4d00;
+  color: #111111;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0px #111111;
+  cursor: pointer;
+  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out);
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #111111;
+}
+
+/* Spatial Glassmorphism Stage */
+.glass-stage-wrap {
+  position: relative;
+  padding: 36px 40px;
+  background-image:
+    linear-gradient(180deg, rgba(7, 10, 16, 0.42) 0%, rgba(8, 12, 20, 0.72) 100%),
+    url("./assets/hero-bg.webp");
+  background-size: cover;
+  background-position: center;
+  color: #f8fafc;
+}
+
+.glass-pane {
+  border-radius: 20px;
+  background: rgba(15, 21, 32, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 24px 48px rgba(0, 0, 0, 0.42);
+  padding: 28px 32px;
+}
+
+.glass-subpane {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  padding: 16px 18px;
+}
+
+/* Responsive Archetype Inner Splits */
+.arch-split-2col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.ledger-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(15, 25, 21, 0.13);
+  border: 1px solid rgba(15, 25, 21, 0.13);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 22px;
 }
 
 .transform-toolbar {
@@ -785,7 +946,7 @@ body {
 .arch-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   height: 36px;
   padding: 0 14px;
   border-radius: 999px;
@@ -925,24 +1086,110 @@ body {
 }
 
 /* Section 06: 19+ Agent Cloud & Install Matrix */
+/* Section 06: Featured Agent Showcase Dock, Logo Chips & Install Matrix */
+.featured-agent-dock {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+  border-radius: 20px;
+  overflow: hidden;
+  max-width: 1080px;
+  margin: 0 auto 1.35rem;
+  box-shadow: 0 14px 36px -14px rgba(17, 17, 19, 0.10);
+}
+
+.featured-agent-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px 10px 18px;
+  background: #ffffff;
+  border: 0;
+  color: var(--fg-primary);
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out);
+}
+
+.featured-agent-btn:hover {
+  background: #f6f5f1;
+}
+
+.featured-agent-btn:active {
+  background: #efede7;
+}
+
+.agent-logo-lg {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agent-logo-lg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.featured-agent-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: center;
+  line-height: 1.25;
+}
+
 .agent-cloud {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  max-width: 900px;
+  gap: 9px;
+  max-width: 980px;
   margin: 0 auto 3rem;
 }
 
 .agent-chip {
-  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
   border-radius: 999px;
   background: #ffffff;
   border: 1px solid var(--border-hairline);
-  font-size: 0.84rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
   font-weight: 500;
   color: var(--fg-primary);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.agent-chip:hover {
+  background: #f6f5f1;
+  border-color: rgba(17, 17, 19, 0.22);
+}
+
+.agent-chip:active {
+  transform: translateY(1px);
+}
+
+.agent-logo-sm {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.agent-logo-sm svg {
+  width: 100%;
+  height: 100%;
 }
 
 .install-cards {
@@ -960,9 +1207,12 @@ body {
 }
 
 .install-card-title {
-  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 
 .install-cmd-box {
@@ -1001,7 +1251,7 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.footer-col h4 {
+.footer-col h3 {
   color: #ffffff;
   font-size: 0.84rem;
   margin: 0 0 0.85rem;
@@ -1065,8 +1315,20 @@ body {
   .ide-body,
   .workbench-grid,
   .install-cards,
-  .footer-grid {
+  .footer-grid,
+  .brutal-body-grid,
+  .arch-split-2col,
+  .ledger-kpi-strip {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brutal-main {
+    border-right: 0;
+    border-bottom: 2.5px solid #111111;
+  }
+
+  .featured-agent-dock {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .floating-pill-dock {
@@ -1111,6 +1373,23 @@ body {
 
   .skill-selector-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured-agent-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brutal-grid-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brutal-cell {
+    border-right: 0;
+    border-bottom: 2px solid #111111;
+  }
+
+  .brutal-cell:last-child {
+    border-bottom: 0;
   }
 
   .dock-btn,

@@ -12,8 +12,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 import {
-  auditFileContent,
-  computeScore,
+  auditSource,
   fixFileContent,
   formatDeliveryGate,
   runAudit,
@@ -39,7 +38,7 @@ export const MCP_TOOLS = [
   {
     name: "unprompted_audit",
     description:
-      "Scan frontend/code files or an inline code snippet across 25 anti-slop rules (UI, SVGs, copywriting, accessibility, mobile reflow, and code hygiene) and return diagnostics plus the UNPROMPTED DELIVERY GATE verdict.",
+      "Scan frontend/code files or an inline code snippet across the v4 Direction Protocol (25 automated checks + 42 evidence checks across UI, copywriting, accessibility, mobile reflow, motion, and code hygiene) and return diagnostics plus the UNPROMPTED DIRECTION REPORT verdict.",
     inputSchema: {
       type: "object",
       properties: {
@@ -147,13 +146,7 @@ export function handleToolCall(name, args = {}) {
     let report;
     if (typeof args.code === "string") {
       const virtualFile = args.filename || "snippet.tsx";
-      const findings = auditFileContent(virtualFile, args.code, { domain });
-      report = {
-        domain,
-        filesScanned: 1,
-        ...computeScore(findings),
-        findings
-      };
+      report = auditSource(virtualFile, args.code, { domain });
     } else {
       const targets = Array.isArray(args.paths) && args.paths.length > 0 ? args.paths : ["."];
       report = runAudit(targets, { domain });

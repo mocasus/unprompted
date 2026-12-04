@@ -13,7 +13,7 @@ This guide walks through how `unprompted` works, how `DESIGN.md` supplies visual
 
 Why keep them separate? Because a filter that prescribes one fixed palette turns every website into the *same* new template. Keeping aesthetic direction inside each repository's own `DESIGN.md` ensures a developer observability tool, a literary journal, and a banking portal look nothing alike—while none of them contain AI slop.
 
-- **If `DESIGN.md` is present**: The agent follows it strictly (`U-12`) and filters out any slop patterns.
+- **If `DESIGN.md` is present**: The agent follows it strictly (`D-01`) and filters out any slop patterns.
 - **If `DESIGN.md` is absent**: Ask your agent *"Use `unprompted-direction` to create a `DESIGN.md` for this project"*, or let `unprompted` build a clean monochrome structural draft marked `DRAFT (NO DESIGN.MD)`.
 
 ---
@@ -22,8 +22,8 @@ Why keep them separate? Because a filter that prescribes one fixed palette turns
 
 `unprompted` supports two operating modes:
 
-- **`during` (Build Mode)**: Guides work as it is written and closes substantive responses with the `UNPROMPTED DELIVERY GATE` report.
-- **`after` (Audit Mode)**: Audits existing UI, copy, or source files without rewriting them unasked. Returns a numbered findings list (`[U-xx] file:line`), waits for your approval on which items to fix, then applies the approved fixes and prints the follow-up Delivery Gate report.
+- **`during` (Build Mode)**: Guides work as it is written and closes substantive responses with the `UNPROMPTED DIRECTION REPORT`.
+- **`after` (Audit Mode)**: Audits existing UI, copy, or source files without rewriting them unasked. Returns a numbered findings list (`[D-xx] file:line`), waits for your approval on which items to fix, then applies the approved fixes and prints the follow-up Direction Report.
 - **`ask` (Default if unset)**: Asks once at the start of a session which mode you want.
 
 Save a persistent preference globally (`~/.unprompted/settings.json`) or per project (`.unpromptedrc.json`):

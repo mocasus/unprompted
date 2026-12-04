@@ -1,12 +1,12 @@
 ---
-description: Session pointer for unprompted anti-slop rules (U-01 through U-36) and Delivery Gate across UI, copywriting, accessibility, mobile reflow, and code.
+description: Session pointer for unprompted v4 Direction Protocol (67 checks across D/S/W/A/M/E) and the evidence gate for UI, copywriting, accessibility, mobile reflow, and code.
 alwaysApply: true
 ---
 
 # unprompted — Session Pointer Rule
 
-Apply the `unprompted` skill suite (`U-01`–`U-36`) on every UI, copywriting, and code task:
-- Obey `DESIGN.md` for visual direction (`U-12`), or declare `DRAFT (NO DESIGN.MD)` if absent.
-- Reject default AI indigo/purple/pink gradients (`U-01`), rainbow clipped headings (`U-02`), decorative blur orbs (`U-03`), 3-card hero templates (`U-04`), invented metrics (`U-05`), banned hype vocabulary (`U-06`), decorative emojis (`U-07`), and raw placeholders (`U-08`).
-- Enforce WCAG 2.2 contrast floors (`U-09`), visible `:focus-visible` rings (`U-10`), `320px+` zero horizontal overflow (`U-11`), `44px` touch targets (`U-24`), and why-only code comments (`U-28`, `U-35`).
-- Close substantive deliveries with the `UNPROMPTED DELIVERY GATE` report.
+Apply the `unprompted` skill suite (67 checks: `D-01…D-12`, `S-01…S-12`, `W-01…W-10`, `A-01…A-12`, `M-01…M-10`, `E-01…E-11`) on every UI, copywriting, and code task:
+- Obey `DESIGN.md` or an existing design system (`D-01`); declare `DRAFT (NO DESIGN.MD)` if absent.
+- Reject default indigo/purple/pink gradients (`D-02`), cookie-cutter heroes (`S-02`), card prisons (`S-03`), decorative glow (`M-03`), invented metrics (`W-02`), hype vocabulary (`W-01`), placeholders (`W-05`), and emoji crutches (`W-06`).
+- Enforce WCAG 2.2 contrast floors (`A-01`), visible `:focus-visible` rings (`A-03`), `320px+` zero horizontal overflow (`S-10`), `44px` touch targets (`A-08`), and why-only code comments (`W-04`).
+- Close substantive deliveries with the `UNPROMPTED DIRECTION REPORT`. `N/A` needs proof; strict mode fails on waivers or unverified evidence.

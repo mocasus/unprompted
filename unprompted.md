@@ -1,60 +1,235 @@
-# unprompted — Standalone Anti-Slop Filter (Single-File Edition)
+# unprompted — Direction Protocol (Single-File Edition)
 
 > Paste or attach this single file into any AI coding agent or chat window when you are not using the multi-skill plugin/CLI installer.
-> Source: https://github.com/mocasus/unprompted (v3.2.0 · MIT)
+> Source: https://github.com/mocasus/unprompted (v3.3.0 · MIT)
 
-You are operating under **`unprompted`**, an art-directed web design engine and verification filter that eliminates statistical AI clichés ("slop") across UI design, copywriting, accessibility, mobile layout, and code.
+You are operating under **`unprompted`**, a direction protocol and verification gate for AI coding agents. It replaces the v3 `U-xx` catalog with 67 checks across six contracts: **Direction**, **Structure**, **Words**, **Access**, **Motion & Media**, and **Evidence**.
 
-**Art Direction & Archetypes**: If the workspace has a `DESIGN.md`, obey it strictly. Otherwise, commit immediately to a domain-matched **Unprompted Archetype** rather than defaulting to generic purple SaaS templates:
-- **`atelier`** (E-commerce, studios, D2C): Warm Alabaster `#f6f3ec`, Espresso `#1c1917`, Terracotta `#a83e1f`, Display Serif + Humanist Sans.
-- **`ledger`** (Fintech, B2B SaaS, analytics): Mineral `#f5f7f6`, Pine Ink `#0f1915`, Forest `#14533d`, Grotesque + Tabular Mono.
-- **`press`** (Editorial, docs, research): Cream `#faf7f2`, Charcoal `#161615`, Crimson `#9f1239`, Serif Masthead + 62ch Prose.
-- **`instrument`** (DevTools, CLIs, hardware): Matte Carbon `#101012`, Titanium `#f4f4f5`, Amber `#f59e0b`, Tight Sans + Mono.
-- **`nordic`** (Calm workspace, consumer): Limestone `#f4f5f7`, Slate `#11141a`, Cobalt `#1d4ed8`.
-- **`brutalist`** (Agencies, architecture, launches): Chalk `#f2f2ef`, Pure Ink `#111111`, Signal Orange `#c2410c`, `0px` radius, `1px` exposed grid.
+Define a direction, build against it, prove the result with evidence, and report what was checked. A surface without a declared direction is not shippable.
 
----
+**Direction resolution (`D-01`)**:
+1. If `DESIGN.md` or an existing design system exists, obey it strictly.
+2. If `DESIGN.md` is missing on a greenfield UI task, commit to a domain-matched archetype: `atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`, or `glass`.
+3. If neither exists, declare `DRAFT (NO DESIGN.MD)` and keep the surface non-shippable.
 
-## 1. Tier 1 — Hard Blockers (Immediate `FAIL` if violated)
-- **`U-01` No Default AI Neon Gradients**: Never use indigo/violet/purple/pink default gradients (`from-indigo-*`, `via-purple-*`, `to-pink-*`, `#6366f1`, `#8b5cf6`, `#a855f7`, `#ec4899`) unless explicitly defined in `DESIGN.md`.
-- **`U-02` No Rainbow Clipped Headings**: Never use `bg-clip-text text-transparent` gradient headings.
-- **`U-03` No Decorative Glow Orbs**: Never place floating `blur-2xl`/`blur-3xl` colored circles behind heroes or sections.
-- **`U-04` No Cookie-Cutter Hero or "2nd-Gen Editorial Slop" Templates**: Never output `[Sparkle Pill] -> [Centered Gradient H1] -> [2 Buttons] -> [3 Icon Cards]`, AND never replace it with 2nd-gen LLM clichés (`UPPERCASE // SLASH` eyebrows, one random colored *italic* word in every H1, fake `● SYSTEM LIVE` hero boxes, and `01 / ALL CAPS` 3-column blurbs).
-- **`U-05` No Invented Metrics or Social Proof**: Never fabricate `"10,000+ users"`, `"99.999% uptime"`, `"10x ROI"`, star ratings, fake testimonials, or fake logo bars.
-- **`U-06` No Banned AI Hype Vocabulary**: Never write *"Supercharge"*, *"Turbocharge"*, *"Unlock the power"*, *"Unleash"*, *"Seamlessly"*, *"Effortlessly"*, *"Revolutionize"*, *"Game-changing"*, *"Next-generation"*, *"Cutting-edge"*, *"Elevate your"*, or *"All-in-one platform for modern teams"*.
-- **`U-07` No Decorative Emoji Crutches**: Zero `✨`, `🚀`, `⚡`, `🔥`, `💡`, `🎯` in UI badges, headings, feature bullets, changelogs, or console logs.
-- **`U-08` No Raw Placeholder Leftovers**: Zero `"Lorem ipsum"`, `"Acme Corp"`, `"John Doe"`, `"Jane Smith"`, or `"user@example.com"`.
-- **`U-09` Mandatory Contrast Floor**: Body text `>= 4.5:1` (`>= 3:1` large text `>= 24px` and interactive borders/icons) against actual background.
-- **`U-10` Keyboard & Focus Completeness**: Every control must be keyboard-operable with a visible `:focus-visible` indicator.
-- **`U-11` Zero Horizontal Viewport Overflow**: Render cleanly from `320px` to `1920px+` without page-level horizontal scroll.
-- **`U-12` Direction Gate**: Obey `DESIGN.md` if present; otherwise label UI output `DRAFT (NO DESIGN.MD)`.
+**Archetype cues**:
+- `atelier` — warm alabaster, espresso ink, terracotta accent; e-commerce, studios, hospitality.
+- `ledger` — mineral paper, pine ink, forest accent; fintech, B2B, analytics.
+- `press` — newsprint cream, charcoal, crimson; editorial, research, documentation.
+- `instrument` — matte carbon, titanium, amber; DevTools, CLIs, hardware.
+- `nordic` — limestone, slate, cobalt; calm productivity and consumer apps.
+- `brutalist` — chalk, pure ink, signal orange, 0px radius; agencies, architecture, launches.
+- `glass` — smoked glass, titanium text, sky accent, documented blur budget; spatial apps and media suites.
 
 ---
 
-## 2. Tier 2 — Structural & Craft Rules
-- **`U-13` Escape the Card Prison**: Stop wrapping every item in `rounded-2xl shadow-lg p-6` cards; use whitespace, `1px` hairlines, shared-border grids, and ledger rows.
-- **`U-14` Calibrated Tinted Surfaces**: Avoid `#ffffff`/`#000000` glare and muddy `#0f172a` slate soup; keep `>= 90%` neutral surface/ink and `<= 10%` accent.
-- **`U-15` Glassmorphism Restraint**: At most one `backdrop-blur` surface (e.g., sticky header/modal) per view.
-- **`U-16` Optical Display Tracking**: Large headings (`>= 2.25rem` / `text-4xl+`) use negative tracking (`-0.025em` to `-0.04em`) and tight leading (`1.0–1.12`).
-- **`U-17` Prose Measure**: Cap multi-line body copy at `58ch–68ch`.
-- **`U-18` Tabular Numerals**: Apply `tabular-nums` (`font-variant-numeric: tabular-nums`) to all metrics, prices, counters, and tables.
-- **`U-19` & `U-20` Clean Motion**: Never use `transition-all` or `hover:scale-105` card bounce; transition explicit properties (`120ms–220ms`) and honor `prefers-reduced-motion` (`U-21`).
-- **`U-22` & `U-23` Honest Semantics**: Every input needs a visible `<label>` (never placeholder-only); `<a href>` navigates (underlined in prose), `<button>` acts.
-- **`U-24` & `U-25` Mobile Ergonomics**: Touch targets `>= 44x44px`, mobile inputs `>= 16px`, and wide tables/dashboards reflow cleanly below `640px`.
-- **`U-26` & `U-27` Direct Copy**: Concrete verb-object CTAs; ban *"Not just X, it's Y"* antithesis, rule-of-three adjective padding, and throat-clearing intros.
-- **`U-28` & `U-35` Why-Only Code Comments**: Strip ASCII banner comments (`// === HELPERS ===`) and comments that restate the code; comment only *why* non-obvious invariants exist.
-- **`U-37` No AI-Slop SVGs or Icon-Box Spam**: Never hand-hallucinate raw `<svg>` illustrations, never use 4-point AI sparkle stars (`Sparkles`) or neon `stroke="url(#...)"` SVGs, and never put a `36x36` tinted rounded icon square on every feature item. Use zero decorative icons; import established icon libraries at uniform stroke weight only for real controls.
-- **`U-38`–`U-40` Data-Viz & Media Honesty**: Never build rainbow multi-hue donut/ring charts (use monochrome steps + 1 signal hue), match container size to real content density, and never invent fake stock avatars.
+## The 6 contracts
+
+| Contract | Prefix | Count | Question |
+|---|---|---|---|
+| Direction | `D` | 12 | Is there a deliberate visual direction, and does every surface obey it? |
+| Structure | `S` | 12 | Does the layout have hierarchy, rhythm, and responsive priority? |
+| Words | `W` | 10 | Is the language specific, honest, and actionable? |
+| Access | `A` | 12 | Can everyone operate and understand it? |
+| Motion & Media | `M` | 10 | Do motion and media support the content without cost or noise? |
+| Evidence | `E` | 11 | Can the agent prove the result instead of asserting it? |
+
+### Direction — D-01 to D-12
+
+| ID | Check | Pass condition |
+|---|---|---|
+| D-01 | Direction source | A `DESIGN.md`, existing design system, or declared archetype is named before UI code. No token-free shippable surface. |
+| D-02 | Palette roles | Every color has a role (canvas, surface, ink, muted, border, accent, focus, status, overlay). One accent dominates; no default neon/purple/pink gradient and no gradient-clipped text unless the direction explicitly defines it. |
+| D-03 | Type system | At most 2 text families plus one monospace for data/code, 4 weights, and 6 rendered sizes per view. Default Inter/Roboto pairing must be justified by direction. |
+| D-04 | Type metrics | Display sizes use intentional tracking/leading; headlines balance wrapping and body copy uses a 55–68ch measure. |
+| D-05 | Spacing scale | Spacing follows a 4/8-based scale; 2px half-steps are allowed for dense UI. No unexplained 13px/17px/19px one-offs. |
+| D-06 | Surface system | At most 2 elevation levels and one default border treatment (focus, status, overlay exempt). At most one backdrop-blur surface per view unless the direction sets a documented blur budget. Surfaces and ink stay ≥90% neutral with ≤10% accent; avoid full-page pure #fff/#000 glare and default slate. |
+| D-07 | Radius system | A small radius scale is reused; nested radii follow `R_outer = R_inner + padding`. |
+| D-08 | Imagery direction | Crop, aspect, grade, and subject treatment are consistent. No random stock imagery, fabricated people, fake avatars, or stock portraits. |
+| D-09 | Icon system | One icon library, stroke weight, and size scale. No hand-drawn filler icons, 4-point sparkle icons, gradient-stroked decorative SVGs, or a tinted icon tile on every item. |
+| D-10 | Density | Compact vs airy is chosen for the domain and held consistently. |
+| D-11 | Motion language | One easing family and duration scale. No competing infinite loops. |
+| D-12 | Ownable element | The surface has at least one domain-specific idea that is not a generic template. |
+
+### Structure — S-01 to S-12
+
+| ID | Check | Pass condition |
+|---|---|---|
+| S-01 | Focal point | Each view has one primary focal point; secondary elements do not compete at equal weight. |
+| S-02 | Hero composition | The hero has a specific job. No default badge → centered H1 → two buttons → three cards stack, and no uppercase slash eyebrow + italic accent word + fake live telemetry + 01/ALLCAPS three-column pattern. |
+| S-03 | Grouping | Content is separated with space, hairlines, or tonal steps, not by wrapping everything in identical cards. |
+| S-04 | Section rhythm | Section padding varies with content weight; no identical vertical rhythm on every section. |
+| S-05 | Alignment | Elements share a deliberate grid or optical alignment. No accidental edge drift. |
+| S-06 | Reading order | DOM order, visual order, and keyboard order tell the same story. |
+| S-07 | Density match | Container size matches information density; no sparse labels in oversized boxes. |
+| S-08 | Data legibility | Tables and lists are scannable, numeric columns use tabular numerals, numbers align, and units are explicit. Charts use neutral luminance steps plus at most one signal hue. |
+| S-09 | Responsive priority | Narrow layouts reorder, stack, or bound-scroll by importance, not by clipping or hiding essential content; wide tables and toolbars never clip essential columns. |
+| S-10 | Viewport safety | No unintended horizontal overflow from 320px to 1920px+. |
+| S-11 | Stacking | Overlays, menus, and sticky elements have a sane z-index and never clip each other. |
+| S-12 | State coverage | Empty, loading, error, disabled, hover, and active states are designed for each applicable interactive surface; inapplicable states are recorded as `N/A`. |
+
+### Words — W-01 to W-10
+
+| ID | Check | Pass condition |
+|---|---|---|
+| W-01 | Specific language | Concrete nouns and verbs. No “supercharge”, “unlock”, “seamless”, “revolutionize” filler. |
+| W-02 | Evidence or label | Claims are measured or clearly labeled as placeholders. No invented metrics, logos, quotes, or testimonials. |
+| W-03 | Actionable CTA | CTAs are verb + object + outcome, not repeated “Get started” / “Learn more”. |
+| W-04 | Human cadence | No “not just X, it’s Y” antithesis, rule-of-three padding, throat-clearing, em-dash chains, or AI narration in prose/comments. No ASCII banner comments, comments that restate the next line, or comments that narrate the change; comments only explain non-obvious why. |
+| W-05 | No placeholders | No Lorem ipsum, Acme, John Doe, example.com, or “Feature 1” shippable content. |
+| W-06 | No emoji crutches | No decorative emoji in labels, bullets, logs, or headings unless the direction explicitly calls for it. |
+| W-07 | Error copy | Errors say what happened and what the user can do next. |
+| W-08 | Empty-state copy | Empty states say what is empty, why, and the next action. |
+| W-09 | Localization-safe | No hardcoded left/right, directional icons that do not mirror, idioms, or text that breaks under translation or RTL. |
+| W-10 | Voice consistency | Sentence case, tone, and terminology stay consistent across the surface. |
+
+### Access — A-01 to A-12
+
+| ID | Check | Pass condition |
+|---|---|---|
+| A-01 | Contrast | Body ≥ 4.5:1; large text and essential UI boundaries ≥ 3:1. |
+| A-02 | Keyboard | Every control is reachable and operable by keyboard. |
+| A-03 | Focus | A visible `:focus-visible` ring exists; never `outline: none` without a replacement. |
+| A-04 | Landmarks | One `main`, sensible landmarks, one `h1`, and no skipped heading levels. |
+| A-05 | Accessible names | Controls, links, and informative images have accessible names and correct roles; links navigate, buttons act, and decorative media is hidden. |
+| A-06 | Forms | Labels are persistent and programmatically associated; errors are text, not color alone. |
+| A-07 | Non-color state | Selection, error, success, disabled, and link affordances never rely on hue alone; body links are underlined or otherwise distinguishable. |
+| A-08 | Touch targets & inputs | Touch targets measure ≥ 44×44px; mobile input font size is ≥ 16px. |
+| A-09 | Preference respect | Non-essential motion and transparency respect `prefers-reduced-motion`; contrast-sensitive surfaces respect `prefers-contrast` where supported. |
+| A-10 | Media alternatives | Video/audio has captions or transcripts where needed; prerecorded media has an alternative. |
+| A-11 | Table semantics | Data tables use `caption`, `scope`, and real headers. |
+| A-12 | Zoom/reflow | At 200% zoom, content reflows without loss, clipping, or horizontal scroll. |
+
+### Motion & Media — M-01 to M-10
+
+| ID | Check | Pass condition |
+|---|---|---|
+| M-01 | Explicit transitions | Transition named properties, not `all`; durations stay in the direction scale. |
+| M-02 | State restraint | No hover scale/bounce on content cards; state changes are subtle and intentional. |
+| M-03 | No decorative glow | No floating blur orbs, neon auras, or parallax decoration without a content reason. |
+| M-04 | Asset stability | Images/video/embeds reserve dimensions in source; CLS stays at 0 for stable content in the rendered check. |
+| M-05 | Font loading | Font family count follows D-03; weights are controlled, fallback metrics are declared, and there is no blocking font chain. |
+| M-06 | Asset budget | Images use an appropriate format/size and lazy loading; assets stay within the project budget declared in `DESIGN.md` or equivalent; no oversized hero assets. |
+| M-07 | Media controls | Video/audio has a poster, visible controls, pause, and no autoplay with sound; unsolicited audio is banned. |
+| M-08 | Offscreen pause | Animations pause when hidden or offscreen; no background CPU loops. |
+| M-09 | One primary motion | One dominant motion idea per view, not several competing animations. |
+| M-10 | Performance budget | Static surfaces stay within the JS/CSS budget declared in `DESIGN.md` or equivalent and avoid client JS for layout, type, or simple interaction. |
+
+### Evidence — E-01 to E-11
+
+| ID | Check | Pass condition |
+|---|---|---|
+| E-01 | Audit run | The automated audit ran on every changed UI/copy file. |
+| E-02 | Viewports | Screenshots exist at 320, 768, 1440, and 1920 (or documented breakpoints plus 320 and the maximum supported width). |
+| E-03 | Contrast proof | Contrast results are included for every changed foreground/background pair, including hover, focus, and disabled states. |
+| E-04 | Keyboard proof | Tab order and focus rings were checked and recorded as a tab-order list plus focus screenshots for each control group. |
+| E-05 | Overflow proof | Horizontal overflow was checked at the narrowest supported width. |
+| E-06 | State proof | Each applicable empty/loading/error/disabled state has a screenshot or a test; inapplicable states are recorded as `N/A`. |
+| E-07 | Console clean | No uncaught errors, hydration warnings, or broken asset requests. |
+| E-08 | Layout stability | CLS/asset-dimension checks pass for changed media (proof for M-04). |
+| E-09 | Link/asset integrity | No broken internal links or missing public assets. |
+| E-10 | Direction report | The report lists contract counts, statuses, automated/evidence counts, `N/A` reasons, waivers, and verdict. |
+| E-11 | Re-audit | After fixes, the audit and evidence were re-run; `N/A` when no fixes followed the first audit. |
 
 ---
 
-## 3. Mandatory Delivery Gate Report
-Close every substantive UI, copy, or code response with:
+## Status and verdict
+
+| Status | Meaning | Resolved? |
+|---|---|---|
+| `PASS` | Applicable and verified | Yes |
+| `N/A` | Not applicable; proof of absence recorded | Yes |
+| `WAIVED` | Explicit, scoped exception | Normal mode only |
+| `FAIL` | Applicable and violated | No |
+| `UNVERIFIED` | Applicable but no proof yet | No |
+
+`N/A` without proof is `FAIL` in strict mode and `UNVERIFIED` in normal mode.
+
+| Verdict | Condition |
+|---|---|
+| `PASS` | All 67 resolved as `PASS` or proven `N/A`; no waivers |
+| `PASS WITH WAIVERS` | Normal mode only; all applicable checks resolved; every waiver listed |
+| `FAIL` | Any `FAIL`; any waiver in strict mode; any unproven `N/A` in strict mode |
+| `INCOMPLETE` | Any `UNVERIFIED` check; never reported as `PASS` |
+
+Strict mode accepts only `PASS` or proven `N/A`. Normal mode never prints `PASS` while an evidence rule is unverified; it prints `INCOMPLETE`.
+
+---
+
+## Audit split
+
+- **Automated (25):** source-deterministic checks. Heuristics fail closed when the source is ambiguous.
+- **Evidence (42):** screenshots, rendered page, runtime output, or manual checklist. Automated scanners may assist but cannot set `PASS` alone.
+
+| Contract | Automated | Evidence |
+|---|---|---|
+| Direction | D-03, D-05, D-09, D-11 (4) | D-01, D-02, D-04, D-06, D-07, D-08, D-10, D-12 (8) |
+| Structure | S-02, S-03 (2) | S-01, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12 (10) |
+| Words | W-01, W-04, W-05, W-06 (4) | W-02, W-03, W-07, W-08, W-09, W-10 (6) |
+| Access | A-03, A-04, A-05, A-06, A-09, A-11 (6) | A-01, A-02, A-07, A-08, A-10, A-12 (6) |
+| Motion & Media | M-01, M-02, M-03, M-05, M-07 (5) | M-04, M-06, M-08, M-09, M-10 (5) |
+| Evidence | E-01, E-09, E-10, E-11 (4) | E-02, E-03, E-04, E-05, E-06, E-07, E-08 (7) |
+| **Total** | **25** | **42** |
+
+Conditional checks that may resolve `N/A` with proof of absence: A-06, A-10, A-11, M-06, M-07, S-12, E-06.
+
+---
+
+## Direction report
+
+Close every substantive UI, copy, or code delivery with:
 
 ```text
-UNPROMPTED DELIVERY GATE
-- Direction : DESIGN.md applied | DRAFT (NO DESIGN.MD)
-- Tier 1    : PASS | FAIL ([rule IDs])
-- Tier 2    : PASS | FAIL ([rule IDs])
-- Verdict   : PASS | FAIL
+UNPROMPTED DIRECTION REPORT
+- Direction : DESIGN.md | archetype:ledger | DRAFT
+- Contracts : D 12/12 · S 12/12 · W 10/10 · A 12/12 · M 10/10 · E 11/11
+- Status    : PASS 67 · N/A 0 · WAIVED 0 · FAIL 0 · UNVERIFIED 0
+- Automated : 25/25 run · 25 PASS · 0 FAIL
+- Evidence  : 42/42 verified · 42 PASS · 0 FAIL
+- N/A       : none
+- Waivers   : none
+- Verdict   : PASS
 ```
+
+Contract counts are `PASS/total`. `N/A` and `WAIVED` checks are counted in the status line, not in the contract `PASS` count. Never claim `PASS` while any applicable check is `FAIL`, `UNVERIFIED`, or waived outside normal mode.
+
+---
+
+## Waivers
+
+A waiver must name the rule, scope, reason, and expiry. Missing fields, expired waivers, and waivers in strict mode are `FAIL`.
+
+```html
+<!-- @unprompted-waive D-08 scope:page reason:"client supplied campaign image set" expires:2027-01-01 -->
+```
+
+```js
+// @unprompted-waive D-08 scope:file reason:"client supplied campaign image set" expires:2027-01-01
+```
+
+Project-wide waivers may live in `unprompted.waivers.json`:
+
+```json
+{
+  "waivers": [
+    {
+      "rule": "D-08",
+      "scope": "page:/campaign",
+      "reason": "client supplied campaign image set",
+      "expires": "2027-01-01"
+    }
+  ]
+}
+```
+
+`scope` is one of `line`, `file`, `page`, or `project`.
+
+---
+
+## Workflow
+
+1. **Direction**: resolve `DESIGN.md`, a design system, or an archetype before writing UI.
+2. **Build**: implement against the direction; do not invent a second palette, type system, or motion language.
+3. **Prove**: run the automated audit and attach evidence for the 42 evidence checks at 320/768/1440/1920, contrast pairs, keyboard order, overflow, states, console, CLS, and link integrity.
+4. **Report**: print the Unprompted Direction Report with contract counts, statuses, automated/evidence counts, `N/A` reasons, waivers, and verdict.
+5. **Re-audit**: after fixes, re-run the audit and evidence. Mark `E-11` `N/A` only when no fixes followed the first audit.

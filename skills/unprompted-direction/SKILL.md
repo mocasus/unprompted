@@ -1,6 +1,6 @@
 ---
 name: unprompted-direction
-version: 3.2.0
+version: 3.3.0
 license: MIT
 description: >-
   Create, extract, or validate a project's DESIGN.md specification and semantic
@@ -19,10 +19,11 @@ metadata:
 
 # unprompted-direction — Art-Directed Archetypes & `DESIGN.md` Engine
 
-Activate this skill whenever starting a website or web app without an existing design system, selecting a built-in visual archetype, or extracting `DESIGN.md` + CSS tokens from a reference page.
+Extends v4 `D-01…D-12`, `A-01`, and `E-03`. Activate when starting a website or web app without an existing design system, selecting a built-in archetype, or extracting `DESIGN.md` + CSS tokens from a reference page.
 
-## Built-In Art-Directed Archetypes (Zero Manual Setup Required)
-Users do not need to write `DESIGN.md` from scratch. Match the product domain to one of the 6 WCAG-verified archetypes below (or scaffold it instantly via `node scripts/design-spec.mjs --init --archetype <name> --with-tokens`):
+## Built-in art-directed archetypes
+
+Match the product domain to one of 7 WCAG-verified archetypes (or scaffold it via `node scripts/design-spec.mjs --init --archetype <name> --with-tokens`):
 
 | Archetype | Surface & Accent | Best For |
 | :--- | :--- | :--- |
@@ -32,20 +33,21 @@ Users do not need to write `DESIGN.md` from scratch. Match the product domain to
 | `instrument` | Matte Carbon `#101012` + Titanium `#f4f4f5` + Amber `#f59e0b` | DevTools, CLIs, cloud infrastructure, creative/audio hardware UIs |
 | `nordic` | Limestone `#f4f5f7` + Slate `#11141a` + Cobalt `#1d4ed8` | Calm productivity apps, scheduling, health, collaborative workspaces |
 | `brutalist` | Stark Chalk `#f2f2ef` + Pure Ink `#111111` + Signal Orange `#c2410c` | Design engineering agencies, architecture, developer launches |
+| `glass` | Smoked Glass `#0b0f17` + Titanium `#f8fafc` + Sky `#7dd3fc` | Spatial web apps, media suites, AI desktop overlays, macOS/visionOS-style interfaces |
 
 ---
 
 ## Workflow
 
-### Step 1: Anchor Domain & Audience (Never Invent in a Vacuum)
+### Step 1: Anchor domain & audience (never invent in a vacuum)
 Derive every aesthetic choice from three concrete facts:
 1. **What the product actually does** (e.g., *Indonesia domestic bare-metal cloud*, *clinical pathology lab portal*, *independent coffee roaster wholesale catalog*).
 2. **Who uses it and under what conditions** (e.g., *on-call SREs at 03:00 in dark rooms* vs. *procurement buyers scanning 80 SKUs on mobile*).
-3. **Physical / Editorial Reference World**: Name a real-world craft artifact—never *"modern sleek SaaS"* or *"Linear/Stripe clone"*. Examples: *Swiss railway timetable*, *architectural blueprint ledger*, *uncoated literary monograph*, *avionics instrument cluster*.
+3. **Physical / editorial reference world**: name a real-world craft artifact—never *"modern sleek SaaS"* or *"Linear/Stripe clone"*. Examples: *Swiss railway timetable*, *architectural blueprint ledger*, *uncoated literary monograph*, *avionics instrument cluster*.
 
 If the user has not expressed a preference between light/dark polarity or editorial vs. technical density, ask **at most 2 brief questions** before writing `DESIGN.md`.
 
-### Step 2: Write `DESIGN.md` at the Project Root
+### Step 2: Write `DESIGN.md` at the project root
 Every `DESIGN.md` must stay concise, measurable, and free of vague adjectives. Include these exact 6 sections:
 
 ```markdown
@@ -71,11 +73,14 @@ Every `DESIGN.md` must stay concise, measurable, and free of vague adjectives. I
 - **Display Font**: <font family, weights, tracking -0.03em, line-height 1.04>
 - **Body / UI Font**: <font family, weights, max-width 64ch, line-height 1.6>
 - **Monospace Font**: <font family for IDs, code, metrics + tabular-nums>
+- **Rendered sizes**: <at most 6 sizes per view plus mono>
+- **Weights**: <at most 4 weights>
 
 ## 4. Spatial Grid & Geometry
 - **Max Container**: <e.g., 76rem with clamp(1.25rem, 3.5vw, 3rem) gutter>
 - **Primary Layout Motif**: <e.g., 7fr/5fr asymmetric split + 1px shared-hairline grids>
 - **Corner Radius Scale**: <e.g., 4px controls, 6px panels, concentric outer calc>
+- **Blur Budget**: <none | max N backdrop-blur surfaces; fallback surface>
 
 ## 5. Motion & Affordances
 - **Curve & Timing**: `cubic-bezier(0.22, 1, 0.36, 1)` — `150ms` micro, `220ms` panel
@@ -85,12 +90,17 @@ Every `DESIGN.md` must stay concise, measurable, and free of vague adjectives. I
 - <2–3 domain-specific things never to do on this product>
 ```
 
-### Step 3: Verify Contrast Math (`U-09`)
+### Step 3: Verify contrast math (`A-01`, `E-03`)
 Before locking `DESIGN.md`, verify every foreground/background pair with the bundled contrast checker:
+
 ```bash
 node <skills-dir>/unprompted-a11y/scripts/contrast-check.mjs --fg "#181614" --bg "#f7f5f0"
 ```
-Ensure `--fg-primary` and `--fg-secondary` pass WCAG AA (`>= 4.5:1`) against both `--bg-canvas` and `--bg-surface`, and `--accent-fg` passes `>= 4.5:1` against `--accent`.
 
-### Step 4: Emit Matching CSS Variables
+Ensure `--fg-primary` and `--fg-secondary` pass WCAG AA (`>= 4.5:1`) against both `--bg-canvas` and `--bg-surface`, and `--accent-fg` passes `>= 4.5:1` against `--accent`. Record the result as evidence for `E-03`.
+
+### Step 4: Emit matching CSS variables
 Mirror the locked `DESIGN.md` values directly into the project's stylesheet (`tokens.css` or `globals.css`) before building components.
+
+### Glass / blur direction
+`glass` is the only archetype that relies on backdrop blur. It must declare a **blur budget** in `DESIGN.md`: maximum one blurred surface per view unless the direction explicitly raises the budget, plus a non-blur fallback. A blur budget without a fallback fails `D-06`; decorative blur orbs still fail `M-03`.

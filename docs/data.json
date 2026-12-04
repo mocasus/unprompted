@@ -1,5 +1,5 @@
 {
-  "version": "3.2.0",
+  "version": "3.3.0",
   "fixEmojis": ["✨", "🚀", "⚡", "🔥", "💡", "🎯", "🎉"],
   "uiStates": [
     {
@@ -7,7 +7,7 @@
       "pill": "Default AI",
       "badge": "State 01 · Raw AI Generation",
       "title": "Unguided LLM Output",
-      "desc": "Without rules or visual direction, the agent defaults to dark slate soup, purple-to-pink neon gradients, floating glow blobs, fake 0.0001ms terminal benchmarks, and three identical stat cards.",
+      "desc": "Without rules or visual direction, the agent defaults to dark slate soup, purple-to-pink neon gradients, floating glow blobs, invented sub-millisecond benchmarks, and three identical stat cards.",
       "img": "./assets/ui/without.webp"
     },
     {
@@ -23,7 +23,7 @@
       "pill": "DESIGN.md Only",
       "badge": "State 03 · Direction Without Filter",
       "title": "Styled Surface, Leaking Slop",
-      "desc": "The twilight oil painting and geometric typography from DESIGN.md are applied—yet without the /unprompted filter, the agent still pastes 'Supercharge' slogans and 10,000% ROI boxes right on top of your art direction.",
+      "desc": "The twilight oil painting and optical typography from DESIGN.md are applied—yet without the /unprompted filter, the agent still pastes 'Supercharge' slogans and 10,000% ROI boxes right on top of your art direction.",
       "img": "./assets/ui/direction-only.webp"
     },
     {
@@ -31,7 +31,7 @@
       "pill": "/unprompted + DESIGN.md",
       "badge": "State 04 · Full Craft",
       "title": "Slop Cleared. Direction Honored.",
-      "desc": "/unprompted enforces restraint, focal hierarchy, and honest copy while DESIGN.md supplies the twilight artwork, optical display type, and calm glass command bar.",
+      "desc": "/unprompted enforces restraint, focal hierarchy, and honest copy while DESIGN.md supplies the twilight artwork, Instrument Serif + Plus Jakarta Sans pairing, and specular glass command bar.",
       "img": "./assets/ui/with-all.webp"
     }
   ],
@@ -40,7 +40,7 @@
       "id": "copywriting",
       "name": "unprompted-copywriting",
       "tagline": "For mechanism-first prose & honest tone",
-      "rules": "U-05 · U-06 · U-07 · U-26 · U-27",
+      "rules": "W-02 · W-01 · W-06 · W-03 · W-04",
       "summary": "Strips rocket/sparkle emojis, 'not just X, it's Y' antithesis clichés, and vague 'Learn More' buttons—leaving factual release notes and concrete verb-object actions.",
       "img": "./assets/copywriting.webp"
     },
@@ -48,7 +48,7 @@
       "id": "code",
       "name": "unprompted-code",
       "tagline": "For clean diffs & why-only comments",
-      "rules": "U-07 · U-28 · U-35",
+      "rules": "W-06 · W-04",
       "summary": "Deletes ASCII section banners, emoji console.logs, and comments that merely restate the next line of syntax—retaining only non-obvious protocol and invariant notes.",
       "img": "./assets/code.webp"
     },
@@ -56,7 +56,7 @@
       "id": "mobile",
       "name": "unprompted-mobile",
       "tagline": "For 320px+ fluid reflow & thumb targets",
-      "rules": "U-11 · U-24 · U-25 · U-38",
+      "rules": "A-12 · A-08 · S-09 · S-08",
       "summary": "Prevents clipped desktop headings, horizontally overflowing tables, and candy-colored ring gauges—enforcing 44px+ tap targets, stacked ledgers, and monochrome luminance bars.",
       "img": "./assets/mobile.webp"
     },
@@ -64,8 +64,8 @@
       "id": "a11y",
       "name": "unprompted-a11y",
       "tagline": "For WCAG 2.2 contrast & keyboard focus",
-      "rules": "U-09 · U-10 · U-22 · U-23",
-      "summary": "Replaces 2:1 grey placeholders, invisible borders, lone radio dots, and hidden focus outlines with 15:1+ labels, 2px :focus-visible rings, explicit error text, and underlined links.",
+      "rules": "A-01 · A-03 · A-06 · A-05",
+      "summary": "Guarantees >= 4.5:1 AA normal text contrast, concentric 2px :focus-visible rings, explicit <label> pairing, inline text validation, and underlined text links.",
       "img": "./assets/a11y.webp"
     }
   ],
@@ -78,18 +78,17 @@
       "lines": [
         "---",
         "name: unprompted",
-        "version: 3.2.0",
-        "description: Core 40-rule anti-slop filter & Delivery Gate",
+        "version: 3.3.0",
+        "description: Core 67-check Direction Protocol & Evidence Gate",
         "---",
         "",
-        "## Tier 1 — Hard Blockers (Immediate FAIL)",
-        "- U-01: Ban default indigo/violet/pink neon gradients",
-        "- U-02: Ban gradient-clipped transparent headings",
-        "- U-03: Ban decorative blur-3xl floating glow orbs",
-        "- U-04: Ban cookie-cutter & 2nd-gen editorial clichés",
-        "- U-05: Never invent user counts, latencies, or ROI stats",
-        "- U-09: Enforce WCAG 2.2 >= 4.5:1 body contrast floor",
-        "- U-12: Obey DESIGN.md or declare DRAFT (NO DESIGN.MD)"
+        "## Direction Protocol (67 checks)",
+        "- D-01: Obey DESIGN.md or label DRAFT (NO DESIGN.MD)",
+        "- D-02: Ban default indigo/violet/pink gradients and gradient-clipped headings",
+        "- D-03: At most 2 text families + 1 mono; 4 weights; 6 rendered sizes",
+        "- D-06: One surface and radius language; documented blur budget",
+        "- D 12 · S 12 · W 10 · A 12 · M 10 · E 11",
+        "- Evidence defaults UNVERIFIED; never claim PASS without proof"
       ]
     },
     {
@@ -100,18 +99,17 @@
       "lines": [
         "---",
         "name: unprompted-direction",
-        "version: 3.2.0",
+        "version: 3.3.0",
         "---",
         "",
-        "## Six Built-In WCAG 2.2 Archetypes",
-        "- atelier    : Warm Alabaster #f6f3ec · Terracotta #a83e1f",
-        "- ledger     : Mineral Paper #f5f7f6 · Forest #14533d",
-        "- press      : Newsprint Cream #faf7f2 · Crimson #9f1239",
-        "- instrument : Matte Carbon #101012 · Amber #f59e0b",
-        "- nordic     : Limestone #f4f5f7 · Cobalt #1d4ed8",
-        "- brutalist  : Stark Chalk #f2f2ef · 0px exposed 1px grid",
-        "",
-        "Exports: DESIGN.md | tokens.css | Tailwind v4 | shadcn/ui"
+        "## Seven Built-In WCAG 2.2 Archetypes",
+        "- atelier    : Editorial Craft (Newsreader + Alabaster)",
+        "- brutalist  : Neo-Brutalism (Syne 800 + 2px Grid + 0px Radii)",
+        "- nordic     : Swiss Minimalism (DM Sans + Negative Space)",
+        "- glass      : Spatial Glassmorph (Outfit + Smoked Specular Glass)",
+        "- press      : Broadsheet Monograph (Instrument Serif + 62ch)",
+        "- ledger     : Fintech Precision (Plus Jakarta Sans + Plex Mono)",
+        "- instrument : Hardware Console (Space Grotesk + Carbon Dark)"
       ]
     },
     {
@@ -122,14 +120,14 @@
       "lines": [
         "---",
         "name: unprompted-ui",
-        "version: 3.2.0",
+        "version: 3.3.0",
         "---",
         "",
         "## Spatial Rhythm, SVGs & Tactile Controls",
         "- 90% calibrated neutral surface/ink, <= 10% accent",
         "- Replace 3-card prisons with 1px shared-hairline grids",
-        "- U-37: Zero hallucinated multi-path SVGs or sparkle stars",
-        "- U-38: Monochrome luminance bars over rainbow ring charts",
+        "- D-09: Zero hallucinated multi-path SVGs or sparkle stars",
+        "- S-08: Monochrome luminance bars over rainbow ring charts",
         "- Machined 1px inner specular bevels & spring settle curves"
       ]
     },
@@ -141,7 +139,7 @@
       "lines": [
         "---",
         "name: unprompted-copywriting",
-        "version: 3.2.0",
+        "version: 3.3.0",
         "---",
         "",
         "## Direct Human Prose Cadence",
@@ -159,7 +157,7 @@
       "lines": [
         "---",
         "name: unprompted-a11y",
-        "version: 3.2.0",
+        "version: 3.3.0",
         "---",
         "",
         "## Contrast Auto-Solver & Keyboard Semantics",
@@ -177,7 +175,7 @@
       "lines": [
         "---",
         "name: unprompted-mobile",
-        "version: 3.2.0",
+        "version: 3.3.0",
         "---",
         "",
         "## 320px+ Fluid Reflow & Touch Ergonomics",
@@ -195,7 +193,7 @@
       "lines": [
         "---",
         "name: unprompted-code",
-        "version: 3.2.0",
+        "version: 3.3.0",
         "---",
         "",
         "## Human-Written Source Hygiene",
@@ -214,17 +212,17 @@
         "# DESIGN.md — Project Visual Direction",
         "",
         "## 1. Aesthetic Point of View",
-        "- Archetype: Atelier — Warm Craft & Storefront",
-        "- Polarity: Warm Alabaster #f6f3ec (90% neutral / 10% accent)",
+        "- Archetype: Brutalist — Raw Swiss Structural Grid",
+        "- Polarity: Stark Chalk #f2f2ef & Pure Ink #111111",
         "",
         "## 2. Color Tokens (WCAG 2.2 Verified)",
-        "- `--bg-canvas`: `#f6f3ec`",
-        "- `--fg-primary`: `#1c1917` (15.8:1 AAA)",
-        "- `--accent`: `#a83e1f` (6.0:1 AA)",
+        "- `--bg-canvas`: `#f2f2ef`",
+        "- `--fg-primary`: `#111111` (16.8:1 AAA)",
+        "- `--accent`: `#c2410c` (5.2:1 AA)",
         "",
         "## 3. Typography",
-        "- Display: Newsreader (-0.032em, line-height 1.04)",
-        "- Body: Plus Jakarta Sans (62ch measure)"
+        "- Display: Syne 800 / Space Grotesk (-0.04em)",
+        "- Mono: IBM Plex Mono (tabular-nums)"
       ]
     },
     {
@@ -269,41 +267,33 @@
       "label": "/unprompted Filter Active",
       "brand": "Sundara Objects",
       "nav": ["Catalog", "Materials", "Workshop"],
-      "badge": "DRAFT WITHOUT DIRECTION · PLAIN STRUCTURE",
+      "badge": "DRAFT · NO DESIGN.MD",
       "headline": "Kiln-fired stoneware and joinery built to order.",
       "body": "Produced in numbered studio batches from reclaimed Java teak and raw stoneware clay. Zero neon gradients, buzzwords, or invented metrics.",
       "cta": "Inspect current batch",
       "notes": [
         { "title": "Clear substance first", "desc": "Honest hierarchy and WCAG contrast before brand styling begins." },
-        { "title": "Open for DESIGN.md", "desc": "Neutral architectural ground ready for your palette and type." }
+        { "title": "Open for DESIGN.md", "desc": "Neutral architectural ground ready for any of the 7 archetypes." }
       ]
-    },
-    "craft": {
-      "step": "03",
-      "label": "Styled with DESIGN.md",
-      "brand": "Sundara",
-      "nav": ["Stoneware", "Timber", "Showroom", "Batch 14"],
-      "eyebrow": "Winter kiln edition · Batch fourteen",
-      "headline": "Vessels and tables shaped to age with the room.",
-      "body": "Hand-turned stoneware paired with mortise-and-tenon reclaimed teak, finished in cold-pressed linseed oil across 24 numbered pieces.",
-      "cta": "Reserve from Batch 14",
-      "meta": ["Ships Dec 12", "Salvaged Java teak", "1,240°C reduction glaze", "24 numbered pieces"]
     }
   },
   "archetypes": {
     "atelier": {
       "key": "atelier",
       "name": "Atelier",
-      "subtitle": "Warm Craft & Storefront",
+      "themeTag": "Editorial Craft",
+      "subtitle": "Warm Craft & Tactile Storefront",
       "bestFor": "E-commerce, independent studios, hospitality, D2C physical goods",
       "polarity": "Warm Alabaster Light",
-      "motif": "Editorial photography paired with structured provenance & specification rows",
-      "radii": { "sm": "6px", "md": "12px" },
+      "motif": "Editorial serif masthead paired with provenance specification ledger",
+      "radii": { "sm": "6px", "md": "14px" },
       "fonts": {
         "display": "\"Newsreader\", Georgia, serif",
-        "displayLabel": "Newsreader + Plus Jakarta Sans",
-        "sans": "\"Plus Jakarta Sans\", \"Inter\", system-ui, sans-serif",
-        "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+        "displayName": "Newsreader 500",
+        "sans": "\"Plus Jakarta Sans\", \"Inter\", sans-serif",
+        "sansName": "Plus Jakarta Sans",
+        "mono": "\"JetBrains Mono\", monospace",
+        "monoName": "JetBrains Mono"
       },
       "tokens": {
         "--bg-canvas": "#f6f3ec",
@@ -317,19 +307,138 @@
         "--accent-fg": "#fcfbf8"
       }
     },
+    "brutalist": {
+      "key": "brutalist",
+      "name": "Brutalist",
+      "themeTag": "Neo-Brutalism",
+      "subtitle": "Raw Exposed Grid & Hard Stamp Shadow",
+      "bestFor": "Design engineering studios, architecture, bold developer launches",
+      "polarity": "Stark Chalk & Pure Ink",
+      "motif": "0px sharp corners, 2px solid #111 structural grid cells, hard 6px offset shadows",
+      "radii": { "sm": "0px", "md": "0px" },
+      "fonts": {
+        "display": "\"Syne\", \"Space Grotesk\", sans-serif",
+        "displayName": "Syne 800 Uppercase",
+        "sans": "\"Space Grotesk\", sans-serif",
+        "sansName": "Space Grotesk",
+        "mono": "\"IBM Plex Mono\", monospace",
+        "monoName": "IBM Plex Mono"
+      },
+      "tokens": {
+        "--bg-canvas": "#f2f2ef",
+        "--bg-surface": "#fafaf8",
+        "--bg-subtle": "#e4e4df",
+        "--fg-primary": "#111111",
+        "--fg-secondary": "#2e2e2e",
+        "--fg-muted": "#525252",
+        "--border-hairline": "#111111",
+        "--accent": "#c2410c",
+        "--accent-fg": "#ffffff"
+      }
+    },
+    "nordic": {
+      "key": "nordic",
+      "name": "Nordic",
+      "themeTag": "Swiss Minimalism",
+      "subtitle": "Quiet Negative Space & Hairline Calm",
+      "bestFor": "Productivity workspaces, scheduling, health, calm consumer apps",
+      "polarity": "Overcast Limestone Light",
+      "motif": "Generous negative space, light geometric display type, single focal anchor",
+      "radii": { "sm": "8px", "md": "16px" },
+      "fonts": {
+        "display": "\"DM Sans\", \"Plus Jakarta Sans\", sans-serif",
+        "displayName": "DM Sans 400 Light",
+        "sans": "\"DM Sans\", \"Inter\", sans-serif",
+        "sansName": "DM Sans",
+        "mono": "\"IBM Plex Mono\", monospace",
+        "monoName": "IBM Plex Mono"
+      },
+      "tokens": {
+        "--bg-canvas": "#f7f8fa",
+        "--bg-surface": "#ffffff",
+        "--bg-subtle": "#eef0f4",
+        "--fg-primary": "#11141a",
+        "--fg-secondary": "#454b54",
+        "--fg-muted": "#5c6470",
+        "--border-hairline": "rgba(17, 20, 26, 0.09)",
+        "--accent": "#1d4ed8",
+        "--accent-fg": "#ffffff"
+      }
+    },
+    "glass": {
+      "key": "glass",
+      "name": "Glassmorph",
+      "themeTag": "Spatial Translucent",
+      "subtitle": "Smoked Frosted Planes & Specular Rim",
+      "bestFor": "Spatial web apps, creative media suites, macOS/visionOS overlays",
+      "polarity": "Atmospheric Smoked Glass",
+      "motif": "Translucent smoked-glass planes with 1px inner specular highlight rim over calm photography",
+      "radii": { "sm": "999px", "md": "22px" },
+      "fonts": {
+        "display": "\"Outfit\", \"Plus Jakarta Sans\", sans-serif",
+        "displayName": "Outfit 600 Geometric",
+        "sans": "\"Inter\", sans-serif",
+        "sansName": "Inter",
+        "mono": "\"JetBrains Mono\", monospace",
+        "monoName": "JetBrains Mono"
+      },
+      "tokens": {
+        "--bg-canvas": "#0b0f17",
+        "--bg-surface": "#131926",
+        "--bg-subtle": "#1c2436",
+        "--fg-primary": "#f8fafc",
+        "--fg-secondary": "#cbd5e1",
+        "--fg-muted": "#94a3b8",
+        "--border-hairline": "rgba(248, 250, 252, 0.18)",
+        "--accent": "#7dd3fc",
+        "--accent-fg": "#081018"
+      }
+    },
+    "press": {
+      "key": "press",
+      "name": "Press",
+      "themeTag": "Broadsheet Monograph",
+      "subtitle": "Editorial Publication & Research Lab",
+      "bestFor": "Technical journals, AI research monographs, essays, documentation",
+      "polarity": "Newsprint Cream Light",
+      "motif": "Double-rule masthead + drop-cap 62ch essay column with margin citation rail",
+      "radii": { "sm": "2px", "md": "4px" },
+      "fonts": {
+        "display": "\"Instrument Serif\", Georgia, serif",
+        "displayName": "Instrument Serif",
+        "sans": "\"Newsreader\", Georgia, serif",
+        "sansName": "Newsreader Prose",
+        "mono": "\"IBM Plex Mono\", monospace",
+        "monoName": "IBM Plex Mono"
+      },
+      "tokens": {
+        "--bg-canvas": "#faf7f2",
+        "--bg-surface": "#ffffff",
+        "--bg-subtle": "#f0ebe1",
+        "--fg-primary": "#161615",
+        "--fg-secondary": "#464440",
+        "--fg-muted": "#5e5b55",
+        "--border-hairline": "rgba(22, 22, 21, 0.16)",
+        "--accent": "#9f1239",
+        "--accent-fg": "#ffffff"
+      }
+    },
     "ledger": {
       "key": "ledger",
       "name": "Ledger",
-      "subtitle": "Institutional Fintech & B2B SaaS",
-      "bestFor": "Fintech, treasury, billing, B2B operations, operational analytics",
+      "themeTag": "Fintech Precision",
+      "subtitle": "Institutional Treasury & B2B SaaS",
+      "bestFor": "Fintech, treasury, billing, operational analytics, B2B workflows",
       "polarity": "Mineral Paper Light",
-      "motif": "Multi-currency KPI header + hairlined settlement rows with tabular-nums",
+      "motif": "Multi-currency tabular KPI header + hairlined settlement batch rows",
       "radii": { "sm": "6px", "md": "10px" },
       "fonts": {
-        "display": "\"Plus Jakarta Sans\", \"Inter\", system-ui, sans-serif",
-        "displayLabel": "Plus Jakarta Sans + Tabular Mono",
-        "sans": "\"Inter\", system-ui, sans-serif",
-        "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+        "display": "\"Plus Jakarta Sans\", sans-serif",
+        "displayName": "Plus Jakarta Sans 700",
+        "sans": "\"Inter\", sans-serif",
+        "sansName": "Inter",
+        "mono": "\"IBM Plex Mono\", monospace",
+        "monoName": "IBM Plex Mono Tabular"
       },
       "tokens": {
         "--bg-canvas": "#f5f7f6",
@@ -343,45 +452,22 @@
         "--accent-fg": "#ffffff"
       }
     },
-    "press": {
-      "key": "press",
-      "name": "Press",
-      "subtitle": "Editorial Publication & Research",
-      "bestFor": "Technical blogs, AI/research labs, documentation, essays",
-      "polarity": "Newsprint Cream Light",
-      "motif": "Masthead rule + 62ch prose column paired with side-rail citations",
-      "radii": { "sm": "3px", "md": "6px" },
-      "fonts": {
-        "display": "\"Instrument Serif\", \"Newsreader\", Georgia, serif",
-        "displayLabel": "Instrument Serif + Inter 62ch",
-        "sans": "\"Inter\", system-ui, sans-serif",
-        "mono": "\"JetBrains Mono\", ui-monospace, monospace"
-      },
-      "tokens": {
-        "--bg-canvas": "#faf7f2",
-        "--bg-surface": "#ffffff",
-        "--bg-subtle": "#f0ebe1",
-        "--fg-primary": "#161615",
-        "--fg-secondary": "#464440",
-        "--fg-muted": "#5e5b55",
-        "--border-hairline": "rgba(22, 22, 21, 0.14)",
-        "--accent": "#9f1239",
-        "--accent-fg": "#ffffff"
-      }
-    },
     "instrument": {
       "key": "instrument",
       "name": "Instrument",
-      "subtitle": "Obsidian Hardware & DevTools",
+      "themeTag": "Dark Hardware Console",
+      "subtitle": "Obsidian DevTools & Telemetry",
       "bestFor": "Developer CLIs, observability, cloud infra, creative hardware UIs",
       "polarity": "Matte Carbon Dark",
-      "motif": "Workspace-first split pane + monochrome telemetry bars & keyboard hints",
-      "radii": { "sm": "5px", "md": "8px" },
+      "motif": "Anodized split console + monochrome luminance bars & keycap shortcuts",
+      "radii": { "sm": "5px", "md": "10px" },
       "fonts": {
-        "display": "\"Space Grotesk\", \"Plus Jakarta Sans\", system-ui, sans-serif",
-        "displayLabel": "Space Grotesk + JetBrains Mono",
-        "sans": "\"Inter\", system-ui, sans-serif",
-        "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+        "display": "\"Space Grotesk\", sans-serif",
+        "displayName": "Space Grotesk 600",
+        "sans": "\"Inter\", sans-serif",
+        "sansName": "Inter",
+        "mono": "\"JetBrains Mono\", monospace",
+        "monoName": "JetBrains Mono"
       },
       "tokens": {
         "--bg-canvas": "#101012",
@@ -393,58 +479,6 @@
         "--border-hairline": "rgba(244, 244, 245, 0.13)",
         "--accent": "#f59e0b",
         "--accent-fg": "#101012"
-      }
-    },
-    "nordic": {
-      "key": "nordic",
-      "name": "Nordic",
-      "subtitle": "Calm Consumer & Workspace",
-      "bestFor": "Productivity apps, scheduling, health, collaborative docs",
-      "polarity": "Limestone Cool Light",
-      "motif": "Generous negative space + single focal task canvas",
-      "radii": { "sm": "8px", "md": "12px" },
-      "fonts": {
-        "display": "\"Plus Jakarta Sans\", system-ui, sans-serif",
-        "displayLabel": "Plus Jakarta Sans + Inter",
-        "sans": "\"Inter\", system-ui, sans-serif",
-        "mono": "\"JetBrains Mono\", ui-monospace, monospace"
-      },
-      "tokens": {
-        "--bg-canvas": "#f4f5f7",
-        "--bg-surface": "#ffffff",
-        "--bg-subtle": "#e8eaee",
-        "--fg-primary": "#11141a",
-        "--fg-secondary": "#454b54",
-        "--fg-muted": "#565e69",
-        "--border-hairline": "rgba(17, 20, 26, 0.12)",
-        "--accent": "#1d4ed8",
-        "--accent-fg": "#ffffff"
-      }
-    },
-    "brutalist": {
-      "key": "brutalist",
-      "name": "Brutalist",
-      "subtitle": "Raw Swiss Structural Grid",
-      "bestFor": "Design engineering studios, architecture, developer launches",
-      "polarity": "Stark Chalk & Pure Ink",
-      "motif": "0px sharp corners, exposed 1px structural grid, zero drop shadows",
-      "radii": { "sm": "0px", "md": "0px" },
-      "fonts": {
-        "display": "\"Space Grotesk\", \"Plus Jakarta Sans\", system-ui, sans-serif",
-        "displayLabel": "Space Grotesk + Exposed 1px Grid",
-        "sans": "\"Inter\", system-ui, sans-serif",
-        "mono": "\"JetBrains Mono\", ui-monospace, monospace"
-      },
-      "tokens": {
-        "--bg-canvas": "#f2f2ef",
-        "--bg-surface": "#fafaf8",
-        "--bg-subtle": "#e4e4df",
-        "--fg-primary": "#111111",
-        "--fg-secondary": "#383838",
-        "--fg-muted": "#545454",
-        "--border-hairline": "rgba(17, 17, 17, 0.24)",
-        "--accent": "#c2410c",
-        "--accent-fg": "#ffffff"
       }
     }
   },
@@ -461,43 +495,192 @@
     }
   },
   "linterRules": [
-    { "id": "SLOP-COL-001", "core": "U-01", "severity": "ERROR", "domain": "ui", "pattern": "\\b(?:from|via|to)-(?:indigo|violet|purple|fuchsia|pink)-(?:400|500|600)\\b", "message": "Default AI indigo/purple/pink gradient utility detected.", "fix": "Use calibrated neutral tokens or one domain accent from DESIGN.md." },
-    { "id": "SLOP-COL-003", "core": "U-02", "severity": "ERROR", "domain": "ui", "pattern": "bg-clip-text\\s+text-transparent|text-transparent\\s+bg-clip-text", "message": "Gradient-clipped rainbow text heading detected.", "fix": "Set display headings in solid high-contrast ink." },
-    { "id": "SLOP-VIS-001", "core": "U-03", "severity": "ERROR", "domain": "ui", "pattern": "\\bblur-(?:2xl|3xl|\\[\\d+px\\])\\b", "message": "Decorative blurred glow orb detected.", "fix": "Establish depth via tonal surface steps and crisp 1px hairlines." },
-    { "id": "SLOP-SVG-001", "core": "U-37", "severity": "ERROR", "domain": "ui", "pattern": "<Sparkles\\b|lucide-sparkles|stroke=\"url\\(#", "message": "AI sparkle icon or gradient-stroked decorative SVG detected.", "fix": "Remove decorative filler icons; keep functional icons monochrome." },
-    { "id": "SLOP-MOT-001", "core": "U-19", "severity": "WARN", "domain": "ui", "pattern": "\\btransition-all\\b|transition:\\s*all\\b", "message": "Broad 'transition-all' detected.", "fix": "Explicitly list transform, opacity, background-color, or border-color." },
-    { "id": "SLOP-MOT-002", "core": "U-20", "severity": "WARN", "domain": "ui", "pattern": "hover:scale-1(?:05|10)", "message": "Rubbery card hover bounce detected.", "fix": "Use subtle surface shifts and a 1px active press." },
-    { "id": "SLOP-CPY-001", "core": "U-06", "severity": "ERROR", "domain": "copy", "pattern": "\\b(?:supercharge|turbocharge|unlock the power|unleash|seamlessly|revolutionize|game-changing|next-generation|cutting-edge|elevate your)\\b", "flags": "i", "message": "Banned AI hype vocabulary detected.", "fix": "State the concrete mechanism and measurable outcome." },
-    { "id": "SLOP-CPY-002", "core": "U-07", "severity": "ERROR", "domain": "copy", "pattern": "[✨🚀⚡🔥💡🎯🎉]", "message": "Decorative emoji crutch detected.", "fix": "Remove decorative emojis from badges, headings, and logs." },
-    { "id": "SLOP-CPY-003", "core": "U-08", "severity": "ERROR", "domain": "copy", "pattern": "\\b(?:lorem ipsum|acme corp|john doe|user@example\\.com)\\b", "flags": "i", "message": "Raw placeholder leftover detected.", "fix": "Use realistic domain records or bracketed data slots." },
-    { "id": "SLOP-CPY-004", "core": "U-05", "severity": "WARN", "domain": "copy", "pattern": "\\b(?:10,000\\+|50,000\\+|99\\.999%|10,000%\\s*ROI|0\\.0001ms)\\b", "flags": "i", "message": "Unverified fabricated metric detected.", "fix": "Cite measured figures or remove invented numbers." },
-    { "id": "SLOP-CPY-005", "core": "U-27", "severity": "WARN", "domain": "copy", "pattern": "\\b(?:isn['’]t just a|is not just a|in today['’]s fast-paced)\\b", "flags": "i", "message": "LLM rhetorical antithesis or throat-clearing opener detected.", "fix": "State what the software does directly in the opening clause." },
-    { "id": "SLOP-CPY-006", "core": "U-26", "severity": "WARN", "domain": "copy", "pattern": "<(?:a|button)\\b[^>]*>\\s*(?:get started|learn more|click here)\\s*<\\/(?:a|button)>", "flags": "i", "message": "Generic vague CTA microcopy detected.", "fix": "Use concrete verb-object outcomes." },
-    { "id": "SLOP-A11Y-001", "core": "U-10", "severity": "ERROR", "domain": "a11y", "pattern": "\\boutline-none\\b|outline:\\s*none", "requiresMissing": "focus-visible", "message": "Focus ring removed without ':focus-visible' replacement.", "fix": "Provide a high-contrast 2px ':focus-visible' ring." },
-    { "id": "SLOP-A11Y-002", "core": "U-22", "severity": "ERROR", "domain": "a11y", "pattern": "<input\\b(?![^>]*type=[\"'](?:hidden|submit|button)[\"'])", "requiresMissing": "<label", "message": "Form '<input>' appears without an associated '<label>'.", "fix": "Pair every input with a persistent visible <label for=\"...\">." },
-    { "id": "SLOP-MOB-002", "core": "U-24", "severity": "WARN", "domain": "mobile", "pattern": "\\bh-screen\\b|\\bheight:\\s*100vh\\b", "flags": "i", "message": "'100vh' / 'h-screen' clips bottom controls on mobile browsers.", "fix": "Prefer 'min-h-dvh' ('100dvh')." },
-    { "id": "SLOP-COD-001", "core": "U-28", "severity": "WARN", "domain": "code", "pattern": "^\\s*\\/\\/\\s*[=\\-*]{5,}", "message": "ASCII section-banner comment divider detected.", "fix": "Delete decorative comment banners." }
+    { "id": "SLOP-COL-001", "core": "D-02", "severity": "ERROR", "domain": "ui", "pattern": "\\b(?:from|via|to)-(?:indigo|violet|purple|fuchsia|pink)-(?:400|500|600)\\b", "message": "Default AI indigo/purple/pink gradient utility detected.", "fix": "Use calibrated neutral tokens or one domain accent from DESIGN.md." },
+    { "id": "SLOP-COL-003", "core": "D-02", "severity": "ERROR", "domain": "ui", "pattern": "bg-clip-text\\s+text-transparent|text-transparent\\s+bg-clip-text", "message": "Gradient-clipped rainbow text heading detected.", "fix": "Set display headings in solid high-contrast ink." },
+    { "id": "SLOP-VIS-001", "core": "M-03", "severity": "ERROR", "domain": "ui", "pattern": "\\bblur-(?:2xl|3xl|\\[\\d+px\\])\\b", "message": "Decorative blurred glow orb detected.", "fix": "Establish depth via tonal surface steps and crisp 1px hairlines." },
+    { "id": "SLOP-SVG-001", "core": "D-09", "severity": "ERROR", "domain": "ui", "pattern": "<Sparkles\\b|lucide-sparkles|stroke=\"url\\(#", "message": "AI sparkle icon or gradient-stroked decorative SVG detected.", "fix": "Remove decorative filler icons; keep functional icons monochrome." },
+    { "id": "SLOP-MOT-001", "core": "M-01", "severity": "WARN", "domain": "ui", "pattern": "\\btransition-all\\b|transition:\\s*all\\b", "message": "Broad 'transition-all' detected.", "fix": "Explicitly list transform, opacity, background-color, or border-color." },
+    { "id": "SLOP-MOT-002", "core": "M-02", "severity": "WARN", "domain": "ui", "pattern": "hover:scale-1(?:05|10)", "message": "Rubbery card hover bounce detected.", "fix": "Use subtle surface shifts and a 1px active press." },
+    { "id": "SLOP-CPY-001", "core": "W-01", "severity": "ERROR", "domain": "copy", "pattern": "\\b(?:supercharge|turbocharge|unlock the power|unleash|seamlessly|revolutionize|game-changing|next-generation|cutting-edge|elevate your)\\b", "flags": "i", "message": "Banned AI hype vocabulary detected.", "fix": "State the concrete mechanism and measurable outcome." },
+    { "id": "SLOP-CPY-002", "core": "W-06", "severity": "ERROR", "domain": "copy", "pattern": "[✨🚀⚡🔥💡🎯🎉]", "message": "Decorative emoji crutch detected.", "fix": "Remove decorative emojis from badges, headings, and logs." },
+    { "id": "SLOP-CPY-003", "core": "W-05", "severity": "ERROR", "domain": "copy", "pattern": "\\b(?:lorem ipsum|acme corp|john doe|user@example\\.com)\\b", "flags": "i", "message": "Raw placeholder leftover detected.", "fix": "Use realistic domain records or bracketed data slots." },
+    { "id": "SLOP-CPY-004", "core": "W-02", "severity": "WARN", "domain": "copy", "pattern": "\\b(?:10,000\\+|50,000\\+|99\\.999%|10,000%\\s*ROI|0\\.0001ms)\\b", "flags": "i", "message": "Unverified fabricated metric detected.", "fix": "Cite measured figures or remove invented numbers." },
+    { "id": "SLOP-CPY-005", "core": "W-04", "severity": "WARN", "domain": "copy", "pattern": "\\b(?:isn['’]t just a|is not just a|in today['’]s fast-paced)\\b", "flags": "i", "message": "LLM rhetorical antithesis or throat-clearing opener detected.", "fix": "State what the software does directly in the opening clause." },
+    { "id": "SLOP-CPY-006", "core": "W-03", "severity": "WARN", "domain": "copy", "pattern": "<(?:a|button)\\b[^>]*>\\s*(?:get started|learn more|click here)\\s*<\\/(?:a|button)>", "flags": "i", "message": "Generic vague CTA microcopy detected.", "fix": "Use concrete verb-object outcomes." },
+    { "id": "SLOP-A11Y-001", "core": "A-03", "severity": "ERROR", "domain": "a11y", "pattern": "\\boutline-none\\b|outline:\\s*none", "requiresMissing": "focus-visible", "message": "Focus ring removed without ':focus-visible' replacement.", "fix": "Provide a high-contrast 2px ':focus-visible' ring." },
+    { "id": "SLOP-A11Y-002", "core": "A-06", "severity": "ERROR", "domain": "a11y", "pattern": "<input\\b(?![^>]*type=[\"'](?:hidden|submit|button)[\"'])", "requiresMissing": "<label", "message": "Form '<input>' appears without an associated '<label>'.", "fix": "Pair every input with a persistent visible <label for=\"...\">." },
+    { "id": "SLOP-MOB-002", "core": "A-08", "severity": "WARN", "domain": "mobile", "pattern": "\\bh-screen\\b|\\bheight:\\s*100vh\\b", "flags": "i", "message": "'100vh' / 'h-screen' clips bottom controls on mobile browsers.", "fix": "Prefer 'min-h-dvh' ('100dvh')." },
+    { "id": "SLOP-COD-001", "core": "W-04", "severity": "WARN", "domain": "code", "pattern": "^\\s*\\/\\/\\s*[=\\-*]{5,}", "message": "ASCII section-banner comment divider detected.", "fix": "Delete decorative comment banners." }
   ],
   "agents": [
-    "Google Antigravity", "Claude Code", "OpenAI Codex", "Cursor", "Gemini CLI",
-    "Hermes Agent", "OpenClaw", "Cline", "GitHub Copilot", "Windsurf",
-    "Kiro", "Trae", "Qoder", "Kimi Code", "Qwen Code",
-    "Oh My Pi", "OpenCode", "Continue", "Amp"
+    {
+      "id": "antigravity",
+      "name": "Google Antigravity",
+      "featured": true,
+      "color": "#4285F4",
+      "cmd": "agy plugin install https://github.com/mocasus/unprompted",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M19.94 20.59c1.09.82 2.73.27 1.23-1.23C16.67 15 17.62 3 12.03 3S7.39 15 2.89 19.36c-1.64 1.64.14 2.05 1.23 1.23c4.23-2.86 3.95-7.91 7.91-7.91s3.68 5.05 7.91 7.91\"/></svg>"
+    },
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "featured": true,
+      "color": "#D97757",
+      "cmd": "/plugin marketplace add https://github.com/mocasus/unprompted",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889Z\"/></svg>"
+    },
+    {
+      "id": "codex",
+      "name": "OpenAI Codex",
+      "featured": true,
+      "color": "#111113",
+      "cmd": "codex plugin marketplace add mocasus/unprompted && codex plugin add unprompted@unprompted",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 22.7a6.0482 6.0482 0 0 0 6.5146-2.9001 5.9847 5.9847 0 0 0 3.9977-2.9 6.0462 6.0462 0 0 0-.4903-6.9788zM12.0004 20.732a4.453 4.453 0 0 1-2.2612-0.6215l.1283-.0743 3.7317-2.1544a.7925.7925 0 0 0 .3963-.6842V12.985l3.149 1.8183a.1054.1054 0 0 1 .0522.0911v4.3989a4.4754 4.4754 0 0 1-5.1958 1.4387zM4.6217 15.653a4.4552 4.4552 0 0 1-.5055-2.327l.1354.0792 3.7293 2.1544a.7901.7901 0 0 0 .7926 0l3.149-1.8183v3.6366a.1054.1054 0 0 1-.0522.0911l-3.8118 2.2008a4.4778 4.4778 0 0 1-3.4468-.0168zm-1.859-9.9868a4.4608 4.4608 0 0 1 3.755-2.0592v4.3087a.7925.7925 0 0 0 .3963.6842l3.149 1.8183-3.149 1.8183a.1054.1054 0 0 1-.0522.0911L4.858 12.015a4.4778 4.4778 0 0 1-2.0953-6.3488zm15.4243 7.852l-3.149-1.8183V7.8536a.1054.1054 0 0 1 .0522-.0911l3.8118-2.2008a4.473 4.473 0 0 1 6.6416 4.8572 4.4576 4.4576 0 0 1-3.149 2.1643l-.1354-.0792-3.7293-2.1544a.7901.7901 0 0 0-.7926 0zM12 9.015l-3.149-1.8183a.1054.1054 0 0 1-.0522-.0911V2.7067a4.4754 4.4754 0 0 1 7.4572-3.3272l-.1283.0743-3.7317 2.1544a.7925.7925 0 0 0-.3963.6842zm-3.864 3.7385l3.864-2.2307 3.864 2.2307v4.4614l-3.864 2.2307-3.864-2.2307z\"/></svg>"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "featured": true,
+      "color": "#111113",
+      "cmd": "agent plugin marketplace add https://github.com/mocasus/unprompted",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M21.1 5.75L11.3 0.13C10.98-0.04 10.59-0.04 10.27 0.13L0.43 5.75C0.26 5.85 0.15 6.03 0.15 6.23V17.59C0.15 17.79 0.26 17.97 0.43 18.07L10.27 23.69C10.59 23.86 10.98 23.86 11.3 23.69L21.1 18.07C21.27 17.97 21.38 17.79 21.38 17.59V6.23C21.38 6.03 21.27 5.85 21.1 5.75ZM20.48 6.94L11.02 23.32C10.96 23.43 10.79 23.39 10.79 23.26V12.63C10.79 12.42 10.67 12.22 10.48 12.11L1.29 6.81C1.18 6.75 1.23 6.58 1.35 6.58H20.25C20.52 6.58 20.69 6.87 20.48 6.94Z\"/></svg>"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "featured": true,
+      "color": "#2563EB",
+      "cmd": "gemini extensions install https://github.com/mocasus/unprompted",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 1C12 7.075 16.925 12 23 12C16.925 12 12 16.925 12 23C12 16.925 7.075 12 1 12C7.075 12 12 7.075 12 1Z\"/></svg>"
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "featured": true,
+      "color": "#111113",
+      "cmd": "npx github:mocasus/unprompted --target . --agents copilot",
+      "svg": "<svg viewBox=\"0 0 256 208\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M205.28 31.36c14.096 14.88 20.016 35.2 22.512 63.68c6.626 0 12.805 1.47 16.976 7.152l7.792 10.56A17.55 17.55 0 0 1 256 123.2v28.688c-.008 3.704-1.843 7.315-4.832 9.504C215.885 187.222 172.35 208 128 208c-49.066 0-98.19-28.273-123.168-46.608c-2.989-2.189-4.825-5.8-4.832-9.504V123.2c0-3.776 1.2-7.424 3.424-10.464l7.792-10.544c4.173-5.657 10.38-7.152 16.992-7.152c2.496-28.48 8.4-48.8 22.512-63.68C77.331 3.165 112.567.06 127.552 0H128c14.72 0 50.4 2.88 77.28 31.36m-77.264 47.376c-3.04 0-6.544.176-10.272.544c-1.312 4.896-3.248 9.312-6.08 12.128c-11.2 11.2-24.704 12.928-31.936 12.928c-6.802 0-13.927-1.42-19.744-5.088c-5.502 1.808-10.786 4.415-11.136 10.912c-.586 12.28-.637 24.55-.688 36.824c-.026 6.16-.05 12.322-.144 18.488c.024 3.579 2.182 6.903 5.44 8.384C79.936 185.92 104.976 192 128.016 192c23.008 0 48.048-6.08 74.512-18.144c3.258-1.48 5.415-4.805 5.44-8.384c.317-18.418.062-36.912-.816-55.312h.016c-.342-6.534-5.648-9.098-11.168-10.912c-5.82 3.652-12.927 5.088-19.728 5.088c-7.232 0-20.72-1.728-31.936-12.928c-2.832-2.816-4.768-7.232-6.08-12.128a106 106 0 0 0-10.24-.544m-26.941 43.93c5.748 0 10.408 4.66 10.408 10.409v19.183c0 5.749-4.66 10.409-10.408 10.409s-10.408-4.66-10.408-10.409v-19.183c0-5.748 4.66-10.408 10.408-10.408m53.333 0c5.749 0 10.409 4.66 10.409 10.409v19.183c0 5.749-4.66 10.409-10.409 10.409c-5.748 0-10.408-4.66-10.408-10.409v-19.183c0-5.748 4.66-10.408 10.408-10.408\"/></svg>"
+    },
+    {
+      "id": "windsurf",
+      "name": "Windsurf",
+      "featured": true,
+      "color": "#059669",
+      "cmd": "npx github:mocasus/unprompted --target . --agents windsurf",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M19.5 6.5H19C17.94 6.5 17.08 7.33 17.08 8.39V12.19C17.08 13.04 16.41 13.72 15.58 13.72C15.1 13.72 14.62 13.49 14.33 13.11L10.69 7.85C10.41 7.43 9.93 7.18 9.42 7.18C8.62 7.18 7.89 7.88 7.89 8.68V12.2C7.89 13.05 7.22 13.73 6.4 13.73C5.92 13.73 5.44 13.5 5.15 13.12L1.57 7.02C1.48 6.89 1.28 6.98 1.28 7.14V10.45C1.28 10.62 1.34 10.78 1.44 10.92L5.43 16.5C5.7 16.88 6.1 17.15 6.55 17.25C7.68 17.5 8.71 16.63 8.71 15.53V11.66C8.71 10.81 9.38 10.13 10.22 10.13H10.24C10.7 10.13 11.13 10.35 11.39 10.72L15.1 16.03C15.4 16.48 15.9 16.75 16.46 16.75C17.34 16.75 18.08 16.03 18.08 15.15V11.68C18.08 10.83 18.75 10.15 19.59 10.15H19.53C19.63 10.15 19.71 10.07 19.71 9.97V7.16C19.71 7.06 19.63 6.5 19.5 6.5Z\"/></svg>"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "featured": true,
+      "color": "#111113",
+      "cmd": "npx github:mocasus/unprompted --global --agents opencode",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M3 3v18h18V3H3zm2.4 2.4h13.2v13.2H5.4V5.4z\"/><path d=\"M7.5 11.2h9v5.4h-9z\" opacity=\"0.42\"/></svg>"
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes Agent",
+      "featured": false,
+      "color": "#B45309",
+      "cmd": "npx github:mocasus/unprompted --global --agents hermes",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v18\"/><path d=\"M5 7c3 0 5 2 7 2s4-2 7-2\"/><path d=\"M7 12c2.5 0 3.5 1.5 5 1.5s2.5-1.5 5-1.5\"/><circle cx=\"12\" cy=\"3\" r=\"1.5\" fill=\"currentColor\"/></svg>"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "featured": false,
+      "color": "#DC2626",
+      "cmd": "npx github:mocasus/unprompted --global --agents openclaw",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 4c-2 5-1 11 3 16\"/><path d=\"M12 3c-1.5 6-.5 12 2.5 18\"/><path d=\"M18 5c-1 5 0 10 2 14\"/></svg>"
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "featured": false,
+      "color": "#0F172A",
+      "cmd": "cline plugin install https://github.com/mocasus/unprompted.git",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"6\" width=\"16\" height=\"13\" rx=\"3\"/><path d=\"M12 2v4\"/><circle cx=\"9\" cy=\"12.5\" r=\"1.3\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"12.5\" r=\"1.3\" fill=\"currentColor\"/></svg>"
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen Code",
+      "featured": false,
+      "color": "#4F46E5",
+      "cmd": "npx github:mocasus/unprompted --target . --agents qwen",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12.32 2.12c.15 0 .28.08.35.21l1.19 2.07h5.15c.15 0 .28.08.35.21l1.39 2.34c.11.2.11.44 0 .63l-1.39 2.34 2.17 3.98c.11.2.11.44 0 .63l-1.39 2.34c-.07.13-.21.21-.35.21h-2.36l-2.64 4.58c-.07.13-.2.21-.35.21H12l5.43-10.14 1.38 2.44h2.64l-2.64-4.58 1.39-2.34H9.57l1.39-2.44-1.39-2.49-2.99 4.93H3.48l5.74 9.65H6.58L5 19.39h5.15l1.54 2.49c-.15 0-.28-.08-.35-.21l-1.19-2.07H5c-.15 0-.28-.08-.35-.21l-1.39-2.34a.63.63 0 0 1 0-.63l1.18-2.08-2.36-4.25a.63.63 0 0 1 0-.63l1.39-2.34c.07-.13.21-.21.35-.21h2.75l2.64-4.58c.07-.13.2-.21.35-.21h2.75z\"/><path d=\"M15.62 10.58L12 16.32l-3.4-5.74h7.02z\"/></svg>"
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi Code",
+      "featured": false,
+      "color": "#111827",
+      "cmd": "/plugins install https://github.com/mocasus/unprompted",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 4v16\"/><path d=\"M17 5L8 12l9 7\"/><circle cx=\"18.5\" cy=\"5.5\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/></svg>"
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "featured": false,
+      "color": "#7C3AED",
+      "cmd": "npx github:mocasus/unprompted --target . --agents kiro",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19V10a7 7 0 0 1 14 0v9l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 19z\"/><circle cx=\"9.5\" cy=\"10.5\" r=\"1\" fill=\"currentColor\"/><circle cx=\"14.5\" cy=\"10.5\" r=\"1\" fill=\"currentColor\"/></svg>"
+    },
+    {
+      "id": "trae",
+      "name": "Trae",
+      "featured": false,
+      "color": "#0284C7",
+      "cmd": "npx github:mocasus/unprompted --target . --agents trae",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"12 3 21 19 3 19\"/><path d=\"M12 9v6\"/></svg>"
+    },
+    {
+      "id": "qoder",
+      "name": "Qoder",
+      "featured": false,
+      "color": "#0D9488",
+      "cmd": "npx github:mocasus/unprompted --target . --agents qoder",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11.5\" cy=\"11.5\" r=\"7\"/><path d=\"M15.5 15.5L20 20\"/></svg>"
+    },
+    {
+      "id": "continue",
+      "name": "Continue",
+      "featured": false,
+      "color": "#111827",
+      "cmd": "npx github:mocasus/unprompted --target . --agents continue",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"6 6 13 12 6 18\"/><line x1=\"17\" y1=\"6\" x2=\"17\" y2=\"18\"/></svg>"
+    },
+    {
+      "id": "omp",
+      "name": "Oh My Pi",
+      "featured": false,
+      "color": "#A83E1F",
+      "cmd": "omp plugin marketplace add mocasus/unprompted",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 7h14\"/><path d=\"M9 7v11\"/><path d=\"M15 7v9a2 2 0 0 0 3 1.7\"/></svg>"
+    },
+    {
+      "id": "amp",
+      "name": "Amp",
+      "featured": false,
+      "color": "#EA580C",
+      "cmd": "npx github:mocasus/unprompted --target . --agents amp",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13.5 2L5 13.5h6L9.5 22 19 10.5h-6L13.5 2z\"/></svg>"
+    }
   ],
   "installCommands": [
-    { "group": "cli", "agent": "Interactive CLI Wizard (19 agents)", "cmd": "npx github:mocasus/unprompted" },
-    { "group": "cli", "agent": "skills.sh Open Directory", "cmd": "npx skills add mocasus/unprompted" },
-    { "group": "cli", "agent": "Single File for Web Chats", "cmd": "curl -fsSL -o unprompted.md https://raw.githubusercontent.com/mocasus/unprompted/main/unprompted.md" },
-    { "group": "plugins", "agent": "Google Antigravity", "cmd": "agy plugin install https://github.com/mocasus/unprompted" },
-    { "group": "plugins", "agent": "Gemini CLI Extension", "cmd": "gemini extensions install https://github.com/mocasus/unprompted" },
-    { "group": "plugins", "agent": "Claude Code Marketplace", "cmd": "/plugin marketplace add https://github.com/mocasus/unprompted" },
-    { "group": "plugins", "agent": "OpenAI Codex", "cmd": "codex plugin marketplace add mocasus/unprompted && codex plugin add unprompted@unprompted" },
-    { "group": "plugins", "agent": "Cursor", "cmd": "agent plugin marketplace add https://github.com/mocasus/unprompted" },
-    { "group": "plugins", "agent": "Hermes & OpenClaw", "cmd": "npx github:mocasus/unprompted --global --agents hermes,openclaw" },
-    { "group": "plugins", "agent": "Cline CLI", "cmd": "cline plugin install https://github.com/mocasus/unprompted.git" },
-    { "group": "ci", "agent": "25-Rule CLI Audit + Auto-Fix", "cmd": "npx github:mocasus/unprompted audit ./src --strict && npx github:mocasus/unprompted fix ./src --dry-run" },
-    { "group": "ci", "agent": "Tailwind v4 / shadcn Exporter", "cmd": "npx github:mocasus/unprompted init-design --archetype ledger --format shadcn" },
-    { "group": "ci", "agent": "5-Tool Stdio MCP Server", "cmd": "npx --yes github:mocasus/unprompted mcp" },
-    { "group": "ci", "agent": "GitHub Action Gate", "cmd": "uses: mocasus/unprompted@v3.2.0" }
+    { "group": "cli", "iconId": "antigravity", "agent": "Interactive CLI Wizard (19 agents)", "cmd": "npx github:mocasus/unprompted" },
+    { "group": "cli", "iconId": "opencode", "agent": "skills.sh Open Directory", "cmd": "npx skills add mocasus/unprompted" },
+    { "group": "cli", "iconId": "claude", "agent": "Single File for Web Chats", "cmd": "curl -fsSL -o unprompted.md https://raw.githubusercontent.com/mocasus/unprompted/main/unprompted.md" },
+    { "group": "plugins", "iconId": "antigravity", "agent": "Google Antigravity", "cmd": "agy plugin install https://github.com/mocasus/unprompted" },
+    { "group": "plugins", "iconId": "claude", "agent": "Claude Code Marketplace", "cmd": "/plugin marketplace add https://github.com/mocasus/unprompted" },
+    { "group": "plugins", "iconId": "codex", "agent": "OpenAI Codex", "cmd": "codex plugin marketplace add mocasus/unprompted && codex plugin add unprompted@unprompted" },
+    { "group": "plugins", "iconId": "cursor", "agent": "Cursor", "cmd": "agent plugin marketplace add https://github.com/mocasus/unprompted" },
+    { "group": "plugins", "iconId": "gemini", "agent": "Gemini CLI Extension", "cmd": "gemini extensions install https://github.com/mocasus/unprompted" },
+    { "group": "plugins", "iconId": "copilot", "agent": "GitHub Copilot & Windsurf", "cmd": "npx github:mocasus/unprompted --target . --agents copilot,windsurf" },
+    { "group": "plugins", "iconId": "hermes", "agent": "Hermes & OpenClaw", "cmd": "npx github:mocasus/unprompted --global --agents hermes,openclaw" },
+    { "group": "plugins", "iconId": "cline", "agent": "Cline CLI", "cmd": "cline plugin install https://github.com/mocasus/unprompted.git" },
+    { "group": "ci", "iconId": "amp", "agent": "25-Check Direction Audit + Auto-Fix", "cmd": "npx github:mocasus/unprompted audit ./src --strict && npx github:mocasus/unprompted fix ./src --dry-run" },
+    { "group": "ci", "iconId": "cursor", "agent": "Tailwind v4 / shadcn Exporter", "cmd": "npx github:mocasus/unprompted init-design --archetype brutalist --format shadcn" },
+    { "group": "ci", "iconId": "claude", "agent": "5-Tool Stdio MCP Server", "cmd": "npx --yes github:mocasus/unprompted mcp" },
+    { "group": "ci", "iconId": "copilot", "agent": "GitHub Action Gate", "cmd": "uses: mocasus/unprompted@v3.3.0" }
   ]
 }
