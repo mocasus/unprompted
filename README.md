@@ -220,7 +220,9 @@ npx github:mocasus/unprompted doctor
 
 ## Prior art & credits
 
-The anti-slop framing, the filter + `DESIGN.md` direction, and parts of the information architecture here were inspired by [anti-slop](https://github.com/miqdadbadjuber/anti-slop) by [@miqdadbadjuber](https://github.com/miqdadbadjuber). That project came first and did the original work in this space. The implementation, archetypes, MCP server, and exporters in `unprompted` are our own; the credit for the framing belongs to him.
+[anti-slop](https://github.com/miqdadbadjuber/anti-slop) by [@miqdadbadjuber](https://github.com/miqdadbadjuber) came first. Its anti-slop framing, the filter + `DESIGN.md` direction, and parts of the information architecture here were inspired by that work. The implementation, archetypes, MCP server, and exporters in this repo are original; the credit for the framing belongs to Miqdad.
+
+If any other part needs attribution, open an issue or comment and I'll correct it.
 
 ## Star History
 
