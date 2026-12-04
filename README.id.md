@@ -193,6 +193,10 @@ npx github:mocasus/unprompted doctor
 
 ---
 
+## Karya sebelumnya & kredit
+
+Framing anti-slop, arah filter + `DESIGN.md`, dan sebagian arsitektur informasi di sini terinspirasi oleh [anti-slop](https://github.com/miqdadbadjuber/anti-slop) karya [@miqdadbadjuber](https://github.com/miqdadbadjuber). Proyek itu lebih dulu ada dan mengerjakan bagian originalnya. Implementasi, archetype, MCP server, dan exporter di `unprompted` adalah karya kami; kredit untuk framing dan arah tersebut milik dia.
+
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=mocasus/unprompted&type=Date)](https://star-history.com/#mocasus/unprompted&Date)
