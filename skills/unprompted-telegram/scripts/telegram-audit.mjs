@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import readline from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 
 export const TELEGRAM_RULES = [
@@ -388,6 +389,46 @@ export function formatBotMdReport(report) {
   return lines.join("\n");
 }
 
+export function renderBotMdBrief({ name, job, metric, nonGoal }) {
+  return BOT_MD_TEMPLATE
+    .replace("<Bot name>", name || "Untitled bot")
+    .replace("<the single outcome the bot delivers>", job || "Not decided")
+    .replace("<what number proves it worked>", metric || "Not decided")
+    .replace("<what this bot refuses to become>", nonGoal || "Not decided");
+}
+
+export async function runTelegramAskCli(argv = []) {
+  const initIndex = argv.indexOf("--init");
+  const candidate = initIndex !== -1 ? argv[initIndex + 1] : undefined;
+  const target = candidate && !candidate.startsWith("--") ? candidate : "BOT.md";
+  const resolved = path.resolve(target);
+  const force = argv.includes("--force");
+
+  if (fs.existsSync(resolved) && !force) {
+    process.stderr.write(`Refusing to overwrite ${target}. Pass --force to replace it.\n`);
+    return 2;
+  }
+
+  if (!process.stdin.isTTY) {
+    process.stderr.write("No TTY for the four questions; writing the static skeleton instead.\n");
+    return runTelegramCli(["--init", target, ...(force ? ["--force"] : [])]);
+  }
+
+  const shell = readline.createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const name = (await shell.question("Bot name: ")).trim();
+    const job = (await shell.question("One job (the outcome): ")).trim();
+    const metric = (await shell.question("Success metric: ")).trim();
+    const nonGoal = (await shell.question("Non-goal: ")).trim();
+    fs.mkdirSync(path.dirname(resolved), { recursive: true });
+    fs.writeFileSync(resolved, renderBotMdBrief({ name, job, metric, nonGoal }), "utf8");
+    process.stdout.write(`Wrote ${toPosix(resolved)}\nFill the tables, then run --validate BOT.md.\n`);
+    return 0;
+  } finally {
+    shell.close();
+  }
+}
+
 export function auditTelegram(options = {}) {
   const targets = options.targets ?? [];
   const inline = Array.isArray(options.sources) ? options.sources : null;
@@ -697,6 +738,9 @@ export function runTelegramCli(argv = []) {
 
   const initIndex = argv.indexOf("--init");
   if (initIndex !== -1) {
+    if (argv.includes("--ask")) {
+      process.stderr.write("--ask needs the unprompted CLI; writing the static skeleton.\n");
+    }
     const force = argv.includes("--force");
     const candidate = argv[initIndex + 1];
     const target = candidate && !candidate.startsWith("--") ? candidate : "BOT.md";

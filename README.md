@@ -235,6 +235,7 @@ npx github:mocasus/unprompted telegram ./bot --strict
 npx github:mocasus/unprompted telegram ./bot --spec BOT.md
 npx github:mocasus/unprompted telegram --validate BOT.md
 npx github:mocasus/unprompted telegram --init BOT.md
+npx github:mocasus/unprompted telegram --init BOT.md --ask
 
 # Git hook, self-update, diagnostics
 npx github:mocasus/unprompted init-hook
@@ -245,7 +246,7 @@ npx github:mocasus/unprompted doctor
 ### GitHub Action
 
 ```yaml
-- uses: mocasus/unprompted@v4.2.0
+- uses: mocasus/unprompted@v4.3.0
   with:
     path: ./src
     strict: "true"

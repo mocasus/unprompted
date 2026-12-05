@@ -20,6 +20,7 @@ import {
   BOT_MD_TEMPLATE,
   TELEGRAM_RULES,
   auditTelegram,
+  renderBotMdBrief,
   runTelegramCli,
   validateBotMd
 } from "../skills/unprompted-telegram/scripts/telegram-audit.mjs";
@@ -540,6 +541,16 @@ test("BOT.md validator enforces commands, screens, callbacks, and failure copy",
   const template = validateBotMd(BOT_MD_TEMPLATE);
   assert.equal(template.valid, false);
   assert.ok(template.issues.some((issue) => issue.code === "BV-11"));
+
+  const brief = renderBotMdBrief({
+    name: "Studio bot",
+    job: "Book a room and take the deposit",
+    metric: "Confirmed bookings per week",
+    nonGoal: "Sell equipment"
+  });
+  assert.match(brief, /^# Studio bot — BOT\.md/m);
+  assert.match(brief, /- One job: Book a room and take the deposit/);
+  assert.equal(validateBotMd(brief).valid, true);
 
   const overBudget = validateBotMd(
     validSource.replace(

@@ -26,7 +26,7 @@ import { runAuditCli, runFixCli } from "../skills/unprompted/scripts/slop-audit.
 import { auditCssTokens, evaluatePair } from "../skills/unprompted-a11y/scripts/contrast-check.mjs";
 import { runDesignSpecCli, validateDesignMd } from "../skills/unprompted-direction/scripts/design-spec.mjs";
 import { startMcpStdioServer } from "../mcp/server.mjs";
-import { runTelegramCli } from "../skills/unprompted-telegram/scripts/telegram-audit.mjs";
+import { runTelegramAskCli, runTelegramCli } from "../skills/unprompted-telegram/scripts/telegram-audit.mjs";
 
 export const CLI_VERSION = JSON.parse(
   fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf8")
@@ -51,6 +51,7 @@ function printHelp() {
     extract-design <file-or-url>   Extract measured DESIGN.md from HTML/CSS or live URL
     contrast --fg <hex> --bg <hex> Check WCAG 2.2 contrast & solve nearest accessible hex
     telegram [paths...] [--strict]  Audit Telegram bots & Mini Apps against 20 TG checks
+    telegram --init BOT.md --ask     Interview the four core bot decisions
     init-hook [--target <dir>]     Install Git pre-commit hook to block AI slop before commit
     doctor                         Inspect installed agents, session mode & workspace health
     mcp                            Start zero-dependency 6-tool Stdio MCP server
@@ -266,7 +267,9 @@ fi
   }
 
   if (sub === "telegram") {
-    process.exitCode = runTelegramCli(args.slice(1));
+    process.exitCode = args.includes("--ask")
+      ? await runTelegramAskCli(args.slice(1))
+      : runTelegramCli(args.slice(1));
     return;
   }
 

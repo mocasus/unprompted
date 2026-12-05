@@ -1,6 +1,6 @@
 ---
 name: unprompted-telegram
-version: 4.2.0
+version: 4.3.0
 license: MIT
 description: >-
   Design and audit Telegram bots and Mini Apps: BOT.md specs, inline keyboard
@@ -33,6 +33,13 @@ list with no exit. Start from `references/bot-md.md` or run:
 
 ```bash
 node <skills-dir>/unprompted-telegram/scripts/telegram-audit.mjs --init BOT.md
+```
+
+Through the CLI, `--ask` interviews the four decisions that matter (name, one
+job, success metric, non-goal) before writing the file:
+
+```bash
+npx github:mocasus/unprompted telegram --init BOT.md --ask
 ```
 
 If no `BOT.md` exists, label the output `DRAFT (NO BOT.MD)` and keep it

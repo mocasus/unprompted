@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.3.0 — 2026-12-05
+
+### Added
+
+- `telegram --init BOT.md --ask` interviews the four decisions that shape a bot (name, one job, success metric, non-goal) and writes a `BOT.md` that already validates. Without a TTY it falls back to the static skeleton.
+
+### Verification
+
+- `node test/run-tests.mjs`: 18/18 tests pass.
+
 ## 4.2.0 — 2026-12-05
 
 ### Added
