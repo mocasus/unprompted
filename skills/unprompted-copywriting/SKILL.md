@@ -1,6 +1,6 @@
 ---
 name: unprompted-copywriting
-version: 4.3.0
+version: 4.3.1
 license: MIT
 description: >-
   Write direct, honest, human-cadence interface copy, headlines, microcopy,

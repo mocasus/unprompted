@@ -214,7 +214,7 @@ npx github:mocasus/unprompted --mode during
 
 ## CLI, CI, and MCP
 
-Every verifier runs offline on stock Node.js `>= 20` with **zero npm dependencies**.
+Every verifier runs offline on stock Node.js `>= 20` with **zero npm dependencies**. The same build ships as `unprompted-ai` on npm, so `npx unprompted-ai@latest` works anywhere the GitHub runner does.
 
 ```bash
 # Direction audit, evidence gate, and safe fixes
@@ -246,7 +246,7 @@ npx github:mocasus/unprompted doctor
 ### GitHub Action
 
 ```yaml
-- uses: mocasus/unprompted@v4.3.0
+- uses: mocasus/unprompted@v4.3.1
   with:
     path: ./src
     strict: "true"

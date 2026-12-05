@@ -214,7 +214,7 @@ npx github:mocasus/unprompted --mode during
 
 ## CLI, CI, dan MCP
 
-Semua verifier berjalan offline di Node.js `>= 20` tanpa dependensi npm.
+Semua verifier berjalan offline di Node.js `>= 20` tanpa dependensi npm. Build yang sama terbit sebagai `unprompted-ai` di npm, jadi `npx unprompted-ai@latest` berjalan di mana pun runner GitHub berjalan.
 
 ```bash
 # Audit arah, gerbang bukti, dan perbaikan aman
@@ -246,7 +246,7 @@ npx github:mocasus/unprompted doctor
 ### GitHub Action
 
 ```yaml
-- uses: mocasus/unprompted@v4.3.0
+- uses: mocasus/unprompted@v4.3.1
   with:
     path: ./src
     strict: "true"

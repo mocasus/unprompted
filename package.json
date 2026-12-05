@@ -1,13 +1,13 @@
 {
   "name": "unprompted-ai",
-  "version": "4.3.0",
+  "version": "4.3.1",
   "description": "67-check Direction Protocol for AI coding agents: 7 WCAG-verified archetypes, Tailwind v4 & shadcn exporters, 25 automated + 42 evidence checks, CLI gate + auto-fixer, a 6-tool MCP server, and 20 Telegram bot checks.",
   "type": "module",
   "license": "MIT",
   "author": "mocasus",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mocasus/unprompted.git"
+    "url": "git+https://github.com/mocasus/unprompted.git"
   },
   "homepage": "https://mocasus.github.io/unprompted/",
   "bugs": {
@@ -51,12 +51,12 @@
     "node": ">=20.0.0"
   },
   "bin": {
-    "unprompted-ai": "./cli/index.mjs",
-    "unprompted": "./cli/index.mjs",
-    "slop-audit": "./skills/unprompted/scripts/slop-audit.mjs",
-    "unprompted-contrast": "./skills/unprompted-a11y/scripts/contrast-check.mjs",
-    "unprompted-mcp": "./mcp/server.mjs",
-    "unprompted-telegram": "./skills/unprompted-telegram/scripts/telegram-audit.mjs"
+    "unprompted-ai": "cli/index.mjs",
+    "unprompted": "cli/index.mjs",
+    "slop-audit": "skills/unprompted/scripts/slop-audit.mjs",
+    "unprompted-contrast": "skills/unprompted-a11y/scripts/contrast-check.mjs",
+    "unprompted-mcp": "mcp/server.mjs",
+    "unprompted-telegram": "skills/unprompted-telegram/scripts/telegram-audit.mjs"
   },
   "scripts": {
     "start": "node ./cli/index.mjs",

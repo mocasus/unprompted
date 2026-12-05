@@ -1,5 +1,17 @@
 # Changelog
 
+## 4.3.1 — 2026-12-05
+
+### Fixed
+
+- `bin` entries are stored without a leading `./` so npm 11 publishing no longer rewrites the manifest.
+- `repository.url` uses the `git+https://` form npm expects.
+- Republished because the npm registry accepted 4.3.0 with a 202 but never served its tarball.
+
+### Verification
+
+- `node test/run-tests.mjs`: 18/18 tests pass.
+
 ## 4.3.0 — 2026-12-05
 
 ### Added
