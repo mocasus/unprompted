@@ -296,19 +296,35 @@ npx skills add mocasus/unprompted
 
 ### Plugin dan extension native
 
-| Agent / platform | Perintah install native |
-| :--- | :--- |
-| **Google Antigravity** | `agy plugin install https://github.com/mocasus/unprompted` |
-| **Gemini CLI** | `gemini extensions install https://github.com/mocasus/unprompted` |
-| **Claude Code** | `/plugin marketplace add https://github.com/mocasus/unprompted` lalu `/plugin install unprompted@unprompted` |
-| **OpenAI Codex** | `codex plugin marketplace add mocasus/unprompted && codex plugin add unprompted@unprompted` |
-| **Cursor** | `agent plugin marketplace add https://github.com/mocasus/unprompted` |
-| **Hermes Agent** | `npx github:mocasus/unprompted --global --agents hermes` |
-| **OpenClaw** | `npx github:mocasus/unprompted --global --agents openclaw` |
-| **Cline CLI** | `cline plugin install https://github.com/mocasus/unprompted.git` |
-| **Kimi / Oh My Pi** | `/plugins install https://github.com/mocasus/unprompted` · `omp plugin marketplace add mocasus/unprompted` |
-| **Qoder / Qwen / Copilot / Windsurf / Kiro / Trae** | `npx github:mocasus/unprompted --target . --agents qoder,qwen,copilot,windsurf,kiro,trae` |
-| **File web-chat tunggal** | `curl -fsSL -o unprompted.md https://raw.githubusercontent.com/mocasus/unprompted/main/unprompted.md` |
+Tiga pintu, satu pemasangan: perintah marketplace native, flag agent di installer, atau satu file untuk chat web.
+
+#### Perintah marketplace dan extension
+
+| | Platform | Perintah |
+| :---: | :--- | :--- |
+| <img src="assets/agents/antigravity.svg" alt="" width="18" height="18"> | **Google Antigravity** | `agy plugin install https://github.com/mocasus/unprompted` |
+| <img src="assets/agents/gemini.svg" alt="" width="18" height="18"> | **Gemini CLI** | `gemini extensions install https://github.com/mocasus/unprompted` |
+| <img src="assets/agents/claude.svg" alt="" width="18" height="18"> | **Claude Code** | `/plugin marketplace add https://github.com/mocasus/unprompted` lalu `/plugin install unprompted@unprompted` |
+| <img src="assets/agents/codex.svg" alt="" width="18" height="18"> | **OpenAI Codex** | `codex plugin marketplace add mocasus/unprompted && codex plugin add unprompted@unprompted` |
+| <img src="assets/agents/cursor.svg" alt="" width="18" height="18"> | **Cursor** | `agent plugin marketplace add https://github.com/mocasus/unprompted` |
+| <img src="assets/agents/cline.svg" alt="" width="18" height="18"> | **Cline CLI** | `cline plugin install https://github.com/mocasus/unprompted.git` |
+| <img src="assets/agents/kimi.svg" alt="" width="18" height="18"> | **Kimi / Oh My Pi** | `/plugins install https://github.com/mocasus/unprompted` · `omp plugin marketplace add mocasus/unprompted` |
+
+#### Flag installer
+
+| | Platform | Perintah |
+| :---: | :--- | :--- |
+| <img src="assets/agents/hermes.svg" alt="" width="18" height="18"> | **Hermes Agent** | `npx github:mocasus/unprompted --global --agents hermes` |
+| <img src="assets/agents/openclaw.svg" alt="" width="18" height="18"> | **OpenClaw** | `npx github:mocasus/unprompted --global --agents openclaw` |
+| | **Qoder · Qwen · Copilot · Windsurf · Kiro · Trae** | `npx github:mocasus/unprompted --target . --agents qoder,qwen,copilot,windsurf,kiro,trae` |
+
+#### Satu file untuk chat web
+
+```bash
+curl -fsSL -o unprompted.md https://raw.githubusercontent.com/mocasus/unprompted/main/unprompted.md
+```
+
+Tempel `unprompted.md` ke chat yang menerima file konteks.
 
 ---
 
