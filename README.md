@@ -327,6 +327,10 @@ If a rule was not verified, the report says `UNVERIFIED`. If evidence is missing
 
 anti-slop by miqdadbadjuber came first. Its anti-slop framing, the original filter + `DESIGN.md` direction, and parts of the early information architecture inspired this project. That prior work belongs to Miqdad.
 
+Anti-slop repo: https://github.com/miqdadbadjuber/anti-slop  
+Original author: https://github.com/miqdadbadjuber  
+Project: https://github.com/mocasus/unprompted
+
 The v4 Direction Protocol and the current implementation are a substantial rewrite maintained by mocasus. The six-contract model, 67 checks, evidence gate, seven archetypes, audit engine, CLI, MCP server, exporters, and current documentation are original to this repository.
 
 The work also builds on open standards and tools: [Agent Skills](https://agentskills.io), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Tailwind CSS](https://tailwindcss.com/), and [shadcn/ui](https://ui.shadcn.com/). Their licenses and trademarks remain their own.
