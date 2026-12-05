@@ -25,7 +25,7 @@ import {
   renderTokensCssFromPreset,
   validateDesignMd
 } from "../skills/unprompted-direction/scripts/design-spec.mjs";
-import { auditTelegram } from "../skills/unprompted-telegram/scripts/telegram-audit.mjs";
+import { auditTelegram, validateBotMd } from "../skills/unprompted-telegram/scripts/telegram-audit.mjs";
 
 const __mcpFilename = fileURLToPath(import.meta.url);
 const __mcpRepoRoot = path.resolve(path.dirname(__mcpFilename), "..");
@@ -158,6 +158,10 @@ export const MCP_TOOLS = [
         filename: {
           type: "string",
           description: "Virtual filename when auditing inline `code` (e.g. 'bot.ts')."
+        },
+        botMd: {
+          type: "string",
+          description: "BOT.md content to validate against the Bot Direction Protocol instead of auditing code."
         }
       }
     }
@@ -260,9 +264,11 @@ export function handleToolCall(name, args = {}) {
 
   if (name === "unprompted_telegram") {
     const report =
-      typeof args.code === "string"
-        ? auditTelegram({ sources: [{ rel: args.filename || "bot.ts", text: args.code }] })
-        : auditTelegram({ targets: Array.isArray(args.paths) && args.paths.length > 0 ? args.paths : ["."] });
+      typeof args.botMd === "string"
+        ? validateBotMd(args.botMd)
+        : typeof args.code === "string"
+          ? auditTelegram({ sources: [{ rel: args.filename || "bot.ts", text: args.code }] })
+          : auditTelegram({ targets: Array.isArray(args.paths) && args.paths.length > 0 ? args.paths : ["."] });
     return {
       content: [{ type: "text", text: JSON.stringify(report, null, 2) }]
     };

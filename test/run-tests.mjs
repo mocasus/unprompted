@@ -17,9 +17,11 @@ import {
 } from "../skills/unprompted-direction/scripts/design-spec.mjs";
 import { MCP_TOOLS, processJsonRpcMessage } from "../mcp/server.mjs";
 import {
+  BOT_MD_TEMPLATE,
   TELEGRAM_RULES,
   auditTelegram,
-  runTelegramCli
+  runTelegramCli,
+  validateBotMd
 } from "../skills/unprompted-telegram/scripts/telegram-audit.mjs";
 import { CLI_VERSION, runDoctor } from "../cli/index.mjs";
 import { syncAllVersions } from "../scripts/sync-versions.mjs";
@@ -520,6 +522,55 @@ test("Telegram auditor covers 20 TG rules, passes clean fixtures, and scaffolds 
     assert.match(fs.readFileSync(botMd, "utf8"), /## 1\. Product/);
     assert.equal(runTelegramCli(["--init", botMd]), 2);
     assert.equal(runTelegramCli(["--init", botMd, "--force"]), 0);
+  } finally {
+    process.stdout.write = stdout;
+    process.stderr.write = stderr;
+  }
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test("BOT.md validator enforces commands, screens, callbacks, and failure copy", () => {
+  const validPath = path.join(REPO_ROOT, "test/fixtures/bot-md-valid.md");
+  const validSource = fs.readFileSync(validPath, "utf8");
+  const valid = validateBotMd(validSource);
+  assert.equal(valid.valid, true);
+  assert.equal(valid.issues.length, 0);
+  assert.equal(valid.sectionsFound, valid.requiredSections);
+
+  const template = validateBotMd(BOT_MD_TEMPLATE);
+  assert.equal(template.valid, false);
+  assert.ok(template.issues.some((issue) => issue.code === "BV-11"));
+
+  const overBudget = validateBotMd(
+    validSource.replace(
+      "| menu:rooms | 10 |",
+      "| menu:rooms:with-a-payload-that-is-far-too-long-for-the-budget | 62 |"
+    )
+  );
+  assert.ok(overBudget.issues.some((issue) => issue.code === "BV-05"));
+
+  const unknownNamespace = validateBotMd(validSource.replace("| pay:start:42 | 12 |", "| cart:start:42 | 13 |"));
+  assert.ok(unknownNamespace.issues.some((issue) => issue.code === "BV-06"));
+
+  const extraCommands = Array.from({ length: 6 }, (_, index) => `| /cmd${index} | Extra command ${index} | all |`).join("\n");
+  const tooMany = validateBotMd(
+    validSource.replace("| /help | Show navigation and the support contact | all |", extraCommands)
+  );
+  assert.ok(tooMany.issues.some((issue) => issue.code === "BV-02"));
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "unprompted-botmd-"));
+  const goodFile = path.join(tmp, "BOT.md");
+  const badFile = path.join(tmp, "BAD.md");
+  fs.writeFileSync(goodFile, validSource, "utf8");
+  fs.writeFileSync(badFile, BOT_MD_TEMPLATE, "utf8");
+  const stdout = process.stdout.write;
+  const stderr = process.stderr.write;
+  process.stdout.write = () => true;
+  process.stderr.write = () => true;
+  try {
+    assert.equal(runTelegramCli(["--validate", goodFile]), 0);
+    assert.equal(runTelegramCli(["--validate", badFile]), 1);
+    assert.equal(runTelegramCli(["--validate"]), 2);
   } finally {
     process.stdout.write = stdout;
     process.stderr.write = stderr;

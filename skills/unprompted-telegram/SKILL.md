@@ -134,8 +134,14 @@ renders the happy path is a demo.
 Run the auditor on changed bot sources:
 
 ```bash
+node <skills-dir>/unprompted-telegram/scripts/telegram-audit.mjs --validate BOT.md
 node <skills-dir>/unprompted-telegram/scripts/telegram-audit.mjs <files-or-dirs>
 ```
+
+The validator checks the spec before the code exists: required sections,
+command cap, screen states, the callback budget, namespace registration,
+idempotency keys, Mini App auth, and the evidence list. A skeleton with
+placeholders fails on purpose.
 
 Add `--strict` in CI to fail on warnings. Close substantive deliveries with:
 

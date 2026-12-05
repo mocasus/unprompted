@@ -188,6 +188,179 @@ function isClientFile(rel) {
   return /(^|\/)(public|client|web|static|www|frontend|miniapp)(\/|$)/i.test(rel) || /\.html?$/i.test(rel);
 }
 
+export const BOT_MD_REQUIRED = [
+  "Product",
+  "Roles",
+  "Command surface",
+  "Screen inventory",
+  "Keyboard map",
+  "Callback namespace",
+  "State machine",
+  "Data model",
+  "Failure modes",
+  "Rich content",
+  "Mini App",
+  "Monetization",
+  "Evidence"
+];
+
+function botSections(text) {
+  const sections = new Map();
+  let current = null;
+  text.split(/\r?\n/).forEach((line, index) => {
+    const heading = /^##\s+(.+?)\s*$/.exec(line);
+    if (heading) {
+      const name = heading[1].replace(/^\d+\.\s*/, "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+      current = { name, line: index + 1, body: [] };
+      sections.set(name.toLowerCase(), current);
+      return;
+    }
+    if (current) current.body.push({ text: line, line: index + 1 });
+  });
+  return sections;
+}
+
+function botRows(body) {
+  return body
+    .filter((entry) => entry.text.trim().startsWith("|"))
+    .map((entry) => {
+      const raw = entry.text.trim();
+      const cells = raw.replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
+      return { cells, line: entry.line, separator: /^\|?[\s:|-]+\|?$/.test(raw) };
+    })
+    .filter((row) => !row.separator);
+}
+
+export function validateBotMd(text) {
+  const sections = botSections(text);
+  const issues = [];
+  const add = (code, message, fix, line) => issues.push({ code, severity: "ERROR", message, fix, line: line ?? null });
+
+  const get = (name) => sections.get(name.toLowerCase()) ?? { body: [], line: null };
+  const rows = (name) => botRows(get(name).body);
+  const bodyText = (name) => get(name).body.map((entry) => entry.text).join("\n");
+
+  for (const name of BOT_MD_REQUIRED) {
+    if (!sections.has(name.toLowerCase())) {
+      add("BV-01", `Missing section: ${name}.`, "Add the section from the BOT.md template.", null);
+    }
+  }
+
+  if (/<[^>\n]{1,80}>/.test(text)) {
+    add("BV-11", "The document still contains <...> placeholders.", "Replace every placeholder with a decision.", null);
+  }
+
+  const commandRows = rows("Command surface").slice(1);
+  if (commandRows.length === 0) {
+    add("BV-02", "Command surface is empty.", "List at most seven commands with descriptions and roles.", get("Command surface").line);
+  } else if (commandRows.length > 7) {
+    add("BV-02", `Command surface has ${commandRows.length} commands.`, "Cap the surface at seven commands.", get("Command surface").line);
+  }
+  for (const row of commandRows) {
+    if (!/^\/[a-z0-9_]+$/i.test(row.cells[0] ?? "")) {
+      add("BV-03", `Command "${row.cells[0] ?? ""}" is not a slash command.`, "Commands start with / and use lowercase letters.", row.line);
+    }
+    if ((row.cells[1] ?? "").length > 120) {
+      add("BV-03", `Description for ${row.cells[0] ?? "a command"} exceeds 120 characters.`, "Shorten the description; it is the public API.", row.line);
+    }
+    if (!row.cells[2]) {
+      add("BV-03", `Command ${row.cells[0] ?? ""} has no role.`, "State which roles can run it.", row.line);
+    }
+  }
+
+  const screenRows = rows("Screen inventory").slice(1);
+  if (screenRows.length === 0) {
+    add("BV-04", "Screen inventory is empty.", "Every screen needs a job, entry, exit, and states.", get("Screen inventory").line);
+  }
+  for (const row of screenRows) {
+    if (row.cells.length < 5) {
+      add("BV-04", `Screen ${row.cells[0] ?? "row"} needs five columns.`, "Use Job, Entry, Exit, and States.", row.line);
+    }
+  }
+  const stateCells = screenRows.map((row) => (row.cells[4] ?? "").toLowerCase()).join(" ");
+  if (screenRows.length > 0 && (!stateCells.includes("loading") || !stateCells.includes("error"))) {
+    add("BV-04", "Screen states omit loading or error.", "Every screen ships loading, empty, error, and success states.", get("Screen inventory").line);
+  }
+
+  const namespaces = new Set(rows("Callback namespace").slice(1).map((row) => (row.cells[0] ?? "").toLowerCase()));
+  const keyboardRows = rows("Keyboard map").slice(1);
+  if (keyboardRows.length === 0) {
+    add("BV-05", "Keyboard map is empty.", "Allocate every callback_data before writing handlers.", get("Keyboard map").line);
+  }
+  for (const row of keyboardRows) {
+    if (row.cells.length < 5) {
+      add("BV-05", `Keyboard row ${row.cells[0] ?? ""} needs five columns.`, "Include Screen, Row, Label, callback_data, and Bytes.", row.line);
+    }
+    const data = row.cells[3] ?? "";
+    if (!data) {
+      add("BV-05", `Button ${row.cells[2] ?? ""} has no callback_data.`, "Every button carries a typed payload.", row.line);
+      continue;
+    }
+    if (Buffer.byteLength(data, "utf8") > 48) {
+      add("BV-05", `callback_data "${data}" is ${Buffer.byteLength(data, "utf8")} bytes.`, "Keep the payload under 48 bytes.", row.line);
+    }
+    const namespace = data.split(":")[0].toLowerCase();
+    if (!namespaces.has(namespace)) {
+      add("BV-06", `Namespace "${namespace}" is not in the callback namespace table.`, "Register the namespace before using it.", row.line);
+    }
+  }
+
+  if (rows("Failure modes").slice(1).length === 0) {
+    add("BV-07", "Failure modes table is empty.", "Name the failure, the copy, and the recovery path.", get("Failure modes").line);
+  }
+
+  if (!/\b(unique|primary key|\bpk\b)\b/i.test(bodyText("Data model"))) {
+    add("BV-08", "Data model names no unique key.", "Each idempotent handler needs a unique key.", get("Data model").line);
+  }
+
+  const miniApp = bodyText("Mini App");
+  if (/initData/i.test(miniApp) && !/hmac/i.test(miniApp)) {
+    add("BV-09", "Mini App trusts initData without HMAC.", "State that initData is verified with HMAC-SHA256.", get("Mini App").line);
+  }
+
+  const money = bodyText("Monetization");
+  if (/(xtr|stars?|price|payment)/i.test(money) && !/(charge id|charge_id|refund)/i.test(money)) {
+    add("BV-10", "Monetization omits the charge id or refund path.", "Record the charge id and state the refund rule.", get("Monetization").line);
+  }
+
+  const evidence = get("Evidence").body.filter((entry) => /^\s*[-*]\s+/.test(entry.text)).length;
+  if (evidence < 3) {
+    add("BV-12", `Evidence lists ${evidence} item(s).`, "List at least three proofs: keyboard matrix, callback table, audit output.", get("Evidence").line);
+  }
+
+  const errors = issues.filter((issue) => issue.severity === "ERROR").length;
+  return {
+    tool: "unprompted-telegram-botmd",
+    valid: errors === 0,
+    sectionsFound: sections.size,
+    requiredSections: BOT_MD_REQUIRED.length,
+    issues,
+    errors
+  };
+}
+
+export function formatBotMdReport(report) {
+  const lines = [];
+  lines.push("==================================================================");
+  lines.push(" UNPROMPTED // BOT.MD VALIDATION");
+  lines.push("==================================================================");
+  lines.push(` Sections      : ${report.sectionsFound}/${report.requiredSections}`);
+  lines.push(` Issues        : ${report.errors}`);
+  lines.push(` Verdict       : ${report.valid ? "PASS" : "BLOCK"}`);
+  lines.push("------------------------------------------------------------------");
+  if (report.issues.length === 0) {
+    lines.push(" PASS — The spec is complete enough to build from.");
+  } else {
+    for (const issue of report.issues) {
+      const where = issue.line ? `:${issue.line}` : "";
+      lines.push(` ${issue.code} ${issue.message}${where}`);
+      lines.push(`   fix: ${issue.fix}`);
+    }
+  }
+  lines.push("------------------------------------------------------------------");
+  return lines.join("\n");
+}
+
 export function auditTelegram(options = {}) {
   const targets = options.targets ?? [];
   const inline = Array.isArray(options.sources) ? options.sources : null;
@@ -401,15 +574,17 @@ const USAGE = `unprompted telegram — audit Telegram bot and Mini App sources
 
 Usage:
   telegram-audit.mjs <files-or-dirs...> [--json] [--strict]
+  telegram-audit.mjs --validate <BOT.md>
   telegram-audit.mjs --init [path] [--force]
   telegram-audit.mjs --help
 
 Options:
-  --json     print the report as JSON
-  --strict   treat warnings as failures (exit 1)
-  --init     write a BOT.md skeleton (default: ./BOT.md)
-  --force    overwrite an existing BOT.md with --init
-  --help     show this message
+  --json      print the report as JSON
+  --strict    treat warnings as failures (exit 1)
+  --validate  check a BOT.md spec against the Bot Direction Protocol
+  --init      write a BOT.md skeleton (default: ./BOT.md)
+  --force     overwrite an existing BOT.md with --init
+  --help      show this message
 
 Exit codes:
   0  no findings (or warnings only without --strict)
@@ -421,6 +596,30 @@ export function runTelegramCli(argv = []) {
   if (argv.includes("--help") || argv.includes("-h")) {
     process.stdout.write(USAGE);
     return 0;
+  }
+
+  const strict = argv.includes("--strict");
+  const json = argv.includes("--json");
+
+  const validateIndex = argv.indexOf("--validate");
+  if (validateIndex !== -1) {
+    const candidate = argv[validateIndex + 1];
+    if (!candidate || candidate.startsWith("--")) {
+      process.stderr.write(USAGE);
+      return 2;
+    }
+    const resolved = path.resolve(candidate);
+    if (!fs.existsSync(resolved)) {
+      process.stderr.write(`Cannot read ${candidate}.\n`);
+      return 2;
+    }
+    const report = validateBotMd(fs.readFileSync(resolved, "utf8"));
+    if (json) {
+      process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    } else {
+      process.stdout.write(`${formatBotMdReport(report)}\n`);
+    }
+    return report.valid ? 0 : 1;
   }
 
   const initIndex = argv.indexOf("--init");
@@ -439,8 +638,6 @@ export function runTelegramCli(argv = []) {
     return 0;
   }
 
-  const strict = argv.includes("--strict");
-  const json = argv.includes("--json");
   const targets = argv.filter((arg) => !arg.startsWith("--"));
 
   if (targets.length === 0) {
