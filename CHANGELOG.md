@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.3.3 — 2026-12-05
+
+### Changed
+
+- README explains the installer flags: `--agents` selects the integration, while `--global` and `--target .` select the scope.
+- README and GUIDE explain `during`, `after`, and `ask` in a comparison table, including where each preference is stored.
+
+### Verification
+
+- `node test/run-tests.mjs`: 18/18 tests pass.
+
 ## 4.3.2 — 2026-12-05
 
 ### Changed

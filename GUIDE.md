@@ -18,9 +18,9 @@ Why keep them separate? Because a filter that prescribes one fixed palette turns
 
 ---
 
-## 2. Usage Modes (`During` vs. `After`)
+## 2. Usage Modes (`During` vs. `After` vs. `Ask`)
 
-`unprompted` supports two operating modes:
+`unprompted` supports three operating modes. All three run the same checks and produce the same report format; the mode only decides **when** they run.
 
 - **`during` (Build Mode)**: Guides work as it is written and closes substantive responses with the `UNPROMPTED DIRECTION REPORT`.
 - **`after` (Audit Mode)**: Audits existing UI, copy, or source files without rewriting them unasked. Returns a numbered findings list (`[D-xx] file:line`), waits for your approval on which items to fix, then applies the approved fixes and prints the follow-up Direction Report.
@@ -33,6 +33,9 @@ Save a persistent preference globally (`~/.unprompted/settings.json`) or per pro
 npx github:mocasus/unprompted --mode during
 npx github:mocasus/unprompted --mode after
 npx github:mocasus/unprompted --mode ask
+
+# Save per project while installing its skills:
+npx github:mocasus/unprompted --target . --agents qoder --mode after
 ```
 
 ---

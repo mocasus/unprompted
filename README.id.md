@@ -202,13 +202,25 @@ Ketujuhnya lulus validator kontras WCAG 2.2 yang sama. Ekspor token Tailwind v4 
 
 ### Mode
 
-- **`during`**: Memandu pekerjaan saat dibangun dan menutup turn substantif dengan Direction Report.
-- **`after`**: Mengaudit kode yang ada lebih dulu (`[D-xx] file:line`), menunggu persetujuan, lalu menerapkan perbaikan.
-- **`ask`**: Bertanya sekali di awal sesi.
+Mode menentukan **kapan** protokol berjalan, bukan pemeriksaan mana yang dijalankan. `during`, `after`, dan `ask` memakai 67 pemeriksaan dan format laporan yang sama.
+
+| Mode | Dimulai dengan | Diakhiri dengan | Pakai saat |
+| :--- | :--- | :--- | :--- |
+| **`during`** | Menerapkan kontrak saat antarmuka, copy, atau kode ditulis | Direction Report di setiap turn substantif | Membangun sesuatu yang baru |
+| **`after`** | Membaca file yang ada tanpa mengubahnya | Daftar temuan (`[D-xx] file:line`), lalu persetujuan, perbaikan, dan re-audit | Mengaudit atau refactor kode yang bukan tulisanmu |
+| **`ask`** | Satu pertanyaan di awal sesi | Mode yang dipilih, untuk sisa sesi | Repo bersama atau tidak ingin menyimpan default |
+
+Pilihan disimpan di `.unpromptedrc.json` saat memasang ke proyek, atau `~/.unprompted/settings.json` saat memasang global. Kalau belum ada nilai, agent bertanya sekali; wizard installer menawarkan `during` sebagai default. `unprompted doctor` menampilkan mode yang ditemukan.
 
 ```bash
-npx github:mocasus/unprompted --mode during
+# Simpan global
+npx github:mocasus/unprompted --mode ask
+
+# Pasang ke proyek ini dan simpan mode-nya
+npx github:mocasus/unprompted --target . --agents qoder --mode after
 ```
+
+`after` tidak pernah mengubah file sebelum temuan disetujui. `during` tetap melaporkan semua pemeriksaan; hanya saja dijalankan sebelum kodenya ada.
 
 ---
 
@@ -246,7 +258,7 @@ npx github:mocasus/unprompted doctor
 ### GitHub Action
 
 ```yaml
-- uses: mocasus/unprompted@v4.3.2
+- uses: mocasus/unprompted@v4.3.3
   with:
     path: ./src
     strict: "true"
@@ -312,14 +324,16 @@ Tiga pintu, satu pemasangan: perintah marketplace native, flag agent di installe
 
 #### Flag installer
 
-**Global**
+`--agents` memilih integrasi; `--global` atau `--target .` menentukan lokasinya.
+
+**Global (`--global`)** dipasang sekali di home directory, jadi semua proyek di mesin ini melihatnya. Cocok untuk agent yang dipakai di mana-mana, seperti Hermes Agent dan OpenClaw.
 
 | Logo | Agent | Perintah |
 | :---: | :--- | :--- |
 | <img src="assets/agents/hermes.png" alt="" width="20" height="20"> | **Hermes Agent** | `npx github:mocasus/unprompted --global --agents hermes` |
 | <img src="assets/agents/openclaw.svg" alt="" width="20" height="20"> | **OpenClaw** | `npx github:mocasus/unprompted --global --agents openclaw` |
 
-**Proyek ini**
+**Proyek ini (`--target .`)** menulis skill dan rule ke repo saat ini saja. Cocok kalau aturannya memang milik codebase itu.
 
 | Logo | Agent | Perintah |
 | :---: | :--- | :--- |
@@ -329,6 +343,8 @@ Tiga pintu, satu pemasangan: perintah marketplace native, flag agent di installe
 | <img src="assets/agents/windsurf.svg" alt="" width="20" height="20"> | **Windsurf** | `npx github:mocasus/unprompted --target . --agents windsurf` |
 | <img src="assets/agents/kiro.svg" alt="" width="20" height="20"> | **Kiro** | `npx github:mocasus/unprompted --target . --agents kiro` |
 | <img src="assets/agents/trae.svg" alt="" width="20" height="20"> | **Trae** | `npx github:mocasus/unprompted --target . --agents trae` |
+
+`--agents` menerima id apa pun di kedua scope, tetapi tiap agent hanya membaca path yang ia tentukan sendiri. Hermes Agent tidak punya path lokal proyek, jadi global-only; tabel di atas mengelompokkan integrasi yang biasanya dikonfigurasi per repo.
 
 #### Satu file untuk chat web
 

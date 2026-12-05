@@ -1,6 +1,6 @@
 ---
 name: unprompted
-version: 4.3.2
+version: 4.3.3
 license: MIT
 description: >-
   Direction protocol and evidence gate for AI coding agents. 67 checks across

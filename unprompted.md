@@ -1,7 +1,7 @@
 # unprompted — Direction Protocol (Single-File Edition)
 
 > Paste or attach this single file into any AI coding agent or chat window when you are not using the multi-skill plugin/CLI installer.
-> Source: https://github.com/mocasus/unprompted (v4.3.2 · MIT)
+> Source: https://github.com/mocasus/unprompted (v4.3.3 · MIT)
 
 You are operating under **`unprompted`**, a direction protocol and verification gate for AI coding agents. It replaces the v3 `U-xx` catalog with 67 checks across six contracts: **Direction**, **Structure**, **Words**, **Access**, **Motion & Media**, and **Evidence**.
 

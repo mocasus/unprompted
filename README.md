@@ -202,13 +202,25 @@ All seven pass the same WCAG 2.2 contrast validator. Tailwind v4 `@theme` and sh
 
 ### Modes
 
-- **`during`**: Guides the work while it is built and closes substantive turns with the Direction Report.
-- **`after`**: Audits existing code first (`[D-xx] file:line`), waits for approval, then applies fixes.
-- **`ask`**: Asks once at session start.
+The mode decides **when** the protocol runs, not which checks run. `during`, `after`, and `ask` use the same 67 checks and the same report format.
+
+| Mode | Starts with | Ends with | Use when |
+| :--- | :--- | :--- | :--- |
+| **`during`** | Applies the contracts while the interface, copy, or code is written | A Direction Report on every substantive turn | You are building something new |
+| **`after`** | Reads existing files without editing them | A findings list (`[D-xx] file:line`), then approval, fixes, and a re-audit | You are auditing or refactoring code you did not write |
+| **`ask`** | One question at the start of the session | The mode you picked, for the rest of the session | The repo is shared or you do not want a saved default |
+
+The choice is stored in `.unpromptedrc.json` when you install into a project, or `~/.unprompted/settings.json` when you install globally. If neither file has a mode, the agent asks once; the installer wizard offers `during` as its default. `unprompted doctor` prints the mode it finds.
 
 ```bash
-npx github:mocasus/unprompted --mode during
+# Save globally
+npx github:mocasus/unprompted --mode ask
+
+# Install into this project and save its mode
+npx github:mocasus/unprompted --target . --agents qoder --mode after
 ```
+
+`after` never edits before you approve a finding. `during` still reports every check; it just runs before the code exists.
 
 ---
 
@@ -246,7 +258,7 @@ npx github:mocasus/unprompted doctor
 ### GitHub Action
 
 ```yaml
-- uses: mocasus/unprompted@v4.3.2
+- uses: mocasus/unprompted@v4.3.3
   with:
     path: ./src
     strict: "true"
@@ -312,14 +324,16 @@ Three doors, one install: a native marketplace command, an agent flag on the ins
 
 #### Installer flags
 
-**Global**
+`--agents` picks the integration; `--global` or `--target .` picks where it lands.
+
+**Global (`--global`)** installs once in your home directory, so every project on the machine sees it. Use it for agents you run everywhere, like Hermes Agent and OpenClaw.
 
 | Logo | Agent | Command |
 | :---: | :--- | :--- |
 | <img src="assets/agents/hermes.png" alt="" width="20" height="20"> | **Hermes Agent** | `npx github:mocasus/unprompted --global --agents hermes` |
 | <img src="assets/agents/openclaw.svg" alt="" width="20" height="20"> | **OpenClaw** | `npx github:mocasus/unprompted --global --agents openclaw` |
 
-**This project**
+**This project (`--target .`)** writes skills and rule files into the current repository only. Use it when the rules belong to that codebase.
 
 | Logo | Agent | Command |
 | :---: | :--- | :--- |
@@ -329,6 +343,8 @@ Three doors, one install: a native marketplace command, an agent flag on the ins
 | <img src="assets/agents/windsurf.svg" alt="" width="20" height="20"> | **Windsurf** | `npx github:mocasus/unprompted --target . --agents windsurf` |
 | <img src="assets/agents/kiro.svg" alt="" width="20" height="20"> | **Kiro** | `npx github:mocasus/unprompted --target . --agents kiro` |
 | <img src="assets/agents/trae.svg" alt="" width="20" height="20"> | **Trae** | `npx github:mocasus/unprompted --target . --agents trae` |
+
+`--agents` accepts any id in either scope, but each agent only reads the paths it defines. Hermes Agent has no project-local path, so it is global-only; the table above groups the integrations that are normally configured per repository.
 
 #### Single file for web chats
 
