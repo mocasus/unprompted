@@ -325,17 +325,19 @@ If a rule was not verified, the report says `UNVERIFIED`. If evidence is missing
 
 ## Prior art and credits
 
-anti-slop by miqdadbadjuber came first. Its anti-slop framing, the original filter + `DESIGN.md` direction, and parts of the early information architecture inspired this project. That prior work belongs to Miqdad.
+This project started from **anti-slop by miqdadbadjuber**. The anti-slop framing, the original filter and `DESIGN.md` direction, and parts of the early information architecture came from that work and belong to Miqdad.
 
-Anti-slop repo: https://github.com/miqdadbadjuber/anti-slop  
-Original author: https://github.com/miqdadbadjuber  
-Project: https://github.com/mocasus/unprompted
+Everything from v4 onward is separate. The Direction Protocol, its six contracts, 67 checks, evidence gate, seven archetypes, audit engine, CLI, MCP server, exporters, and current documentation were built for this repository by mocasus.
 
-The v4 Direction Protocol and the current implementation are a substantial rewrite maintained by mocasus. The six-contract model, 67 checks, evidence gate, seven archetypes, audit engine, CLI, MCP server, exporters, and current documentation are original to this repository.
+Both rest on open standards and tools: [Agent Skills](https://agentskills.io), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Tailwind CSS](https://tailwindcss.com/), and [shadcn/ui](https://ui.shadcn.com/). Their licenses and trademarks remain their own.
 
-The work also builds on open standards and tools: [Agent Skills](https://agentskills.io), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Tailwind CSS](https://tailwindcss.com/), and [shadcn/ui](https://ui.shadcn.com/). Their licenses and trademarks remain their own.
+References:
 
-If any other part needs attribution, open an issue or comment and it will be corrected.
+- anti-slop — https://github.com/miqdadbadjuber/anti-slop
+- Original author — https://github.com/miqdadbadjuber
+- This project — https://github.com/mocasus/unprompted
+
+Spotted something that needs attribution? Open an issue.
 
 ## Star history
 
