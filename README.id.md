@@ -300,23 +300,35 @@ Tiga pintu, satu pemasangan: perintah marketplace native, flag agent di installe
 
 #### Perintah marketplace dan extension
 
-| | Platform | Perintah |
+| Logo | Platform | Perintah |
 | :---: | :--- | :--- |
-| <img src="assets/agents/antigravity.svg" alt="" width="18" height="18"> | **Google Antigravity** | `agy plugin install https://github.com/mocasus/unprompted` |
-| <img src="assets/agents/gemini.svg" alt="" width="18" height="18"> | **Gemini CLI** | `gemini extensions install https://github.com/mocasus/unprompted` |
-| <img src="assets/agents/claude.svg" alt="" width="18" height="18"> | **Claude Code** | `/plugin marketplace add https://github.com/mocasus/unprompted` lalu `/plugin install unprompted@unprompted` |
-| <img src="assets/agents/codex.svg" alt="" width="18" height="18"> | **OpenAI Codex** | `codex plugin marketplace add mocasus/unprompted && codex plugin add unprompted@unprompted` |
-| <img src="assets/agents/cursor.svg" alt="" width="18" height="18"> | **Cursor** | `agent plugin marketplace add https://github.com/mocasus/unprompted` |
-| <img src="assets/agents/cline.svg" alt="" width="18" height="18"> | **Cline CLI** | `cline plugin install https://github.com/mocasus/unprompted.git` |
-| <img src="assets/agents/kimi.svg" alt="" width="18" height="18"> | **Kimi / Oh My Pi** | `/plugins install https://github.com/mocasus/unprompted` · `omp plugin marketplace add mocasus/unprompted` |
+| <img src="assets/agents/antigravity.svg" alt="" width="20" height="20"> | **Google Antigravity** | `agy plugin install https://github.com/mocasus/unprompted` |
+| <img src="assets/agents/gemini.svg" alt="" width="20" height="20"> | **Gemini CLI** | `gemini extensions install https://github.com/mocasus/unprompted` |
+| <img src="assets/agents/claude.svg" alt="" width="20" height="20"> | **Claude Code** | `/plugin marketplace add https://github.com/mocasus/unprompted` lalu `/plugin install unprompted@unprompted` |
+| <img src="assets/agents/codex.svg" alt="" width="20" height="20"> | **OpenAI Codex** | `codex plugin marketplace add mocasus/unprompted && codex plugin add unprompted@unprompted` |
+| <img src="assets/agents/cursor.svg" alt="" width="20" height="20"> | **Cursor** | `agent plugin marketplace add https://github.com/mocasus/unprompted` |
+| <img src="assets/agents/cline.svg" alt="" width="20" height="20"> | **Cline CLI** | `cline plugin install https://github.com/mocasus/unprompted.git` |
+| <img src="assets/agents/kimi.svg" alt="" width="20" height="20"> | **Kimi / Oh My Pi** | `/plugins install https://github.com/mocasus/unprompted` · `omp plugin marketplace add mocasus/unprompted` |
 
 #### Flag installer
 
-| | Platform | Perintah |
+**Global**
+
+| Logo | Agent | Perintah |
 | :---: | :--- | :--- |
-| <img src="assets/agents/hermes.svg" alt="" width="18" height="18"> | **Hermes Agent** | `npx github:mocasus/unprompted --global --agents hermes` |
-| <img src="assets/agents/openclaw.svg" alt="" width="18" height="18"> | **OpenClaw** | `npx github:mocasus/unprompted --global --agents openclaw` |
-| | **Qoder · Qwen · Copilot · Windsurf · Kiro · Trae** | `npx github:mocasus/unprompted --target . --agents qoder,qwen,copilot,windsurf,kiro,trae` |
+| <img src="assets/agents/hermes.png" alt="" width="20" height="20"> | **Hermes Agent** | `npx github:mocasus/unprompted --global --agents hermes` |
+| <img src="assets/agents/openclaw.svg" alt="" width="20" height="20"> | **OpenClaw** | `npx github:mocasus/unprompted --global --agents openclaw` |
+
+**Proyek ini**
+
+| Logo | Agent | Perintah |
+| :---: | :--- | :--- |
+| <img src="assets/agents/qoder.svg" alt="" width="20" height="20"> | **Qoder** | `npx github:mocasus/unprompted --target . --agents qoder` |
+| <img src="assets/agents/qwen.svg" alt="" width="20" height="20"> | **Qwen** | `npx github:mocasus/unprompted --target . --agents qwen` |
+| <img src="assets/agents/copilot.svg" alt="" width="20" height="20"> | **GitHub Copilot** | `npx github:mocasus/unprompted --target . --agents copilot` |
+| <img src="assets/agents/windsurf.svg" alt="" width="20" height="20"> | **Windsurf** | `npx github:mocasus/unprompted --target . --agents windsurf` |
+| <img src="assets/agents/kiro.svg" alt="" width="20" height="20"> | **Kiro** | `npx github:mocasus/unprompted --target . --agents kiro` |
+| <img src="assets/agents/trae.svg" alt="" width="20" height="20"> | **Trae** | `npx github:mocasus/unprompted --target . --agents trae` |
 
 #### Satu file untuk chat web
 
@@ -325,6 +337,8 @@ curl -fsSL -o unprompted.md https://raw.githubusercontent.com/mocasus/unprompted
 ```
 
 Tempel `unprompted.md` ke chat yang menerima file konteks.
+
+Merek platform milik pemiliknya masing-masing.
 
 ---
 

@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img"><rect x="1" y="1" width="22" height="22" rx="6" fill="none" stroke="#78716C" stroke-width="1.6"/><text x="12" y="15.7" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="#78716C">OC</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img"><rect x="0.5" y="0.5" width="23" height="23" rx="5.5" fill="#F5F5F4" stroke="#D6D3D1" stroke-width="1"/><g transform="translate(12 12) scale(0.15) translate(-60 -60)"><defs>
+    <linearGradient id="lobster-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d4d"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+  </defs>
+  
+  <path d="M60 10 C30 10 15 35 15 55 C15 75 30 95 45 100 L45 110 L55 110 L55 100 C55 100 60 102 65 100 L65 110 L75 110 L75 100 C90 95 105 75 105 55 C105 35 90 10 60 10Z" fill="url(#lobster-gradient)"/>
+  
+  <path d="M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z" fill="url(#lobster-gradient)"/>
+  
+  <path d="M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z" fill="url(#lobster-gradient)"/>
+  
+  <path d="M45 15 Q35 5 30 8" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M75 15 Q85 5 90 8" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round"/>
+  
+  <circle cx="45" cy="35" r="6" fill="#181A1F"/>
+  <circle cx="75" cy="35" r="6" fill="#181A1F"/>
+  <circle cx="46" cy="34" r="2.5" fill="#DDE2E9" opacity="0.82"/>
+  <circle cx="76" cy="34" r="2.5" fill="#DDE2E9" opacity="0.82"/></g></svg>
