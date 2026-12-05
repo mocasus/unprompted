@@ -12,6 +12,10 @@
 
 - `node test/run-tests.mjs`: 18/18 tests pass.
 
+### Published
+
+- `unprompted-ai@4.3.1` is live on npm; `npm install -g unprompted-ai` exposes the `unprompted` bin.
+
 ## 4.3.0 — 2026-12-05
 
 ### Added

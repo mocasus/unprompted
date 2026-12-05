@@ -273,6 +273,15 @@ Lima tool MCP: `unprompted_audit`, `unprompted_contrast`, `unprompted_validate_d
 
 `unprompted` tersedia lewat direktori skill standar, marketplace plugin native, GitHub Actions, dan registry MCP. Instruksi update dan uninstall lengkap ada di [GUIDE.md](GUIDE.md).
 
+### npm
+
+```bash
+npm install -g unprompted-ai
+unprompted --version
+```
+
+Terbit sebagai `unprompted-ai` dengan CLI, skill, dan MCP server yang sama seperti runner GitHub.
+
 ### Installer interaktif atau `skills.sh`
 
 Mendeteksi agent di 19 environment, menanyakan instalasi per-project atau global, memungkinkan pemilihan kedelapan skill atau subset, dan menyimpan mode sesi:

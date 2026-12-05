@@ -273,6 +273,15 @@ The five MCP tools are `unprompted_audit`, `unprompted_contrast`, `unprompted_va
 
 `unprompted` ships across standard skill directories, native plugin marketplaces, GitHub Actions, and MCP registries. Full update and removal instructions live in [GUIDE.md](GUIDE.md).
 
+### npm
+
+```bash
+npm install -g unprompted-ai
+unprompted --version
+```
+
+Published as `unprompted-ai` with the same CLI, skills, and MCP server as the GitHub runner.
+
 ### Interactive installer or `skills.sh`
 
 Auto-detects installed agents across 19 environments, asks whether to install per-project or globally, lets you pick all eight skills or a subset, and saves your session mode:
