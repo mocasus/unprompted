@@ -232,6 +232,7 @@ npx github:mocasus/unprompted contrast --fg "#8e96a4" --bg "#f6f3ec"
 
 # Audit bot Telegram dan Mini App (20 aturan TG)
 npx github:mocasus/unprompted telegram ./bot --strict
+npx github:mocasus/unprompted telegram ./bot --spec BOT.md
 npx github:mocasus/unprompted telegram --validate BOT.md
 npx github:mocasus/unprompted telegram --init BOT.md
 
@@ -244,7 +245,7 @@ npx github:mocasus/unprompted doctor
 ### GitHub Action
 
 ```yaml
-- uses: mocasus/unprompted@v4.1.0
+- uses: mocasus/unprompted@v4.2.0
   with:
     path: ./src
     strict: "true"

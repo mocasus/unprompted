@@ -1,5 +1,23 @@
 # Changelog
 
+## 4.2.0 — 2026-12-05
+
+### Added
+
+- `telegram --spec BOT.md` cross-checks every code `callback_data` against the spec keyboard map and reports drift as `SB-01` to `SB-03`.
+- Audited starter assets: `miniapp-shell.html`, `miniapp-verify.mjs`, and `keyboard-router.ts`, all at 100/100.
+- `spec` input on the `unprompted_telegram` MCP tool.
+
+### Changed
+
+- `TG-02` now targets user-supplied text instead of any interpolation, and the keyboard parser ignores `${...}` braces.
+- Package and all 22 manifests are bumped to 4.2.0.
+
+### Verification
+
+- `node test/run-tests.mjs`: 18/18 tests pass.
+- Starter assets score 100/100; the spec bridge flags drift on the slop fixture.
+
 ## 4.1.0 — 2026-12-05
 
 ### Added

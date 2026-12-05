@@ -578,4 +578,45 @@ test("BOT.md validator enforces commands, screens, callbacks, and failure copy",
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
+test("Spec bridge flags BOT.md drift and the shipped starters pass their own audit", () => {
+  const specText = fs.readFileSync(path.join(REPO_ROOT, "test/fixtures/bot-md-valid.md"), "utf8");
+
+  const cleanWithSpec = auditTelegram({
+    targets: [path.join(REPO_ROOT, "test/fixtures/telegram-bot-clean.ts")],
+    specText
+  });
+  assert.equal(cleanWithSpec.spec.namespaces, 3);
+  assert.equal(cleanWithSpec.spec.buttons, 4);
+  assert.equal(cleanWithSpec.errors, 0);
+  assert.ok(cleanWithSpec.findings.some((finding) => finding.ruleId === "SB-02"));
+
+  const slopWithSpec = auditTelegram({
+    targets: [path.join(REPO_ROOT, "test/fixtures/telegram-bot-slop.ts")],
+    specText
+  });
+  assert.ok(slopWithSpec.findings.some((finding) => finding.ruleId === "SB-01"));
+
+  const starters = auditTelegram({ targets: [path.join(REPO_ROOT, "skills/unprompted-telegram/assets")] });
+  assert.equal(starters.errors, 0);
+  assert.equal(starters.warnings, 0);
+  assert.equal(starters.score, 100);
+  assert.equal(starters.verdict, "PASS");
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "unprompted-spec-"));
+  const specFile = path.join(tmp, "BOT.md");
+  fs.writeFileSync(specFile, specText, "utf8");
+  const stdout = process.stdout.write;
+  const stderr = process.stderr.write;
+  process.stdout.write = () => true;
+  process.stderr.write = () => true;
+  try {
+    assert.equal(runTelegramCli([path.join(REPO_ROOT, "test/fixtures/telegram-bot-clean.ts"), "--spec", specFile]), 0);
+    assert.equal(runTelegramCli(["--spec"]), 2);
+  } finally {
+    process.stdout.write = stdout;
+    process.stderr.write = stderr;
+  }
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
 console.log(`\nAll ${passed} tests passed.`);

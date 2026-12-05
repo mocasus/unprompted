@@ -26,7 +26,13 @@ export const TELEGRAM_RULES = [
   { id: "TG-20", severity: "WARN", title: "broadcast loop without delay", hint: "Sleep between sends and handle 429 retry_after.", domain: "payments" }
 ];
 
-const RULE_BY_ID = new Map(TELEGRAM_RULES.map((rule) => [rule.id, rule]));
+export const SPEC_RULES = [
+  { id: "SB-01", severity: "WARN", title: "callback namespace missing from BOT.md", hint: "Register the namespace in the BOT.md callback table.", domain: "spec" },
+  { id: "SB-02", severity: "WARN", title: "BOT.md button never used in code", hint: "Wire the handler or remove the row from BOT.md.", domain: "spec" },
+  { id: "SB-03", severity: "WARN", title: "BOT.md namespace has no button", hint: "Every registered namespace needs at least one keyboard row.", domain: "spec" }
+];
+
+const RULE_BY_ID = new Map([...TELEGRAM_RULES, ...SPEC_RULES].map((rule) => [rule.id, rule]));
 const TEXT_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".py", ".html", ".css", ".vue", ".svelte"]);
 const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", ".next", "coverage", ".venv", "venv", "__pycache__"]);
 
@@ -162,6 +168,10 @@ function parseKeyboard(text, index, starts) {
       if (depth <= 0) break;
       continue;
     }
+    if (ch === "$" && text[cursor + 1] === "{") {
+      cursor += 1;
+      continue;
+    }
     if (ch === "{" && depth === 2) rowButtons += 1;
   }
   const total = rows.reduce((sum, count) => sum + count, 0);
@@ -181,7 +191,7 @@ function lineOfMatch(text, starts, regex) {
 }
 
 function isMiniApp(text) {
-  return /Telegram\.WebApp|window\.Telegram|WebApp\.|@telegram-apps|initData/ .test(text);
+  return /Telegram\.WebApp|window\.Telegram|WebApp\.|@telegram-apps/.test(text);
 }
 
 function isClientFile(rel) {
@@ -229,6 +239,23 @@ function botRows(body) {
       return { cells, line: entry.line, separator: /^\|?[\s:|-]+\|?$/.test(raw) };
     })
     .filter((row) => !row.separator);
+}
+
+export function specIndex(specText) {
+  const sections = botSections(specText);
+  const registry = new Set();
+  const buttons = new Set();
+  for (const row of botRows(sections.get("callback namespace")?.body ?? []).slice(1)) {
+    const namespace = (row.cells[0] ?? "").toLowerCase();
+    if (namespace) registry.add(namespace);
+  }
+  for (const row of botRows(sections.get("keyboard map")?.body ?? []).slice(1)) {
+    const data = row.cells[3] ?? "";
+    if (data) buttons.add(data);
+  }
+  const mapped = new Set([...buttons].map((button) => button.split(":")[0].toLowerCase()));
+  const namespaces = new Set([...registry, ...mapped]);
+  return { registry, buttons, mapped, namespaces };
 }
 
 export function validateBotMd(text) {
@@ -391,10 +418,12 @@ export function auditTelegram(options = {}) {
 
   const corpus = sources.map((source) => source.text).join("\n");
   const seen = new Set();
+  const codeCallbacks = [];
+  const spec = typeof options.specText === "string" && options.specText.trim() ? specIndex(options.specText) : null;
 
   function report(source, ruleId, line, detail) {
     const rule = RULE_BY_ID.get(ruleId);
-    const key = `${source.rel}:${ruleId}`;
+    const key = ruleId.startsWith("SB-") ? `${source.rel}:${ruleId}:${detail}` : `${source.rel}:${ruleId}`;
     if (seen.has(key)) return;
     seen.add(key);
     findings.push({
@@ -421,18 +450,19 @@ export function auditTelegram(options = {}) {
     const callbackLiteral = /callback_data\s*[:=]\s*(["'`])([^"'`]*)\1/g;
     let match;
     while ((match = callbackLiteral.exec(text)) !== null) {
+      codeCallbacks.push({ value: match[2], source, line: lineAt(starts, match.index) });
       if (byteLength(match[2]) > 64) {
         report(source, "TG-01", lineAt(starts, match.index), `callback_data is ${byteLength(match[2])} bytes (limit 64).`);
       }
     }
 
-    const callbackTemplate = /callback_data\s*[:=]\s*`[^`]*\$\{/g;
+    const callbackTemplate = /callback_data\s*[:=]\s*`[^`]*\$\{[^}]*\b(user|name|text|label|query|email|phone|message|input)\w*/gi;
     while ((match = callbackTemplate.exec(text)) !== null) {
-      report(source, "TG-02", lineAt(starts, match.index), "callback_data interpolates dynamic text.");
+      report(source, "TG-02", lineAt(starts, match.index), "callback_data interpolates user-supplied text.");
     }
-    const pyCallback = /callback_data\s*[:=]\s*f(["'])[^"']*\{/g;
+    const pyCallback = /callback_data\s*[:=]\s*f(["'])[^"']*\{[^}]*(user|name|text|label|query|email|phone|message|input)\w*/gi;
     while ((match = pyCallback.exec(text)) !== null) {
-      report(source, "TG-02", lineAt(starts, match.index), "callback_data interpolates an f-string value.");
+      report(source, "TG-02", lineAt(starts, match.index), "callback_data interpolates user-supplied text.");
     }
 
     const handlesCallbacks = /callback_query|callbackQuery|CallbackQuery/i.test(text);
@@ -528,6 +558,33 @@ export function auditTelegram(options = {}) {
     }
   }
 
+  let specSummary = null;
+  if (spec) {
+    const usedValues = new Set(codeCallbacks.map((entry) => entry.value));
+    for (const entry of codeCallbacks) {
+      const namespace = entry.value.split(":")[0].toLowerCase();
+      if (!spec.namespaces.has(namespace)) {
+        report(entry.source, "SB-01", entry.line, `callback_data "${entry.value}" uses namespace "${namespace}" that BOT.md does not register.`);
+      }
+    }
+    const anchor = sources[0];
+    for (const button of spec.buttons) {
+      if (!usedValues.has(button)) {
+        report(anchor, "SB-02", 1, `BOT.md registers "${button}" but no handler callback_data uses it.`);
+      }
+    }
+    for (const namespace of spec.registry) {
+      if (!spec.mapped.has(namespace)) {
+        report(anchor, "SB-03", 1, `Namespace "${namespace}" is registered but has no keyboard row.`);
+      }
+    }
+    specSummary = {
+      namespaces: spec.namespaces.size,
+      buttons: spec.buttons.size,
+      drift: findings.filter((finding) => finding.ruleId.startsWith("SB-")).length
+    };
+  }
+
   const errors = findings.filter((finding) => finding.severity === "ERROR").length;
   const warnings = findings.filter((finding) => finding.severity === "WARN").length;
   const score = Math.max(0, 100 - errors * 10 - warnings * 4);
@@ -537,6 +594,7 @@ export function auditTelegram(options = {}) {
   return {
     tool: "unprompted-telegram",
     filesScanned: sources.length,
+    spec: specSummary,
     findings: findings.sort((a, b) => a.ruleId.localeCompare(b.ruleId) || a.file.localeCompare(b.file)),
     errors,
     warnings,
@@ -552,6 +610,9 @@ export function formatTelegramReport(report) {
   lines.push(" UNPROMPTED // TELEGRAM BOT AUDIT");
   lines.push("==================================================================");
   lines.push(` Files scanned : ${report.filesScanned}`);
+  if (report.spec) {
+    lines.push(` Spec          : BOT.md · ${report.spec.namespaces} namespace(s) · ${report.spec.buttons} button(s) · ${report.spec.drift} drift`);
+  }
   lines.push(` Rules         : TG ${TELEGRAM_RULES.length}/${TELEGRAM_RULES.length} evaluated`);
   lines.push(` Findings      : ${report.errors} error(s), ${report.warnings} warning(s)`);
   lines.push(` Bot Score     : ${report.score} / 100 (Grade ${report.grade})`);
@@ -573,7 +634,7 @@ export function formatTelegramReport(report) {
 const USAGE = `unprompted telegram — audit Telegram bot and Mini App sources
 
 Usage:
-  telegram-audit.mjs <files-or-dirs...> [--json] [--strict]
+  telegram-audit.mjs <files-or-dirs...> [--json] [--strict] [--spec BOT.md]
   telegram-audit.mjs --validate <BOT.md>
   telegram-audit.mjs --init [path] [--force]
   telegram-audit.mjs --help
@@ -581,6 +642,7 @@ Usage:
 Options:
   --json      print the report as JSON
   --strict    treat warnings as failures (exit 1)
+  --spec      cross-check callback_data against a BOT.md keyboard map
   --validate  check a BOT.md spec against the Bot Direction Protocol
   --init      write a BOT.md skeleton (default: ./BOT.md)
   --force     overwrite an existing BOT.md with --init
@@ -600,6 +662,17 @@ export function runTelegramCli(argv = []) {
 
   const strict = argv.includes("--strict");
   const json = argv.includes("--json");
+
+  const specArg = argv.indexOf("--spec");
+  let specText;
+  if (specArg !== -1) {
+    const specPath = argv[specArg + 1];
+    if (!specPath || specPath.startsWith("--") || !fs.existsSync(specPath)) {
+      process.stderr.write("--spec needs a readable BOT.md path.\n");
+      return 2;
+    }
+    specText = fs.readFileSync(specPath, "utf8");
+  }
 
   const validateIndex = argv.indexOf("--validate");
   if (validateIndex !== -1) {
@@ -638,14 +711,23 @@ export function runTelegramCli(argv = []) {
     return 0;
   }
 
-  const targets = argv.filter((arg) => !arg.startsWith("--"));
+  const withValue = new Set(["--spec", "--validate", "--init"]);
+  const targets = [];
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+    if (withValue.has(arg)) {
+      index += 1;
+      continue;
+    }
+    if (!arg.startsWith("--")) targets.push(arg);
+  }
 
   if (targets.length === 0) {
     process.stderr.write(USAGE);
     return 2;
   }
 
-  const report = auditTelegram({ targets });
+  const report = auditTelegram({ targets, specText });
   if (report.verdict === "EMPTY") {
     process.stderr.write("No scan-able files found in the given targets.\n");
     return 2;

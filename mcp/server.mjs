@@ -162,6 +162,10 @@ export const MCP_TOOLS = [
         botMd: {
           type: "string",
           description: "BOT.md content to validate against the Bot Direction Protocol instead of auditing code."
+        },
+        spec: {
+          type: "string",
+          description: "BOT.md content whose keyboard map is cross-checked against the code callback_data."
         }
       }
     }
@@ -263,12 +267,13 @@ export function handleToolCall(name, args = {}) {
   }
 
   if (name === "unprompted_telegram") {
+    const specText = typeof args.spec === "string" ? args.spec : undefined;
     const report =
       typeof args.botMd === "string"
         ? validateBotMd(args.botMd)
         : typeof args.code === "string"
-          ? auditTelegram({ sources: [{ rel: args.filename || "bot.ts", text: args.code }] })
-          : auditTelegram({ targets: Array.isArray(args.paths) && args.paths.length > 0 ? args.paths : ["."] });
+          ? auditTelegram({ sources: [{ rel: args.filename || "bot.ts", text: args.code }], specText })
+          : auditTelegram({ targets: Array.isArray(args.paths) && args.paths.length > 0 ? args.paths : ["."], specText });
     return {
       content: [{ type: "text", text: JSON.stringify(report, null, 2) }]
     };

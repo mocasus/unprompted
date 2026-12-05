@@ -1,6 +1,6 @@
 ---
 name: unprompted-telegram
-version: 4.1.0
+version: 4.2.0
 license: MIT
 description: >-
   Design and audit Telegram bots and Mini Apps: BOT.md specs, inline keyboard
@@ -136,12 +136,18 @@ Run the auditor on changed bot sources:
 ```bash
 node <skills-dir>/unprompted-telegram/scripts/telegram-audit.mjs --validate BOT.md
 node <skills-dir>/unprompted-telegram/scripts/telegram-audit.mjs <files-or-dirs>
+node <skills-dir>/unprompted-telegram/scripts/telegram-audit.mjs <files> --spec BOT.md
 ```
 
 The validator checks the spec before the code exists: required sections,
 command cap, screen states, the callback budget, namespace registration,
 idempotency keys, Mini App auth, and the evidence list. A skeleton with
 placeholders fails on purpose.
+
+`--spec` bridges the two: every `callback_data` in code is matched against the
+`BOT.md` keyboard map, so an unregistered namespace (`SB-01`), a registered
+button nobody wired (`SB-02`), or a namespace with no key (`SB-03`) shows up as
+drift instead of shipping silently.
 
 Add `--strict` in CI to fail on warnings. Close substantive deliveries with:
 
@@ -169,3 +175,14 @@ missing. Use `REVIEW` for warnings and `BLOCK` for errors.
 | `references/mini-apps.md` | Building a Web App surface |
 | `references/payments-stars.md` | Selling anything for Stars |
 | `references/anti-patterns.md` | Reviewing an existing bot |
+
+## Starters
+
+Copy from `assets/` instead of starting blank. All three pass the auditor at
+100/100.
+
+| File | Use |
+|---|---|
+| `assets/miniapp-shell.html` | Theme params, safe areas, `ready()`/`expand()`, four states, guarded MainButton |
+| `assets/miniapp-verify.mjs` | `initData` HMAC verification plus an Express-style guard |
+| `assets/keyboard-router.ts` | Namespaced callback router, clamped pagination, stale-button fallback |
