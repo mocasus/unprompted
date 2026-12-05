@@ -115,6 +115,21 @@ body {
   color: rgba(255, 255, 255, 0.68);
 }
 
+.wordmark-logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.wordmark-logo img {
+  display: block;
+  width: auto;
+  height: 24px;
+}
+
+.wordmark-logo .logo-mark {
+  display: none;
+}
+
 .nav-menu {
   display: flex;
   align-items: center;
@@ -1344,6 +1359,17 @@ body {
   .dock-btn[aria-selected="true"] {
     background: #ffffff;
     color: #111113;
+  }
+}
+
+@media (max-width: 420px) {
+  .wordmark-logo .logo-full {
+    display: none;
+  }
+
+  .wordmark-logo .logo-mark {
+    display: block;
+    height: 28px;
   }
 }
 

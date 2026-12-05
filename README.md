@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/banner-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png">
-    <img src="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png" alt="/unprompted v4 Direction Protocol" width="100%" />
+    <img src="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png" alt="unprompted v4 Direction Protocol" width="100%" />
   </picture>
 </p>
 
