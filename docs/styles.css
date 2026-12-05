@@ -124,10 +124,7 @@ body {
   display: block;
   width: auto;
   height: 24px;
-}
-
-.wordmark-logo .logo-mark {
-  display: none;
+  border-radius: 3px;
 }
 
 .nav-menu {
@@ -1359,17 +1356,6 @@ body {
   .dock-btn[aria-selected="true"] {
     background: #ffffff;
     color: #111113;
-  }
-}
-
-@media (max-width: 420px) {
-  .wordmark-logo .logo-full {
-    display: none;
-  }
-
-  .wordmark-logo .logo-mark {
-    display: block;
-    height: 28px;
   }
 }
 

@@ -27,7 +27,7 @@
     "composerIcon": "./assets/logo.png",
     "logo": "./assets/logo.png",
     "screenshots": [
-      "./assets/banner-dark.png"
+      "./assets/logo.png"
     ]
   }
 }
