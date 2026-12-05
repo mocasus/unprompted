@@ -323,13 +323,15 @@ If a rule was not verified, the report says `UNVERIFIED`. If evidence is missing
 
 ---
 
-## Credits
+## Prior art and credits
 
-- **anti-slop** by miqdadbadjuber came first. Its anti-slop framing, the early filter plus `DESIGN.md` direction, and parts of the original information architecture inspired this repository.
-- **The v4 Direction Protocol and the current implementation** are a substantial rewrite by miqdad: six contracts, 67 checks, the evidence gate, seven archetypes, the audit engine, CLI, MCP server, exporters, and the current documentation.
-- **Open standards and tools** this builds on: Agent Skills, WCAG 2.2, Tailwind CSS, and shadcn/ui. Their licenses and trademarks remain their own.
+anti-slop by miqdadbadjuber came first. Its anti-slop framing, the original filter + `DESIGN.md` direction, and parts of the early information architecture inspired this project. That prior work belongs to Miqdad.
 
-Missing attribution is a bug. Open an issue and it gets corrected.
+The v4 Direction Protocol and the current implementation are a substantial rewrite maintained by Miqdad. The six-contract model, 67 checks, evidence gate, seven archetypes, audit engine, CLI, MCP server, exporters, and current documentation are original to this repository.
+
+The work also builds on open standards and tools: [Agent Skills](https://agentskills.io), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Tailwind CSS](https://tailwindcss.com/), and [shadcn/ui](https://ui.shadcn.com/). Their licenses and trademarks remain their own.
+
+If any other part needs attribution, open an issue or comment and it will be corrected.
 
 ## Star history
 
