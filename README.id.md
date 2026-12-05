@@ -327,7 +327,7 @@ Kalau sebuah aturan belum diverifikasi, laporan menulis `UNVERIFIED`. Kalau bukt
 
 anti-slop oleh miqdadbadjuber muncul lebih dulu. Framing anti-slop, arah filter + `DESIGN.md` awal, dan sebagian information architecture awal menginspirasi proyek ini. Karya awal itu milik Miqdad.
 
-Direction Protocol v4 dan implementasi saat ini adalah rombak besar yang dirawat oleh Miqdad. Model enam kontrak, 67 pemeriksaan, gerbang bukti, tujuh archetype, audit engine, CLI, MCP server, eksportir, dan dokumentasi saat ini orisinal untuk repo ini.
+Direction Protocol v4 dan implementasi saat ini adalah rombak besar yang dirawat oleh mocasus. Model enam kontrak, 67 pemeriksaan, gerbang bukti, tujuh archetype, audit engine, CLI, MCP server, eksportir, dan dokumentasi saat ini orisinal untuk repo ini.
 
 Proyek ini juga dibangun di atas standar dan alat terbuka: [Agent Skills](https://agentskills.io), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Tailwind CSS](https://tailwindcss.com/), dan [shadcn/ui](https://ui.shadcn.com/). Lisensi dan merek masing-masing tetap milik pemiliknya.
 
