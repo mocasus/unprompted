@@ -11,6 +11,10 @@
 
 - `node test/run-tests.mjs`: 18/18 tests pass.
 
+### Published
+
+- `unprompted-ai@4.3.3` is live on npm (`latest`); a clean install reports `4.3.3` and serves the new README.
+
 ## 4.3.2 — 2026-12-05
 
 ### Changed
