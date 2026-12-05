@@ -1,6 +1,6 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/logo-dark.png">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/logo-inverse.png">
     <img src="https://github.com/mocasus/unprompted/raw/main/assets/logo.png" alt="unprompted" width="720" />
   </picture>
 </p>
