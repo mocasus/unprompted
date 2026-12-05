@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="https://github.com/mocasus/unprompted/raw/main/assets/logo.png" alt="unprompted" width="720" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/logo-dark.png">
+    <img src="https://github.com/mocasus/unprompted/raw/main/assets/logo.png" alt="unprompted" width="720" />
+  </picture>
 </p>
 
 <div align="center">

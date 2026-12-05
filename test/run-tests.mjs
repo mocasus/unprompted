@@ -435,7 +435,8 @@ test("Live GitHub Pages studio (docs/) passes 100/100 Slop Audit, CSS token cont
 
 test("PNG brand mark and all 10 Retina WebP comparison/showcase assets exist with valid binary headers", () => {
   const pngBrandMarks = [
-    "assets/logo.png"
+    "assets/logo.png",
+    "assets/logo-dark.png"
   ];
   for (const rel of pngBrandMarks) {
     const imgPath = path.join(REPO_ROOT, rel);
