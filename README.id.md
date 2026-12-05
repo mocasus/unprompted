@@ -2,20 +2,22 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/banner-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png">
-    <img src="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png" alt="/unprompted" width="100%" />
+    <img src="https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png" alt="/unprompted v4 Direction Protocol" width="100%" />
   </picture>
 </p>
 
 <div align="center">
 
-# Mesin Pengarah Desain Web & Filter Anti-Slop untuk AI Agent
+# Protokol Arah untuk AI Coding Agent
+
+**67 pemeriksaan. 6 kontrak. 7 archetype. Satu gerbang bukti.**
 
 <code>npx github:mocasus/unprompted</code>
 
-[Live Studio](https://mocasus.github.io/unprompted/) · [Apa itu /unprompted?](#apa-itu-unprompted) · [Sebelum & Sesudah](#sebelum-dan-sesudah) · [Bedah X-Ray](#bedah-x-ray) · [7 Archetype](#tujuh-archetype-desain-siap-pakai) · [CLI & MCP Gates](#cli-github-action--mcp-gates) · [Instalasi](#instalasi) · [Panduan](GUIDE.md) · [English](README.md)
+[Live Studio](https://mocasus.github.io/unprompted/) · [Protokol](#protokol) · [Sebelum & Sesudah](#sebelum-dan-sesudah) · [Archetype](#tujuh-archetype-bawaan) · [CLI & MCP](#cli-ci-dan-mcp) · [Instalasi](#instalasi) · [Panduan](GUIDE.md) · [English](README.md)
 
 [![Stars](https://img.shields.io/github/stars/mocasus/unprompted?style=flat-square&color=1C1917&label=stars)](https://github.com/mocasus/unprompted/stargazers)
-[![Live Studio](https://img.shields.io/badge/studio-live_playground-A83E1F?style=flat-square)](https://mocasus.github.io/unprompted/)
+[![Live Studio](https://img.shields.io/badge/studio-live_playground-C2410C?style=flat-square)](https://mocasus.github.io/unprompted/)
 [![Release](https://img.shields.io/github/v/release/mocasus/unprompted?style=flat-square&color=1C1917&label=release)](https://github.com/mocasus/unprompted/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/mocasus/unprompted/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/mocasus/unprompted/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-14533D?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
@@ -27,152 +29,214 @@
 
 ---
 
-## Apa itu `/unprompted`?
+## Kenapa ini ada
 
-Tanpa arahan yang tegas, hampir semua AI coding agent jatuh ke pola rata-rata statistik yang sama: gradasi neon ungu-ke-pink, bola blur bercahaya, *badge* kilau empat sudut, tiga kotak `rounded-2xl` seragam, formulir abu pucat rendah kontras, tabel mobile yang meluber ke samping, serta komentar yang sekadar mengulang baris kode.
+AI coding agent bisa menghasilkan kode yang berjalan tanpa punya sudut pandang visual. Hasilnya selalu terasa familiar: gradasi indigo-ke-pink, bola blur melayang, badge kilau empat sudut, tiga kartu rounded identik, formulir kontras rendah, tabel mobile terpotong, dan komentar yang menarasikan setiap baris.
 
-**`/unprompted` menggabungkan filter anti-slop yang ketat dengan mesin pengarah desain web aktif (*Art-Directed Web Design Engine*) untuk AI coding agent.** Terdiri dari tiga lapisan yang saling melengkapi:
+Prompt gaya tidak menyelesaikan itu. Prompt hanya menukar satu default dengan default lain. `/unprompted` memaksa agent melakukan bagian yang lebih sulit:
 
-1. **67 Pemeriksaan Arah (7 Skill Modular)** — Menyapu klise SaaS ungu generasi pertama maupun klise pseudo-editorial generasi kedua pada UI, *copywriting*, aksesibilitas, *reflow* mobile, ikon SVG/grafik, dan komentar kode, ditutup dengan laporan wajib `UNPROMPTED DIRECTION REPORT`.
-2. **Arah Visual Fleksibel (`DESIGN.md` + 7 Archetype + Eksportir Tailwind v4 & shadcn/ui)** — Gunakan `DESIGN.md` milik proyekmu sendiri, ekstrak otomatis dari web referensi, atau langsung scaffold satu dari **tujuh archetype terverifikasi WCAG** (`atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`, `glass`) ke format CSS variabel, **Tailwind CSS v4 `@theme`**, atau **shadcn/ui**.
-3. **Gerbang Verifikasi & Auto-Fix Deterministik** — Alat Node.js tanpa dependensi (`slop-audit` 25 otomatis + 42 bukti, auto-fixer aman `unprompted fix`, penyaran hex kontras otomatis WCAG 2.2 `contrast-check`, Git `pre-commit` hook, GitHub Action, dan Stdio MCP server 5-tool).
+1. **Menyatakan arah.**
+2. **Membangun berdasarkan enam kontrak eksplisit.**
+3. **Membuktikan hasil dengan pemeriksaan deterministik dan bukti.**
+4. **Melaporkan apa yang lulus, gagal, dan belum pernah diverifikasi.**
+
+Itulah Direction Protocol v4. Satu alat yang sekaligus menjadi filter, sistem desain, dan gerbang bukti.
+
+---
+
+## Protokol
+
+| Kontrak | Pemeriksaan | Yang dijaga |
+| :--- | ---: | :--- |
+| **D — Direction** | 12 | Satu palet, sistem tipografi, bahasa permukaan, citra, sistem ikon, bahasa motion, dan satu ide yang bisa dimiliki. |
+| **S — Structure** | 12 | Hierarki fokus, hero yang punya tugas, pengelompokan lewat ruang dan hairline, ritme, alignment, prioritas responsif, state lengkap. |
+| **W — Words** | 10 | Klaim konkret, bukti jujur, CTA spesifik, irama manusiawi, error dan empty state yang berguna, copy aman untuk lokalisasi. |
+| **A — Access** | 12 | Kontras, urutan keyboard, `:focus-visible`, landmark, accessible name, form, state non-warna, target sentuh, reduced motion, alternatif media. |
+| **M — Motion & Media** | 10 | Transisi eksplisit, tanpa kartu memantul, tanpa glow dekoratif, aset stabil, font terkendali, budget performa, kontrol media. |
+| **E — Evidence** | 11 | Audit run, screenshot 320/768/1440/1920, bukti kontras, bukti keyboard, bukti overflow, bukti state, console bersih, bukti CLS, integritas tautan, laporan lengkap, re-audit. |
+
+**Total 67 pemeriksaan:** `D 12 · S 12 · W 10 · A 12 · M 10 · E 11`.
+
+Protokol ini tidak meminta agent “membuatnya cantik.” Protokol meminta keputusan yang bisa diperiksa.
+
+---
+
+## Cara kerjanya
+
+### 1. Arah lebih dulu
+
+Patuhi `DESIGN.md` atau design system yang sudah ada. Pada permukaan greenfield, pilih satu archetype: `atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`, atau `glass`.
+
+Kalau arah belum ada, agent memberi label `DRAFT (NO DESIGN.MD)` dan tidak menyajikan hasilnya sebagai siap rilis.
+
+### 2. Bangun berdasarkan kontrak
+
+Skill inti dan enam subskill fokus mencakup direction, UI, copy, aksesibilitas, reflow mobile, dan kebersihan source. Semua subskill merujuk ke rule ID v4 yang sama, bukan membuat aturan lokal sendiri.
+
+### 3. Buktikan hasilnya
+
+```bash
+# Pemeriksaan deterministik: 25 otomatis + 42 bukti
+npx github:mocasus/unprompted audit ./src --strict
+
+# Auto-fix hanya yang aman
+npx github:mocasus/unprompted fix ./src --dry-run
+
+# Gagalkan CI kalau gate tidak lulus
+npx github:mocasus/unprompted audit ./src --gate
+```
+
+### 4. Tutup dengan laporan jujur
+
+```text
+UNPROMPTED DIRECTION REPORT
+- Direction : DESIGN.md | archetype:ledger | DRAFT
+- Contracts : D 12/12 · S 12/12 · W 10/10 · A 12/12 · M 10/10 · E 11/11
+- Status    : PASS 52 · N/A 15 · WAIVED 0 · FAIL 0 · UNVERIFIED 0
+- Automated : 25/25 run · 25 PASS · 0 FAIL
+- Evidence  : 42/42 verified · 42 PASS · 0 FAIL
+- N/A       : E-11 (no fix followed a first audit)
+- Waivers   : none
+- Verdict   : PASS
+```
+
+Baris terpenting adalah **Status**. Pemeriksaan otomatis bisa lulus sementara bukti masih kosong. Kalau bukti belum diverifikasi, verdict-nya `INCOMPLETE`, bukan `PASS`.
+
+---
+
+## Yang berubah di v4
+
+- **Katalog `U-xx` sudah pensiun.** v4 memakai 67 pemeriksaan yang dikelompokkan berdasarkan pertanyaan yang dijawab, bukan kategori slop.
+- **Bukti adalah kontrak kelas satu.** Pemeriksaan dibagi menjadi 25 otomatis dan 42 bukti.
+- **Status eksplisit:** `PASS`, `N/A`, `WAIVED`, `FAIL`, `UNVERIFIED`.
+- **Verdict jujur:** `PASS`, `PASS WITH WAIVERS`, `FAIL`, `INCOMPLETE`.
+- **Waiver punya bentuk:** rule, scope, alasan, dan masa berlaku. Strict mode gagal jika ada waiver.
+- **Archetype ketujuh adalah `glass`,** dengan budget blur terdokumentasi dan fallback non-blur.
+- **Nama laporan adalah `UNPROMPTED DIRECTION REPORT`.** Nama lama `UNPROMPTED DELIVERY GATE` pensiun; CLI menyimpan alias parser untuk kompatibilitas.
+
+Baca [spesifikasi v4](docs/V4.md) dan [changelog](CHANGELOG.md) lengkapnya.
 
 ---
 
 ## Sebelum dan sesudah
 
-Setiap pasang perbandingan di bawah menjalankan *prompt* yang sama persis dua kali—sekali tanpa panduan, dan sekali dengan `/unprompted` aktif. Jelajahi seluruh kondisi secara interaktif di **[Live Showcase](https://mocasus.github.io/unprompted/)**.
+Setiap pasangan menjalankan prompt yang sama dua kali: sekali tanpa arah, sekali dengan `/unprompted`. Jelajahi semua state di [Live Studio](https://mocasus.github.io/unprompted/).
 
 ### UI
 
 Dengan `unprompted-ui` + `unprompted-direction`.
 
-| **Sebelum: tanpa `/unprompted`** | **Sesudah: `/unprompted` + `DESIGN.md`** |
+| **Sebelum: tanpa arah** | **Sesudah: arah v4 + bukti** |
 |:--|:--|
-| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Sebelum: tampilan hero AI tanpa panduan dengan teks gradasi neon ungu-pink, bola cahaya blur, klaim benchmark 0.0001ms palsu, dan tiga kartu statistik identik" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="Sesudah: latar lukisan minyak pegunungan senja, tipografi display tajam, bilah perintah kaca tenang, dan subjudul faktual" width="100%"></a> |
-| Keluaran AI tanpa panduan: latar gelap bising, gradasi neon ungu-ke-pink, bola blur bercahaya, klaim terminal `0.0001ms` palsu, dan tiga kartu seragam. | *Slop* dibersihkan oleh `/unprompted`; atmosfer lukisan senja, tipografi *display* terukur, dan bilah perintah kaca tenang disuplai oleh `DESIGN.md`. |
+| <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Sebelum: hero AI tanpa panduan dengan teks gradasi ungu-pink, bola glow, benchmark karangan, dan tiga kartu statistik identik" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="Sesudah: lukisan pegunungan senja, tipografi display optis, command bar kaca yang tenang, dan subjudul jujur" width="100%"></a> |
+| Sup gelap, gradasi neon, bola glow melayang, klaim terminal karangan, dan tiga kartu statistik identik. | Arah yang dinyatakan, satu hierarki fokus, copy jujur, dan permukaan kaca terkendali dengan batas kontras nyata. |
 
-Dua kondisi parsial berikut memperlihatkan mengapa filter dan arah desain saling membutuhkan:
+Filter dan arah saling membutuhkan:
 
-| **Parsial: filter saja (tanpa `DESIGN.md` / archetype)** | **Parsial: `DESIGN.md` saja (tanpa filter)** |
+| **Parsial: filter saja** | **Parsial: arah saja** |
 |:--|:--|
-| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Parsial: filter unprompted tanpa DESIGN.md menghasilkan baseline gelap bersih bertanda DRAFT NO DESIGN.MD dengan teks jujur" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="Parsial: lukisan senja dan tipografi DESIGN.md diterapkan tanpa filter, namun masih bocor slogan Supercharge dan kotak 10,000% ROI" width="100%"></a> |
-| Semua klise, bola cahaya, dan angka palsu hilang, menyisakan baseline netral jujur (`DRAFT · NO DESIGN.MD`). | Lukisan senja dan tipografi masuk, tetapi tanpa filter AI tetap menempelkan slogan *Supercharge* dan kotak `10,000% ROI` di atasnya. |
+| <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Filter tanpa DESIGN.md: baseline gelap netral bersih bertanda DRAFT NO DESIGN.MD dengan copy jujur" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="DESIGN.md tanpa filter: arah senja tetap membocorkan superlative dan ROI karangan" width="100%"></a> |
+| Klise hilang, tetapi permukaannya masih berupa draft netral (`DRAFT — NO DESIGN.MD`). | Arah visual sudah ada, tetapi agent masih menulis slogan *Supercharge* dan `10,000% ROI` karangan. |
 
 ### Copywriting
 
-Dengan `unprompted-copywriting`. Prompt: *Tulis pengumuman rilis Discord untuk v2.1 CLI backup Postgres open-source (`pgvault`)*.
+Dengan `unprompted-copywriting`. Kontrak v4 memisahkan mekanisme dari bukti: `W-01` hype, `W-02` metrik karangan, `W-03` CTA kabur, `W-04` irama LLM.
 
-<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Sebelum: pengumuman rilis penuh sirine, roket, klise 'isn't just a minor patch', dan angka [X]% kosong; Sesudah: catatan rilis lugas pgvault 2.1 menyebutkan reuse kamus zstd pada arsip WAL dan retry S3 503 SlowDown" width="100%"></a>
+<a href="assets/compare/copywriting/before-after.webp"><img src="assets/compare/copywriting/before-after.webp" alt="Sebelum: copy hype AI dengan emoji roket dan CTA kabur; sesudah: release note konkret dengan mekanisme dan hasil terukur" width="100%"></a>
 
 ### Aksesibilitas
 
-Dengan `unprompted-a11y`. Kartu *sign-in* workspace yang diaudit terhadap kontras WCAG 2.2 AA, pemasangan `<label>` eksplisit, pesan galat teks yang jelas, dan cincin `:focus-visible`:
+Dengan `unprompted-a11y`. Solver kontras dan aturan keyboard mencakup `A-01` kontras, `A-03` fokus, `A-05` semantik tautan, `A-06` label form, dan `A-08` target sentuh.
 
-<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Sebelum: label abu pucat rendah kontras, border merah tanpa pesan teks, dan tanpa indikator fokus; Sesudah: tipografi kontras tinggi, cincin fokus konsentris 2px, pesan error password eksplisit, dan tautan bergaris bawah" width="100%"></a>
+<a href="assets/compare/a11y/before-after.webp"><img src="assets/compare/a11y/before-after.webp" alt="Sebelum: form sign-in kontras rendah dengan placeholder saja dan tanpa focus ring; sesudah: form berlabel dengan fokus terlihat dan kontras aksesibel" width="100%"></a>
 
-### Layout mobile & disiplin visualisasi data
+### Layout mobile dan disiplin data-viz
 
-Dengan `unprompted-mobile` + `S-08`. Pemantau tagihan infrastruktur bulanan (`Kestrel`) pada layar ponsel sempit:
+Dengan `unprompted-mobile` + `S-08`. Data tetap terbaca tanpa noise grafik dekoratif.
 
-<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Sebelum: judul desktop terpotong, kartu KPI warna-warni sempit, dan tabel 4 kolom meluber ke samping; Sesudah: header tagihan $14,800.00 proporsional, batang progres monokrom, daftar layanan bertumpuk rapi, dan tombol ekspor penuh 48px" width="100%"></a>
+<a href="assets/compare/mobile/before-after.webp"><img src="assets/compare/mobile/before-after.webp" alt="Sebelum: heading desktop terpotong, pil KPI warna-warni sempit, dan tabel meluber; sesudah: header spend fluid, batang monokrom, ledger bertumpuk, dan tombol ekspor selebar penuh" width="100%"></a>
 
 ### Kode sumber
 
-Dengan `unprompted-code`. Fungsi bantu *retry* unggahan segmen (`flush.ts`):
+Dengan `unprompted-code`. Komentar menjelaskan kenapa, bukan apa.
 
-<a href="assets/compare/code/before-after.webp"><img src="assets/compare/code/before-after.webp" alt="Sebelum: komentar pembatas ASCII, console.log penuh emoji, dan komentar pengulang baris kode; Sesudah: fungsi flushSegment bersih yang hanya menyisakan komentar alasan throttling S3 503 SlowDown per prefix" width="100%"></a>
-
----
-
-## Bedah X-Ray
-
-Bedah titik-demi-titik bagaimana `slop-audit` menilai layar SaaS mentah buatan LLM (`14/100 · FAIL`) dibanding layar berpanduan archetype `ledger` (`100/100 · PASS`):
-
-<a href="assets/showcase/xray-anatomy.webp">
-  <img src="assets/showcase/xray-anatomy.webp" alt="Bedah X-Ray membandingkan hasil AI mentah (14/100 FAIL) dengan aplikasi B2B treasury berpanduan archetype ledger unprompted (100/100 PASS)" width="100%" />
-</a>
+<a href="assets/compare/code/before-after.webp"><img src="assets/compare/code/before-after.webp" alt="Sebelum: komentar banner ASCII, console log emoji, dan narasi baris demi baris; sesudah: kode fokus dengan komentar hanya untuk invariant yang tidak jelas" width="100%"></a>
 
 ---
 
-## Tujuh Archetype Desain Siap Pakai
+## Tujuh archetype bawaan
 
-Belum punya `DESIGN.md` khusus? Coba langsung ketujuhnya di **[Live Interactive Studio](https://mocasus.github.io/unprompted/)**, sebutkan salah satu di prompt kamu, atau inisialisasi file `DESIGN.md` + `tokens.css` secara instan:
+Scaffold arah desain, bukan sekadar meminta suasana:
 
 ```bash
 npx github:mocasus/unprompted init-design --archetype atelier --with-tokens
-# Ekspor langsung sebagai Tailwind CSS v4 @theme atau variabel shadcn/ui:
 npx github:mocasus/unprompted init-design --archetype ledger --format tailwind
 npx github:mocasus/unprompted init-design --archetype press --format shadcn
 ```
 
-<a href="assets/showcase/multi-brand-worlds.webp">
-  <img src="assets/showcase/multi-brand-worlds.webp" alt="Tiga website beda industri yang dibangun dengan unprompted: Kaldera Roasters (toko kopi atelier), kestrel-ctl (devtools instrument), dan Meridian Review (jurnal riset press)" width="100%" />
-</a>
-
-| Archetype | Palet & Nuansa | Tipografi & Motif Struktur | Cocok Untuk |
+| Archetype | Palet & polaritas | Tipografi & motif | Cocok untuk |
 | :--- | :--- | :--- | :--- |
-| **`atelier`** | Alabaster Hangat `#F6F3EC` · Espresso `#1C1917` · Terracotta `#A83E1F` | Serif Editorial + Sans Humanis · Fotografi produk & tabel asal-usul | E-commerce, brand D2C, studio kreatif, kuliner & perhotelan |
-| **`ledger`** | Kertas Mineral `#F5F7F6` · Tinta Pinus `#0F1915` · Hutan `#14533D` | Grotesque Rapat + Mono Tabular · Header KPI & tabel transaksi hairline | Fintech, B2B SaaS, pembayaran, analitik operasional |
-| **`press`** | Krim Cetak `#FAF7F2` · Arang `#161615` · Crimson `#9F1239` | Display Serif Kontras Tinggi + Kolom 62ch · Masthead & lajur sitasi | Blog teknis, lab riset AI, dokumentasi, publikasi media |
-| **`instrument`** | Karbon Matte `#101012` · Titanium `#F4F4F5` · Amber `#F59E0B` | Sans Geometris + Monospace · Panel belah & histogram telemetri monokrom | DevTools, CLI, observabilitas, antarmuka perangkat keras |
-| **`nordic`** | Batu Kapur `#F4F5F7` · Slate `#11141A` · Kobalt `#1D4ED8` | Sans Bersih + Ruang Negatif Lega · Kanvas fokus tunggal | Aplikasi produktivitas, penjadwalan, kesehatan, kolaborasi |
-| **`brutalist`** | Kapur Tegas `#F2F2EF` · Tinta Murni `#111111` · Oranye `#C2410C` | Grotesque Tebal + Grid Ekspos `1px` · Sudut tajam `0px`, tanpa bayangan | Agensi design-engineering, arsitektur, peluncuran produk |
-| **`glass`** | Kaca Asap `#0B0F17` · Permukaan Frosted `#131926` · Langit `#7DD3FC` | Display Outfit + Sans Inter · Panel transparan dengan rim spekular 1px, maksimal 2 lapis blur | Aplikasi spasial, media kreatif, overlay AI |
+| **`atelier`** | Warm Alabaster `#F6F3EC` · Espresso `#1C1917` · Terracotta `#A83E1F` | Serif editorial + sans humanis · fotografi taktil dan baris provenance | E-commerce, D2C, studio, hospitality |
+| **`ledger`** | Mineral Paper `#F5F7F6` · Pine Ink `#0F1915` · Forest `#14533D` | Grotesque rapat + mono tabular · header KPI dan tabel settlement ber-hairline | Fintech, B2B SaaS, billing, analitik operasional |
+| **`press`** | Newsprint Cream `#FAF7F2` · Charcoal `#161615` · Crimson `#9F1239` | Serif display kontras tinggi + prosa 62ch · aturan masthead dan rail sitasi | Blog teknis, lab riset, dokumentasi, media |
+| **`instrument`** | Matte Carbon `#101012` · Titanium `#F4F4F5` · Amber `#F59E0B` | Sans geometris + monospace · panel terbelah dan bar telemetri monokrom | DevTools, CLI, observability, UI hardware |
+| **`nordic`** | Limestone `#F4F5F7` · Slate `#11141A` · Cobalt `#1D4ED8` | Sans bersih + negative space lega · satu workspace fokus | Produktivitas, penjadwalan, kesehatan, tools tim |
+| **`brutalist`** | Stark Chalk `#F2F2EF` · Pure Ink `#111111` · Orange `#C2410C` | Grotesque berat + grid 1px terbuka · radius nol, shadow nol | Design engineering, arsitektur, peluncuran |
+| **`glass`** | Smoked Glass `#0B0F17` · Frosted Surface `#131926` · Sky `#7DD3FC` | Display Outfit + Inter sans · panel transulen, rim specular 1px, maksimal 2 lapis blur | Aplikasi spasial, media kreatif, overlay AI |
+
+Ketujuhnya lulus validator kontras WCAG 2.2 yang sama. Ekspor token Tailwind v4 `@theme` dan shadcn/ui dihasilkan dari sumber yang sama.
 
 ---
 
-## Instalasi
+## Tujuh skill
 
-### Setup Wizard Interaktif atau `skills.sh` (Direkomendasikan)
+| Skill | Tanggung jawab |
+| :--- | :--- |
+| `unprompted` | 67 pemeriksaan inti, status, gerbang bukti, mode `during`/`after`, dan waiver |
+| `unprompted-direction` | Tujuh archetype, validasi `DESIGN.md`, dan ekstraksi token referensi |
+| `unprompted-ui` | Komposisi, permukaan, tipografi, motion, dan Core Web Vitals |
+| `unprompted-copywriting` | Headline berbasis mekanisme, CTA spesifik, metrik jujur, irama manusiawi |
+| `unprompted-a11y` | Solver kontras, focus ring, urutan keyboard, label form, landmark, alternatif media |
+| `unprompted-mobile` | Reflow 320px+, target sentuh 44px, adaptasi tabel ke ledger, tanpa clip horizontal |
+| `unprompted-code` | Kebersihan komentar dan AI tell di level source |
+
+### Mode
+
+- **`during`**: Memandu pekerjaan saat dibangun dan menutup turn substantif dengan Direction Report.
+- **`after`**: Mengaudit kode yang ada lebih dulu (`[D-xx] file:line`), menunggu persetujuan, lalu menerapkan perbaikan.
+- **`ask`**: Bertanya sekali di awal sesi.
 
 ```bash
-npx github:mocasus/unprompted
-
-# Atau melalui direktori terbuka skills.sh:
-npx skills add mocasus/unprompted
+npx github:mocasus/unprompted --mode during
 ```
 
-### Pintu Native Plugin & Extension per Agent
-
-| Lingkungan Agent | Perintah Instalasi Native |
-| :--- | :--- |
-| **Google Antigravity** | `agy plugin install https://github.com/mocasus/unprompted` |
-| **Gemini CLI** | `gemini extensions install https://github.com/mocasus/unprompted` |
-| **Claude Code** | `/plugin marketplace add https://github.com/mocasus/unprompted` lalu `/plugin install unprompted@unprompted` |
-| **OpenAI Codex** | `codex plugin marketplace add mocasus/unprompted && codex plugin add unprompted@unprompted` |
-| **Cursor** | `agent plugin marketplace add https://github.com/mocasus/unprompted` |
-| **Hermes Agent** | `npx github:mocasus/unprompted --global --agents hermes` |
-| **OpenClaw** | `npx github:mocasus/unprompted --global --agents openclaw` |
-| **Cline CLI** | `cline plugin install https://github.com/mocasus/unprompted.git` |
-| **Kimi / Oh My Pi** | `/plugins install https://github.com/mocasus/unprompted` · `omp plugin marketplace add mocasus/unprompted` |
-| **Qoder / Qwen / Copilot / Windsurf / Kiro / Trae** | `npx github:mocasus/unprompted --target . --agents qoder,qwen,copilot,windsurf,kiro,trae` |
-| **File Tunggal Web Chat** | `curl -fsSL -o unprompted.md https://raw.githubusercontent.com/mocasus/unprompted/main/unprompted.md` |
-
 ---
 
-## CLI, GitHub Action & MCP Gates
+## CLI, CI, dan MCP
+
+Semua verifier berjalan offline di Node.js `>= 20` tanpa dependensi npm.
 
 ```bash
-# 1. 25 otomatis + 42 bukti pemeriksaan Direction Protocol + Deterministic Auto-Fixer:
+# Audit arah, gerbang bukti, dan perbaikan aman
 npx github:mocasus/unprompted audit ./src --strict
-npx github:mocasus/unprompted fix ./src --dry-run
-npx github:mocasus/unprompted fix ./src
 npx github:mocasus/unprompted audit ./src --gate
+npx github:mocasus/unprompted fix ./src --dry-run
 
-# 2. Scaffolder Archetype (CSS / Tailwind v4 / shadcn), Validator & Ekstraktor:
+# Scaffold, validasi, dan ekstraksi archetype
 npx github:mocasus/unprompted init-design --archetype ledger --format shadcn
 npx github:mocasus/unprompted validate-design ./DESIGN.md
-npx github:mocasus/unprompted extract-design ./referensi.html
+npx github:mocasus/unprompted extract-design ./reference.html
 
-# 3. Kalkulator Kontras WCAG 2.2 + Penyaran Warna Hex Aksesibel Otomatis:
+# Kontras WCAG 2.2 dan solver hex aksesibel
 npx github:mocasus/unprompted contrast --fg "#8e96a4" --bg "#f6f3ec"
 
-# 4. Pasang Git Pre-Commit Gate, Update & Cek Kesehatan Workspace:
+# Git hook, self-update, diagnostik
 npx github:mocasus/unprompted init-hook
 npx github:mocasus/unprompted --update
 npx github:mocasus/unprompted doctor
 ```
+
+### GitHub Action
 
 ```yaml
 - uses: mocasus/unprompted@v4.0.0
@@ -180,6 +244,8 @@ npx github:mocasus/unprompted doctor
     path: ./src
     strict: "true"
 ```
+
+### MCP server
 
 ```json
 {
@@ -192,18 +258,65 @@ npx github:mocasus/unprompted doctor
 }
 ```
 
+Lima tool MCP: `unprompted_audit`, `unprompted_contrast`, `unprompted_validate_design`, `unprompted_init_design`, dan `unprompted_extract_design`.
+
 ---
 
-## Karya sebelumnya & kredit
+## Instalasi
 
-[anti-slop](https://github.com/miqdadbadjuber/anti-slop) karya [@miqdadbadjuber](https://github.com/miqdadbadjuber) lebih dulu ada. Framing anti-slop, arah filter + `DESIGN.md`, dan sebagian arsitektur informasi di sini terinspirasi oleh karya tersebut. Implementasi, archetype, MCP server, dan exporter di repo ini adalah karya original; kredit untuk framing dan arah tersebut milik Miqdad.
+`unprompted` tersedia lewat direktori skill standar, marketplace plugin native, GitHub Actions, dan registry MCP. Instruksi update dan uninstall lengkap ada di [GUIDE.md](GUIDE.md).
 
-Kalau ada bagian lain yang perlu diatribusikan, buka issue atau komentar dan akan saya perbaiki.
+### Installer interaktif atau `skills.sh`
 
-## Star History
+Mendeteksi agent di 19 environment, menanyakan instalasi per-project atau global, memungkinkan pemilihan ketujuh skill atau subset, dan menyimpan mode sesi:
+
+```bash
+npx github:mocasus/unprompted
+
+# Atau lewat direktori skills.sh:
+npx skills add mocasus/unprompted
+```
+
+### Plugin dan extension native
+
+| Agent / platform | Perintah install native |
+| :--- | :--- |
+| **Google Antigravity** | `agy plugin install https://github.com/mocasus/unprompted` |
+| **Gemini CLI** | `gemini extensions install https://github.com/mocasus/unprompted` |
+| **Claude Code** | `/plugin marketplace add https://github.com/mocasus/unprompted` lalu `/plugin install unprompted@unprompted` |
+| **OpenAI Codex** | `codex plugin marketplace add mocasus/unprompted && codex plugin add unprompted@unprompted` |
+| **Cursor** | `agent plugin marketplace add https://github.com/mocasus/unprompted` |
+| **Hermes Agent** | `npx github:mocasus/unprompted --global --agents hermes` |
+| **OpenClaw** | `npx github:mocasus/unprompted --global --agents openclaw` |
+| **Cline CLI** | `cline plugin install https://github.com/mocasus/unprompted.git` |
+| **Kimi / Oh My Pi** | `/plugins install https://github.com/mocasus/unprompted` · `omp plugin marketplace add mocasus/unprompted` |
+| **Qoder / Qwen / Copilot / Windsurf / Kiro / Trae** | `npx github:mocasus/unprompted --target . --agents qoder,qwen,copilot,windsurf,kiro,trae` |
+| **File web-chat tunggal** | `curl -fsSL -o unprompted.md https://raw.githubusercontent.com/mocasus/unprompted/main/unprompted.md` |
+
+---
+
+## Bukti di atas klaim
+
+Audit hijau bukan berarti antarmuka sudah selesai. Laporan memisahkan:
+
+- **Pemeriksaan otomatis** yang bisa dijalankan CLI sekarang.
+- **Pemeriksaan bukti** yang membutuhkan screenshot, bukti kontras, bukti keyboard, bukti overflow, output console, atau re-audit.
+- **Waiver** yang mencatat pengecualian yang diketahui, bukan melewatinya diam-diam.
+
+Kalau sebuah aturan belum diverifikasi, laporan menulis `UNVERIFIED`. Kalau bukti belum lengkap, verdict-nya `INCOMPLETE`. Protokol ini lebih memilih jujur daripada mencetak baris hijau yang nyaman.
+
+---
+
+## Prior art dan kredit
+
+[anti-slop](https://github.com/miqdadbadjuber/anti-slop) oleh [@miqdadbadjuber](https://github.com/miqdadbadjuber) muncul lebih dulu. Framing anti-slop, arah filter + `DESIGN.md`, dan sebagian information architecture di sini terinspirasi dari karya tersebut. Implementasi, archetype, MCP server, dan eksportir di repo ini orisinal; kredit untuk framing menjadi milik Miqdad.
+
+Kalau ada bagian lain yang perlu diatribusikan, buka issue atau komentar dan akan diperbaiki.
+
+## Star history
 
 [![Star History Chart](https://api.star-history.com/svg?repos=mocasus/unprompted&type=Date)](https://star-history.com/#mocasus/unprompted&Date)
 
-## Kontribusi & Lisensi
+## Kontribusi dan lisensi
 
-Buka [issue](https://github.com/mocasus/unprompted/issues) atau baca [CONTRIBUTING.md](CONTRIBUTING.md), [GUIDE.md](GUIDE.md), dan [ROADMAP.md](ROADMAP.md). Lisensi **[MIT](LICENSE)** © [mocasus](https://github.com/mocasus).
+Buka [issue](https://github.com/mocasus/unprompted/issues) atau lihat [CONTRIBUTING.md](CONTRIBUTING.md), [ROADMAP.md](ROADMAP.md), dan [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Dilindungi **[MIT](LICENSE)** oleh [mocasus](https://github.com/mocasus).
