@@ -309,7 +309,11 @@ Kalau sebuah aturan belum diverifikasi, laporan menulis `UNVERIFIED`. Kalau bukt
 
 ## Prior art dan kredit
 
-[anti-slop](https://github.com/miqdadbadjuber/anti-slop) oleh [@miqdadbadjuber](https://github.com/miqdadbadjuber) muncul lebih dulu. Framing anti-slop, arah filter + `DESIGN.md`, dan sebagian information architecture di sini terinspirasi dari karya tersebut. Implementasi, archetype, MCP server, dan eksportir di repo ini orisinal; kredit untuk framing menjadi milik Miqdad.
+[anti-slop](https://github.com/miqdadbadjuber/anti-slop) oleh [@miqdadbadjuber](https://github.com/miqdadbadjuber) muncul lebih dulu. Framing anti-slop, arah filter + `DESIGN.md` awal, dan sebagian information architecture awal menginspirasi proyek ini. Karya awal itu milik Miqdad.
+
+Direction Protocol v4 dan implementasi saat ini adalah rombak besar yang dirawat oleh [mocasus](https://github.com/mocasus). Model enam kontrak, 67 pemeriksaan, gerbang bukti, tujuh archetype, audit engine, CLI, MCP server, eksportir, dan dokumentasi saat ini orisinal untuk repo ini.
+
+Proyek ini juga dibangun di atas standar dan alat terbuka: [Agent Skills](https://agentskills.io), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Tailwind CSS](https://tailwindcss.com/), dan [shadcn/ui](https://ui.shadcn.com/). Lisensi dan merek masing-masing tetap milik pemiliknya.
 
 Kalau ada bagian lain yang perlu diatribusikan, buka issue atau komentar dan akan diperbaiki.
 

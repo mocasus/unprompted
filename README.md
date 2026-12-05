@@ -309,7 +309,11 @@ If a rule was not verified, the report says `UNVERIFIED`. If evidence is missing
 
 ## Prior art and credits
 
-[anti-slop](https://github.com/miqdadbadjuber/anti-slop) by [@miqdadbadjuber](https://github.com/miqdadbadjuber) came first. Its anti-slop framing, the filter + `DESIGN.md` direction, and parts of the information architecture here were inspired by that work. The implementation, archetypes, MCP server, and exporters in this repo are original; the credit for the framing belongs to Miqdad.
+[anti-slop](https://github.com/miqdadbadjuber/anti-slop) by [@miqdadbadjuber](https://github.com/miqdadbadjuber) came first. Its anti-slop framing, the original filter + `DESIGN.md` direction, and parts of the early information architecture inspired this project. That prior work belongs to Miqdad.
+
+The v4 Direction Protocol and the current implementation are a substantial rewrite maintained by [mocasus](https://github.com/mocasus). The six-contract model, 67 checks, evidence gate, seven archetypes, audit engine, CLI, MCP server, exporters, and current documentation are original to this repository.
+
+The work also builds on open standards and tools: [Agent Skills](https://agentskills.io), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Tailwind CSS](https://tailwindcss.com/), and [shadcn/ui](https://ui.shadcn.com/). Their licenses and trademarks remain their own.
 
 If any other part needs attribution, open an issue or comment and it will be corrected.
 
