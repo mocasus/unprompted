@@ -17,6 +17,10 @@
 - `node test/run-tests.mjs`: 18/18 tests pass.
 - Both READMEs render 15/15 marks at 20×20 on GitHub.
 
+### Published
+
+- `unprompted-ai@4.3.2` is live on npm (`latest`); the tarball serves 55 files at 116 kB.
+
 ## 4.3.1 — 2026-12-05
 
 ### Fixed
