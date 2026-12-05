@@ -70,7 +70,7 @@ If no direction exists, the agent labels the output `DRAFT (NO DESIGN.MD)` and d
 
 ### 2. Build against the contracts
 
-The core skill and six focused subskills cover direction, UI, copy, accessibility, mobile reflow, and source hygiene. Each subskill cites the same v4 rule IDs instead of inventing local rules.
+The core skill and seven focused subskills cover direction, UI, copy, accessibility, mobile reflow, source hygiene, and Telegram bots. Each subskill cites the same v4 rule IDs instead of inventing local rules.
 
 ### 3. Prove the result
 
@@ -125,15 +125,15 @@ Every pair runs the same prompt twice: once without direction, once with `/unpro
 
 With `unprompted-ui` + `unprompted-direction`.
 
-| **Before: no direction** | **After: v4 direction + evidence** |
-|:--|:--|
+| Before: no direction | After: v4 direction + evidence |
+| :--- | :--- |
 | <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Before: unguided AI hero with purple-to-pink gradient text, glowing orbs, invented benchmarks, and three identical stat cards" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="After: twilight mountain painting, optical display type, calm frosted command bar, and honest subtitle" width="100%"></a> |
 | Dark slate soup, neon gradients, floating glow blobs, invented terminal claims, and three identical stat cards. | A declared direction, a single focal hierarchy, honest copy, and a restrained glass surface with a real contrast floor. |
 
 Filtering and direction each need the other:
 
-| **Partial: filter only** | **Partial: direction only** |
-|:--|:--|
+| Partial: filter only | Partial: direction only |
+| :--- | :--- |
 | <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Filter without DESIGN.md: clean neutral dark baseline marked DRAFT NO DESIGN.MD with honest copy" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="DESIGN.md without filter: twilight art direction still leaking superlatives and invented ROI" width="100%"></a> |
 | Clichés removed, but the surface is still a neutral draft (`DRAFT — NO DESIGN.MD`). | Art direction is present, but the agent still writes *Supercharge* slogans and an invented `10,000% ROI`. |
 
@@ -265,7 +265,7 @@ npx github:mocasus/unprompted doctor
 }
 ```
 
-The five MCP tools are `unprompted_audit`, `unprompted_contrast`, `unprompted_validate_design`, `unprompted_init_design`, and `unprompted_extract_design`.
+The six MCP tools are `unprompted_audit`, `unprompted_contrast`, `unprompted_validate_design`, `unprompted_init_design`, `unprompted_fix`, and `unprompted_telegram`.
 
 ---
 
@@ -280,7 +280,8 @@ npm install -g unprompted-ai
 unprompted --version
 ```
 
-Published as `unprompted-ai` with the same CLI, skills, and MCP server as the GitHub runner.
+> [!NOTE]
+> The npm package ships the same CLI, skills, and MCP server as the GitHub runner.
 
 ### Interactive installer or `skills.sh`
 
@@ -319,7 +320,8 @@ A green audit is not the same thing as a finished interface. The report separate
 - **Evidence checks** that require screenshots, contrast proof, keyboard proof, overflow proof, console output, or a re-audit.
 - **Waivers** that explicitly record a known exception instead of silently skipping it.
 
-If a rule was not verified, the report says `UNVERIFIED`. If evidence is missing, the verdict is `INCOMPLETE`. The protocol would rather tell the truth than print a comfortable green line.
+> [!IMPORTANT]
+> If a rule was not verified, the report says `UNVERIFIED`. If evidence is missing, the verdict is `INCOMPLETE`. The protocol would rather tell the truth than print a comfortable green line.
 
 ---
 
@@ -333,9 +335,8 @@ Both rest on open standards and tools: [Agent Skills](https://agentskills.io), [
 
 References:
 
-- anti-slop — https://github.com/miqdadbadjuber/anti-slop
-- Original author — https://github.com/miqdadbadjuber
-- This project — https://github.com/mocasus/unprompted
+- [anti-slop reference](https://github.com/miqdadbadjuber/anti-slop)
+- [this project](https://github.com/mocasus/unprompted)
 
 Spotted something that needs attribution? Open an issue.
 

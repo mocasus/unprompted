@@ -70,7 +70,7 @@ Kalau arah belum ada, agent memberi label `DRAFT (NO DESIGN.MD)` dan tidak menya
 
 ### 2. Bangun berdasarkan kontrak
 
-Skill inti dan enam subskill fokus mencakup direction, UI, copy, aksesibilitas, reflow mobile, dan kebersihan source. Semua subskill merujuk ke rule ID v4 yang sama, bukan membuat aturan lokal sendiri.
+Skill inti dan tujuh subskill fokus mencakup direction, UI, copy, aksesibilitas, reflow mobile, kebersihan source, dan bot Telegram. Semua subskill merujuk ke rule ID v4 yang sama, bukan membuat aturan lokal sendiri.
 
 ### 3. Buktikan hasilnya
 
@@ -125,15 +125,15 @@ Setiap pasangan menjalankan prompt yang sama dua kali: sekali tanpa arah, sekali
 
 Dengan `unprompted-ui` + `unprompted-direction`.
 
-| **Sebelum: tanpa arah** | **Sesudah: arah v4 + bukti** |
-|:--|:--|
+| Sebelum: tanpa arah | Sesudah: arah v4 + bukti |
+| :--- | :--- |
 | <a href="assets/compare/ui/without.webp"><img src="assets/compare/ui/without.webp" alt="Sebelum: hero AI tanpa panduan dengan teks gradasi ungu-pink, bola glow, benchmark karangan, dan tiga kartu statistik identik" width="100%"></a> | <a href="assets/compare/ui/with-all.webp"><img src="assets/compare/ui/with-all.webp" alt="Sesudah: lukisan pegunungan senja, tipografi display optis, command bar kaca yang tenang, dan subjudul jujur" width="100%"></a> |
 | Sup gelap, gradasi neon, bola glow melayang, klaim terminal karangan, dan tiga kartu statistik identik. | Arah yang dinyatakan, satu hierarki fokus, copy jujur, dan permukaan kaca terkendali dengan batas kontras nyata. |
 
 Filter dan arah saling membutuhkan:
 
-| **Parsial: filter saja** | **Parsial: arah saja** |
-|:--|:--|
+| Parsial: filter saja | Parsial: arah saja |
+| :--- | :--- |
 | <a href="assets/compare/ui/filter-only.webp"><img src="assets/compare/ui/filter-only.webp" alt="Filter tanpa DESIGN.md: baseline gelap netral bersih bertanda DRAFT NO DESIGN.MD dengan copy jujur" width="100%"></a> | <a href="assets/compare/ui/direction-only.webp"><img src="assets/compare/ui/direction-only.webp" alt="DESIGN.md tanpa filter: arah senja tetap membocorkan superlative dan ROI karangan" width="100%"></a> |
 | Klise hilang, tetapi permukaannya masih berupa draft netral (`DRAFT — NO DESIGN.MD`). | Arah visual sudah ada, tetapi agent masih menulis slogan *Supercharge* dan `10,000% ROI` karangan. |
 
@@ -265,7 +265,7 @@ npx github:mocasus/unprompted doctor
 }
 ```
 
-Lima tool MCP: `unprompted_audit`, `unprompted_contrast`, `unprompted_validate_design`, `unprompted_init_design`, dan `unprompted_extract_design`.
+Enam tool MCP: `unprompted_audit`, `unprompted_contrast`, `unprompted_validate_design`, `unprompted_init_design`, `unprompted_fix`, dan `unprompted_telegram`.
 
 ---
 
@@ -280,7 +280,8 @@ npm install -g unprompted-ai
 unprompted --version
 ```
 
-Terbit sebagai `unprompted-ai` dengan CLI, skill, dan MCP server yang sama seperti runner GitHub.
+> [!NOTE]
+> Paket npm membawa CLI, skill, dan MCP server yang sama seperti runner GitHub.
 
 ### Installer interaktif atau `skills.sh`
 
@@ -319,7 +320,8 @@ Audit hijau bukan berarti antarmuka sudah selesai. Laporan memisahkan:
 - **Pemeriksaan bukti** yang membutuhkan screenshot, bukti kontras, bukti keyboard, bukti overflow, output console, atau re-audit.
 - **Waiver** yang mencatat pengecualian yang diketahui, bukan melewatinya diam-diam.
 
-Kalau sebuah aturan belum diverifikasi, laporan menulis `UNVERIFIED`. Kalau bukti belum lengkap, verdict-nya `INCOMPLETE`. Protokol ini lebih memilih jujur daripada mencetak baris hijau yang nyaman.
+> [!IMPORTANT]
+> Kalau sebuah aturan belum diverifikasi, laporan menulis `UNVERIFIED`. Kalau bukti belum lengkap, verdict-nya `INCOMPLETE`. Protokol ini lebih memilih jujur daripada mencetak baris hijau yang nyaman.
 
 ---
 
@@ -333,9 +335,8 @@ Keduanya berdiri di atas standar dan alat terbuka: [Agent Skills](https://agents
 
 Referensi:
 
-- anti-slop — https://github.com/miqdadbadjuber/anti-slop
-- Penulis asli — https://github.com/miqdadbadjuber
-- Proyek ini — https://github.com/mocasus/unprompted
+- [referensi anti-slop](https://github.com/miqdadbadjuber/anti-slop)
+- [proyek ini](https://github.com/mocasus/unprompted)
 
 Ada yang belum diatribusikan? Buka issue.
 
