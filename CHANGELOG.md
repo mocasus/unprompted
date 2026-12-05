@@ -1,5 +1,26 @@
 # Changelog
 
+## 4.1.0 — 2026-12-05
+
+### Added
+
+- Eighth skill `unprompted-telegram`: the `BOT.md` direction protocol plus six reference cards covering inline keyboard budgets, Rich Messages 10.3, Mini App verification, Stars payments, and bot anti-patterns.
+- A 20-rule Telegram auditor (`TG-01` to `TG-20`) with a deterministic Bot Score, `--json`, and `--strict`.
+- `unprompted telegram` CLI subcommand and `unprompted_telegram` MCP tool.
+- `telegram --validate BOT.md` spec gate and `telegram --init` skeleton generation.
+- Docs skill card, workspace entry, and a generated Telegram surface illustration.
+
+### Changed
+
+- Package and all 22 manifests are bumped to 4.1.0.
+- Brand assets ship as transparent PNGs: `logo.png` for light surfaces and `logo-inverse.png` for dark ones.
+- Telegram rules stay outside the `D/S/W/A/M/E` contracts, so the 67-check totals and waivers are unchanged.
+
+### Verification
+
+- `node test/run-tests.mjs`: 17/17 tests pass.
+- Slop fixtures trip 20/20 TG rules; the clean fixture scores 100/100.
+
 ## 4.0.0 — 2026-12-04
 
 ### Added

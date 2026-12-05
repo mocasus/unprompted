@@ -1,6 +1,6 @@
 ---
 name: unprompted-direction
-version: 4.0.0
+version: 4.1.0
 license: MIT
 description: >-
   Create, extract, or validate a project's DESIGN.md specification and semantic

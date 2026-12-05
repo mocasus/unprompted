@@ -1,6 +1,6 @@
 {
   "name": "unprompted",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Anti-Slop Rules, DESIGN.md Direction, CLI Gates & MCP Server for AI Coding Agents.",
   "contextFileName": "AGENTS.md",
   "mcpServers": {

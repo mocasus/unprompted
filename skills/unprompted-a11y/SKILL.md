@@ -1,6 +1,6 @@
 ---
 name: unprompted-a11y
-version: 4.0.0
+version: 4.1.0
 license: MIT
 description: >-
   WCAG 2.2 contrast verification, keyboard navigation, focus-visible rings,

@@ -1,6 +1,6 @@
 ---
 name: unprompted-telegram
-version: 4.0.0
+version: 4.1.0
 license: MIT
 description: >-
   Design and audit Telegram bots and Mini Apps: BOT.md specs, inline keyboard

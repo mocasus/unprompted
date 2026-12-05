@@ -1,6 +1,6 @@
 {
   "name": "unprompted-ai",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "67-check Direction Protocol for AI coding agents: 7 WCAG-verified archetypes, Tailwind v4 & shadcn exporters, 25 automated + 42 evidence checks, CLI gate + auto-fixer, a 6-tool MCP server, and 20 Telegram bot checks.",
   "type": "module",
   "license": "MIT",

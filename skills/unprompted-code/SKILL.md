@@ -1,6 +1,6 @@
 ---
 name: unprompted-code
-version: 4.0.0
+version: 4.1.0
 license: MIT
 description: >-
   Remove AI-shaped code tells: ASCII banner comments, line-by-line narration
