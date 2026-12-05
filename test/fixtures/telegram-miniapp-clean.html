@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Checkout</title>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #ffffff);
+      --text: var(--tg-theme-text-color, #111113);
+    }
+    body {
+      background: var(--tg-theme-bg-color);
+      color: var(--tg-theme-text-color);
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body>
+  <main></main>
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    tg.onEvent("themeChanged", () => {
+      document.documentElement.dataset.theme = "updated";
+    });
+  </script>
+</body>
+</html>

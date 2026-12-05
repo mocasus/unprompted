@@ -9,7 +9,7 @@
       "name": "unprompted",
       "source": "./",
       "version": "4.0.0",
-      "description": "Stops generic AI slop across UI, copywriting, accessibility, mobile layout, and code. Loads as seven modular skills."
+      "description": "Stops generic AI slop across UI, copywriting, accessibility, mobile layout, and code. Loads as eight modular skills."
     }
   ]
 }

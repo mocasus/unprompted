@@ -26,6 +26,7 @@ import { runAuditCli, runFixCli } from "../skills/unprompted/scripts/slop-audit.
 import { auditCssTokens, evaluatePair } from "../skills/unprompted-a11y/scripts/contrast-check.mjs";
 import { runDesignSpecCli, validateDesignMd } from "../skills/unprompted-direction/scripts/design-spec.mjs";
 import { startMcpStdioServer } from "../mcp/server.mjs";
+import { runTelegramCli } from "../skills/unprompted-telegram/scripts/telegram-audit.mjs";
 
 export const CLI_VERSION = JSON.parse(
   fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf8")
@@ -49,9 +50,10 @@ function printHelp() {
     validate-design [path]         Validate DESIGN.md sections & WCAG 2.2 contrast
     extract-design <file-or-url>   Extract measured DESIGN.md from HTML/CSS or live URL
     contrast --fg <hex> --bg <hex> Check WCAG 2.2 contrast & solve nearest accessible hex
+    telegram [paths...] [--strict]  Audit Telegram bots & Mini Apps against 20 TG checks
     init-hook [--target <dir>]     Install Git pre-commit hook to block AI slop before commit
     doctor                         Inspect installed agents, session mode & workspace health
-    mcp                            Start zero-dependency 5-tool Stdio MCP server
+    mcp                            Start zero-dependency 6-tool Stdio MCP server
 
   Install / Manage Flags:
     --global                       Install under home directory (~/.agents, ~/.hermes, ~/.openclaw, etc.)
@@ -112,7 +114,7 @@ async function runInteractiveWizard() {
     const globalMode = scopeAns !== "1";
 
     const skillAns = (await rl.question(
-      "  2. Which skills? [1 = All 7 skills (recommended), 2 = Core + UI + Direction only, or comma list] (default: 1): "
+      "  2. Which skills? [1 = All 8 skills (recommended), 2 = Core + UI + Direction only, or comma list] (default: 1): "
     )).trim();
 
     let skills = ALL_SKILLS;
@@ -260,6 +262,11 @@ fi
 
   if (sub === "mcp") {
     startMcpStdioServer();
+    return;
+  }
+
+  if (sub === "telegram") {
+    process.exitCode = runTelegramCli(args.slice(1));
     return;
   }
 

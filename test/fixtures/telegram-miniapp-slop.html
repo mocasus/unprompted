@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Checkout</title>
+  <style>
+    body { background: #ffffff; color: #111111; }
+    .total { color: #ff0000; }
+  </style>
+</head>
+<body>
+  <main id="app"></main>
+  <script>
+    const tg = window.Telegram.WebApp;
+    const params = new URLSearchParams(tg.initData);
+    fetch("/api/session", { method: "POST", body: tg.initData });
+    tg.MainButton.setText("Pay");
+    tg.MainButton.show();
+    console.log(params.get("auth_date"));
+  </script>
+</body>
+</html>

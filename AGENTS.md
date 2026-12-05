@@ -66,3 +66,4 @@ Load the focused skill when the task matches:
 - `unprompted-a11y` — contrast, keyboard, focus, forms, landmarks, media, tables, zoom.
 - `unprompted-mobile` — responsive reflow, touch targets, data density.
 - `unprompted-code` — comment hygiene and source tells.
+- `unprompted-telegram` — `BOT.md` specs, inline keyboard budgets, Rich Messages, Mini Apps, Stars, 20 TG checks.

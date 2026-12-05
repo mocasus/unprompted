@@ -187,7 +187,7 @@ All seven pass the same WCAG 2.2 contrast validator. Tailwind v4 `@theme` and sh
 
 ---
 
-## Seven skills
+## Eight skills
 
 | Skill | Responsibility |
 | :--- | :--- |
@@ -198,6 +198,7 @@ All seven pass the same WCAG 2.2 contrast validator. Tailwind v4 `@theme` and sh
 | `unprompted-a11y` | Contrast solver, focus rings, keyboard order, form labels, landmarks, media alternatives |
 | `unprompted-mobile` | 320px+ reflow, 44px touch targets, table-to-ledger adaptation, zero horizontal clip |
 | `unprompted-code` | Comment hygiene and source-level AI tells |
+| `unprompted-telegram` | `BOT.md` specs, inline keyboard budgets, Rich Messages, Mini Apps, Stars, 20 TG checks |
 
 ### Modes
 
@@ -228,6 +229,10 @@ npx github:mocasus/unprompted extract-design ./reference.html
 
 # WCAG 2.2 contrast and accessible hex solver
 npx github:mocasus/unprompted contrast --fg "#8e96a4" --bg "#f6f3ec"
+
+# Telegram bot and Mini App audit (20 TG rules)
+npx github:mocasus/unprompted telegram ./bot --strict
+npx github:mocasus/unprompted telegram --init BOT.md
 
 # Git hook, self-update, diagnostics
 npx github:mocasus/unprompted init-hook
@@ -267,7 +272,7 @@ The five MCP tools are `unprompted_audit`, `unprompted_contrast`, `unprompted_va
 
 ### Interactive installer or `skills.sh`
 
-Auto-detects installed agents across 19 environments, asks whether to install per-project or globally, lets you pick all seven skills or a subset, and saves your session mode:
+Auto-detects installed agents across 19 environments, asks whether to install per-project or globally, lets you pick all eight skills or a subset, and saves your session mode:
 
 ```bash
 npx github:mocasus/unprompted

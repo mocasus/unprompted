@@ -22,7 +22,8 @@ export const ALL_SKILLS = [
   "unprompted-copywriting",
   "unprompted-a11y",
   "unprompted-mobile",
-  "unprompted-code"
+  "unprompted-code",
+  "unprompted-telegram"
 ];
 
 export const SUPPORTED_AGENTS = [

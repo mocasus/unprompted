@@ -268,4 +268,5 @@ Load the focused skill when the task matches; it extends the v4 IDs and never co
 - `unprompted-copywriting` — headlines, microcopy, errors, empty states (W-01…W-10, S-12).
 - `unprompted-a11y` — contrast, keyboard, focus, forms, landmarks, media, tables, zoom (A-01…A-12, E-03…E-05).
 - `unprompted-mobile` — responsive reflow, touch targets, data density (S-09, S-10, A-08, A-12).
-- `unprompted-code` — comment hygiene and source tells (W-04, W-06).
+- `unprompted-code` - comment hygiene and source tells (W-04, W-06).
+- `unprompted-telegram` — bots and Mini Apps: `BOT.md`, keyboards, Rich Messages, Stars (TG-01-TG-20).

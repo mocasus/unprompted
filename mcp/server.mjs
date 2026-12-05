@@ -25,6 +25,7 @@ import {
   renderTokensCssFromPreset,
   validateDesignMd
 } from "../skills/unprompted-direction/scripts/design-spec.mjs";
+import { auditTelegram } from "../skills/unprompted-telegram/scripts/telegram-audit.mjs";
 
 const __mcpFilename = fileURLToPath(import.meta.url);
 const __mcpRepoRoot = path.resolve(path.dirname(__mcpFilename), "..");
@@ -137,6 +138,29 @@ export const MCP_TOOLS = [
         }
       }
     }
+  },
+  {
+    name: "unprompted_telegram",
+    description:
+      "Audit Telegram bot and Mini App sources against 20 deterministic TG rules: callback_data budget, answerCallbackQuery, keyboard density, token leakage, webhook secret, initData HMAC, MainButton guards, Stars pre-checkout and idempotency, rich message fallback and throttling, safe areas.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        paths: {
+          type: "array",
+          items: { type: "string" },
+          description: "File or directory paths on disk to audit."
+        },
+        code: {
+          type: "string",
+          description: "Optional inline bot or Mini App source to audit without touching disk."
+        },
+        filename: {
+          type: "string",
+          description: "Virtual filename when auditing inline `code` (e.g. 'bot.ts')."
+        }
+      }
+    }
   }
 ];
 
@@ -231,6 +255,16 @@ export function handleToolCall(name, args = {}) {
     const summary = runFix(targets, { dryRun: Boolean(args.dryRun) });
     return {
       content: [{ type: "text", text: JSON.stringify(summary, null, 2) }]
+    };
+  }
+
+  if (name === "unprompted_telegram") {
+    const report =
+      typeof args.code === "string"
+        ? auditTelegram({ sources: [{ rel: args.filename || "bot.ts", text: args.code }] })
+        : auditTelegram({ targets: Array.isArray(args.paths) && args.paths.length > 0 ? args.paths : ["."] });
+    return {
+      content: [{ type: "text", text: JSON.stringify(report, null, 2) }]
     };
   }
 

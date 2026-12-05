@@ -1,7 +1,7 @@
 {
   "name": "unprompted",
   "version": "4.0.0",
-  "description": "Unprompted: Anti-Slop Rules, DESIGN.md Direction & Automated Verification for AI Coding Agents. Loads as seven modular skills.",
+  "description": "Unprompted: Anti-Slop Rules, DESIGN.md Direction & Automated Verification for AI Coding Agents. Loads as eight modular skills.",
   "author": {
     "name": "mocasus"
   },
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "unprompted",
     "shortDescription": "Anti-Slop Rules & DESIGN.md Direction for AI Agents.",
-    "longDescription": "Stops generic AI slop across UI, copywriting, accessibility, mobile reflow, and code. Ships seven modular skills plus zero-dependency CLI audit and contrast gates.",
+    "longDescription": "Stops generic AI slop across UI, copywriting, accessibility, mobile reflow, and code. Ships eight modular skills plus zero-dependency CLI audit and contrast gates.",
     "developerName": "mocasus",
     "category": "Productivity",
     "brandColor": "#181614",

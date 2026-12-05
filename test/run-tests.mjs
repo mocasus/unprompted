@@ -16,6 +16,11 @@ import {
   validateDesignMd
 } from "../skills/unprompted-direction/scripts/design-spec.mjs";
 import { MCP_TOOLS, processJsonRpcMessage } from "../mcp/server.mjs";
+import {
+  TELEGRAM_RULES,
+  auditTelegram,
+  runTelegramCli
+} from "../skills/unprompted-telegram/scripts/telegram-audit.mjs";
 import { CLI_VERSION, runDoctor } from "../cli/index.mjs";
 import { syncAllVersions } from "../scripts/sync-versions.mjs";
 import {
@@ -52,8 +57,8 @@ test("All 21 plugin, skill, and registry manifests are locked in sync with packa
   assert.deepEqual(drifted, [], `Version drift found: ${drifted.join(", ")}`);
 });
 
-test("All 7 modular skills contain valid agentskills.io frontmatter and standalone unprompted.md is synced", () => {
-  assert.equal(ALL_SKILLS.length, 7);
+test("All 8 modular skills contain valid agentskills.io frontmatter and standalone unprompted.md is synced", () => {
+  assert.equal(ALL_SKILLS.length, 8);
   for (const skill of ALL_SKILLS) {
     const skillPath = path.join(REPO_ROOT, "skills", skill, "SKILL.md");
     assert.ok(fs.existsSync(skillPath), `Missing ${skillPath}`);
@@ -310,8 +315,8 @@ test("Per-element JSX <Sparkles /> and mixed labeled/unlabeled <input> detection
   assert.equal(labelHits[0].line, 10);
 });
 
-test("Zero-dependency 5-tool Stdio MCP server handles initialize, tools/list, and tools/call over JSON-RPC", () => {
-  assert.equal(MCP_TOOLS.length, 5);
+test("Zero-dependency 6-tool Stdio MCP server handles initialize, tools/list, and tools/call over JSON-RPC", () => {
+  assert.equal(MCP_TOOLS.length, 6);
 
   const initRes = processJsonRpcMessage({
     jsonrpc: "2.0",
@@ -322,7 +327,7 @@ test("Zero-dependency 5-tool Stdio MCP server handles initialize, tools/list, an
   assert.equal(initRes.result.serverInfo.name, "unprompted-mcp");
 
   const listRes = processJsonRpcMessage({ jsonrpc: "2.0", id: 2, method: "tools/list" });
-  assert.equal(listRes.result.tools.length, 5);
+  assert.equal(listRes.result.tools.length, 6);
 
   const fixRes = processJsonRpcMessage({
     jsonrpc: "2.0",
@@ -467,6 +472,59 @@ test("PNG brand mark and all 10 Retina WebP comparison/showcase assets exist wit
     assert.equal(buf.subarray(0, 4).toString("ascii"), "RIFF");
     assert.equal(buf.subarray(8, 12).toString("ascii"), "WEBP");
   }
+});
+
+test("Telegram auditor covers 20 TG rules, passes clean fixtures, and scaffolds BOT.md", () => {
+  assert.equal(TELEGRAM_RULES.length, 20);
+
+  const slop = auditTelegram({
+    targets: [
+      path.join(REPO_ROOT, "test/fixtures/telegram-bot-slop.ts"),
+      path.join(REPO_ROOT, "test/fixtures/telegram-miniapp-slop.html")
+    ]
+  });
+  const ids = [...new Set(slop.findings.map((finding) => finding.ruleId))].sort();
+  assert.deepEqual(ids, TELEGRAM_RULES.map((rule) => rule.id).sort());
+  assert.equal(slop.errors, 8);
+  assert.equal(slop.warnings, 12);
+  assert.equal(slop.score, 0);
+  assert.equal(slop.verdict, "BLOCK");
+
+  const clean = auditTelegram({
+    targets: [
+      path.join(REPO_ROOT, "test/fixtures/telegram-bot-clean.ts"),
+      path.join(REPO_ROOT, "test/fixtures/telegram-miniapp-clean.html")
+    ]
+  });
+  assert.equal(clean.findings.length, 0);
+  assert.equal(clean.score, 100);
+  assert.equal(clean.verdict, "PASS");
+
+  const inline = auditTelegram({
+    sources: [{ rel: "snippet.ts", text: '{ text: "Go", callback_data: "menu:go" }' }]
+  });
+  assert.equal(inline.filesScanned, 1);
+  assert.equal(inline.verdict, "PASS");
+
+  const empty = auditTelegram({ targets: [path.join(REPO_ROOT, "does-not-exist")] });
+  assert.equal(empty.verdict, "EMPTY");
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "unprompted-tg-"));
+  const botMd = path.join(tmp, "BOT.md");
+  const stdout = process.stdout.write;
+  const stderr = process.stderr.write;
+  process.stdout.write = () => true;
+  process.stderr.write = () => true;
+  try {
+    assert.equal(runTelegramCli(["--init", botMd]), 0);
+    assert.match(fs.readFileSync(botMd, "utf8"), /## 1\. Product/);
+    assert.equal(runTelegramCli(["--init", botMd]), 2);
+    assert.equal(runTelegramCli(["--init", botMd, "--force"]), 0);
+  } finally {
+    process.stdout.write = stdout;
+    process.stderr.write = stderr;
+  }
+  fs.rmSync(tmp, { recursive: true, force: true });
 });
 
 console.log(`\nAll ${passed} tests passed.`);

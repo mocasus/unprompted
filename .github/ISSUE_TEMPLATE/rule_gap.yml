@@ -15,6 +15,7 @@ body:
         - unprompted-a11y (Contrast / Keyboard / Forms)
         - unprompted-mobile (Responsive Reflow / Touch Targets)
         - unprompted-code (Comments / Code Shape)
+        - unprompted-telegram (Bots / Mini Apps / Stars)
     validations:
       required: true
   - type: textarea

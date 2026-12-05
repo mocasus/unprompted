@@ -187,7 +187,7 @@ Ketujuhnya lulus validator kontras WCAG 2.2 yang sama. Ekspor token Tailwind v4 
 
 ---
 
-## Tujuh skill
+## Delapan skill
 
 | Skill | Tanggung jawab |
 | :--- | :--- |
@@ -198,6 +198,7 @@ Ketujuhnya lulus validator kontras WCAG 2.2 yang sama. Ekspor token Tailwind v4 
 | `unprompted-a11y` | Solver kontras, focus ring, urutan keyboard, label form, landmark, alternatif media |
 | `unprompted-mobile` | Reflow 320px+, target sentuh 44px, adaptasi tabel ke ledger, tanpa clip horizontal |
 | `unprompted-code` | Kebersihan komentar dan AI tell di level source |
+| `unprompted-telegram` | Spec `BOT.md`, budget inline keyboard, Rich Messages, Mini App, Stars, 20 cek TG |
 
 ### Mode
 
@@ -228,6 +229,10 @@ npx github:mocasus/unprompted extract-design ./reference.html
 
 # Kontras WCAG 2.2 dan solver hex aksesibel
 npx github:mocasus/unprompted contrast --fg "#8e96a4" --bg "#f6f3ec"
+
+# Audit bot Telegram dan Mini App (20 aturan TG)
+npx github:mocasus/unprompted telegram ./bot --strict
+npx github:mocasus/unprompted telegram --init BOT.md
 
 # Git hook, self-update, diagnostik
 npx github:mocasus/unprompted init-hook
@@ -267,7 +272,7 @@ Lima tool MCP: `unprompted_audit`, `unprompted_contrast`, `unprompted_validate_d
 
 ### Installer interaktif atau `skills.sh`
 
-Mendeteksi agent di 19 environment, menanyakan instalasi per-project atau global, memungkinkan pemilihan ketujuh skill atau subset, dan menyimpan mode sesi:
+Mendeteksi agent di 19 environment, menanyakan instalasi per-project atau global, memungkinkan pemilihan kedelapan skill atau subset, dan menyimpan mode sesi:
 
 ```bash
 npx github:mocasus/unprompted

@@ -67,6 +67,14 @@
       "rules": "A-01 · A-03 · A-06 · A-05",
       "summary": "Guarantees >= 4.5:1 AA normal text contrast, concentric 2px :focus-visible rings, explicit <label> pairing, inline text validation, and underlined text links.",
       "img": "./assets/a11y.webp"
+    },
+    {
+      "id": "telegram",
+      "name": "unprompted-telegram",
+      "tagline": "For bot direction, keyboards & Mini Apps",
+      "rules": "TG-01 · TG-20",
+      "summary": "Starts from a BOT.md spec, budgets every callback_data, designs pagination and stale-button recovery, then audits the handlers for unverified initData, unthrottled rich drafts, and Stars payments that charge twice.",
+      "img": "./assets/telegram.png"
     }
   ],
   "workspaceFiles": [
@@ -201,6 +209,24 @@
         "- Delete Captain-Obvious line-by-line narration comments",
         "- Strip decorative emojis from console & error logs",
         "- Keep comments strictly for non-obvious invariants & RFCs"
+      ]
+    },
+    {
+      "path": "skills/unprompted-telegram/SKILL.md",
+      "label": "unprompted-telegram",
+      "group": "skills/",
+      "lang": "markdown",
+      "lines": [
+        "---",
+        "name: unprompted-telegram",
+        "version: 4.0.0",
+        "---",
+        "",
+        "## Bot Direction Protocol",
+        "- BOT.md before the first handler: roles, screens, states",
+        "- callback_data under 48 bytes, three per row, twelve per screen",
+        "- Rich Messages 10.3 with throttled drafts and an HTML fallback",
+        "- initData HMAC verified server-side; MainButton guarded"
       ]
     },
     {
@@ -680,7 +706,7 @@
     { "group": "plugins", "iconId": "cline", "agent": "Cline CLI", "cmd": "cline plugin install https://github.com/mocasus/unprompted.git" },
     { "group": "ci", "iconId": "amp", "agent": "25-Check Direction Audit + Auto-Fix", "cmd": "npx github:mocasus/unprompted audit ./src --strict && npx github:mocasus/unprompted fix ./src --dry-run" },
     { "group": "ci", "iconId": "cursor", "agent": "Tailwind v4 / shadcn Exporter", "cmd": "npx github:mocasus/unprompted init-design --archetype brutalist --format shadcn" },
-    { "group": "ci", "iconId": "claude", "agent": "5-Tool Stdio MCP Server", "cmd": "npx --yes github:mocasus/unprompted mcp" },
+    { "group": "ci", "iconId": "claude", "agent": "6-Tool Stdio MCP Server", "cmd": "npx --yes github:mocasus/unprompted mcp" },
     { "group": "ci", "iconId": "copilot", "agent": "GitHub Action Gate", "cmd": "uses: mocasus/unprompted@v4.0.0" }
   ]
 }
