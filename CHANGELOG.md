@@ -1,5 +1,22 @@
 # Changelog
 
+## 4.3.2 — 2026-12-05
+
+### Changed
+
+- Install docs split into three doors: marketplace commands, installer flags, and a single file for web chats.
+- Every platform row uses its official mark, and the Antigravity mark is centered in its chip.
+
+### Fixed
+
+- README logos rendered at roughly 2 px on GitHub because the SVGs had no intrinsic size. Each asset now carries a 24×24 canvas.
+- Package metadata matches the current surface: 7 archetypes, the 67-check gate, 6 MCP tools, and the platforms the installer supports.
+
+### Verification
+
+- `node test/run-tests.mjs`: 18/18 tests pass.
+- Both READMEs render 15/15 marks at 20×20 on GitHub.
+
 ## 4.3.1 — 2026-12-05
 
 ### Fixed

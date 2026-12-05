@@ -246,7 +246,7 @@ npx github:mocasus/unprompted doctor
 ### GitHub Action
 
 ```yaml
-- uses: mocasus/unprompted@v4.3.1
+- uses: mocasus/unprompted@v4.3.2
   with:
     path: ./src
     strict: "true"

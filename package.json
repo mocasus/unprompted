@@ -1,10 +1,13 @@
 {
   "name": "unprompted-ai",
-  "version": "4.3.1",
+  "version": "4.3.2",
   "description": "67-check Direction Protocol for AI coding agents: 7 WCAG-verified archetypes, Tailwind v4 & shadcn exporters, 25 automated + 42 evidence checks, CLI gate + auto-fixer, a 6-tool MCP server, and 20 Telegram bot checks.",
   "type": "module",
   "license": "MIT",
-  "author": "mocasus",
+  "author": {
+    "name": "mocasus",
+    "url": "https://github.com/mocasus"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mocasus/unprompted.git"
@@ -45,7 +48,15 @@
     "openclaw",
     "claude-code",
     "codex",
-    "cursor"
+    "cursor",
+    "gemini-cli",
+    "windsurf",
+    "telegram-bot",
+    "design-system",
+    "tailwindcss",
+    "shadcn-ui",
+    "wcag",
+    "plugin-marketplace"
   ],
   "engines": {
     "node": ">=20.0.0"

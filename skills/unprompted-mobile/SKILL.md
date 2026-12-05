@@ -1,6 +1,6 @@
 ---
 name: unprompted-mobile
-version: 4.3.1
+version: 4.3.2
 license: MIT
 description: >-
   Responsive mobile reflow, breakpoint choreography, touch target sizing,
